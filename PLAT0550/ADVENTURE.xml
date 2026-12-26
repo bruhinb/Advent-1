@@ -9861,8 +9861,8 @@
         <action line="5167" indent="9" name="IFLT" arguments="CLOSURE,2">
           <comment>is the cave open?</comment>
         </action>
-        <action line="5168" indent="12" name="SMOVE" arguments="XYZZY,DEBRIS,FOOF" />
-        <action line="5169" indent="12" name="SMOVE" arguments="PLUGH,Y2,FOOF" />
+        <action line="5168" indent="12" name="SMOVE" verb="XYZZY" destination="DEBRIS" message="FOOF" />
+        <action line="5169" indent="12" name="SMOVE" verb="PLUGH" destination="Y2" message="FOOF" />
         <action line="5170" indent="9" name="FIN" />
       </actions>
     </actionAtPlace>
@@ -10054,7 +10054,7 @@
         <action line="5307" indent="9" name="IFEQ" arguments="GRATE,1" />
         <action line="5308" indent="12" name="MOVE" verb="DEPRESSION" destination="DEPRESSION" />
         <action line="5309" indent="9" name="ELSE" />
-        <action line="5310" indent="12" name="SMOVE" arguments="DEPRESSION,INCAVE,CANTPASSLOCK" />
+        <action line="5310" indent="12" name="SMOVE" verb="DEPRESSION" destination="INCAVE" message="CANTPASSLOCK" />
         <action line="5311" indent="9" name="FIN" />
       </actions>
     </actionAtPlace>
@@ -10068,7 +10068,7 @@
         <action line="5318" indent="12" name="BIS" arguments="ADMIN,PANICED" />
         <action line="5319" indent="12" name="QUIT" />
         <action line="5320" indent="9" name="ELSE" />
-        <action line="5321" indent="12" name="SMOVE" arguments="XYZZY,BUILDING,FOOF" />
+        <action line="5321" indent="12" name="SMOVE" verb="XYZZY" destination="BUILDING" message="FOOF" />
         <action line="5322" indent="9" name="FIN" />
         <action line="5323" indent="9" name="QUIT" />
       </actions>
@@ -10086,7 +10086,7 @@
         <action line="5333" indent="9" name="IFEQ" arguments="GRATE,1" />
         <action line="5334" indent="12" name="MOVE" verb="DEPRESSION" destination="DEPRESSION" />
         <action line="5335" indent="9" name="ELSE" />
-        <action line="5336" indent="12" name="SMOVE" arguments="DEPRESSION,INCAVE,CANTPASSLOCK" />
+        <action line="5336" indent="12" name="SMOVE" verb="DEPRESSION" destination="INCAVE" message="CANTPASSLOCK" />
         <action line="5337" indent="9" name="FIN" />
       </actions>
     </actionAtPlace>
@@ -10102,7 +10102,7 @@
         <action line="5346" indent="9" name="IFEQ" arguments="GRATE,1" />
         <action line="5347" indent="12" name="MOVE" verb="DEPRESSION" destination="DEPRESSION" />
         <action line="5348" indent="9" name="ELSE" />
-        <action line="5349" indent="12" name="SMOVE" arguments="DEPRESSION,INCAVE,CANTPASSLOCK" />
+        <action line="5349" indent="12" name="SMOVE" verb="DEPRESSION" destination="INCAVE" message="CANTPASSLOCK" />
         <action line="5350" indent="9" name="FIN" />
       </actions>
     </actionAtPlace>
@@ -10116,7 +10116,7 @@
         <action line="5357" indent="9" name="IFEQ" arguments="GRATE,1" />
         <action line="5358" indent="12" name="MOVE" verb="DEPRESSION" destination="DEPRESSION" />
         <action line="5359" indent="9" name="ELSE" />
-        <action line="5360" indent="12" name="SMOVE" arguments="DEPRESSION,INCAVE,CANTPASSLOCK" />
+        <action line="5360" indent="12" name="SMOVE" verb="DEPRESSION" destination="INCAVE" message="CANTPASSLOCK" />
         <action line="5361" indent="9" name="FIN" />
       </actions>
     </actionAtPlace>
@@ -10880,8 +10880,8 @@
         <action line="5859" indent="9" name="MOVE" verb="NORTH" destination="CAVERN" />
         <action line="5860" indent="9" name="MOVE" verb="CAVERN" destination="CAVERN" />
         <action line="5861" indent="9" name="MOVE" verb="PASSAGE" destination="CAVERN" />
-        <action line="5862" indent="9" name="SMOVE" arguments="DOWN,LOW,OOF" />
-        <action line="5863" indent="9" name="SMOVE" arguments="CLIMB,LOW,OOF" />
+        <action line="5862" indent="9" name="SMOVE" verb="DOWN" destination="LOW" message="OOF" />
+        <action line="5863" indent="9" name="SMOVE" verb="CLIMB" destination="LOW" message="OOF" />
       </actions>
     </actionAtPlace>
     <actionAtPlace place="GIANT" line="5864">
@@ -12012,9 +12012,9 @@
     <actionAtPlace place="ICE" line="6678">
       <actions>
         <action line="6679" indent="9" name="MOVE" verb="NORTHWEST" destination="BRINK.2" />
-        <action line="6680" indent="9" name="SMOVE" arguments="DOWN,SLIDE,OOF" />
-        <action line="6681" indent="9" name="SMOVE" arguments="EAST,SLIDE,OOF" />
-        <action line="6682" indent="9" name="SMOVE" arguments="SLIDE,SLIDE,OOF" />
+        <action line="6680" indent="9" name="SMOVE" verb="DOWN" destination="SLIDE" message="OOF" />
+        <action line="6681" indent="9" name="SMOVE" verb="EAST" destination="SLIDE" message="OOF" />
+        <action line="6682" indent="9" name="SMOVE" verb="SLIDE" destination="SLIDE" message="OOF" />
       </actions>
     </actionAtPlace>
     <actionAtPlace place="SLIDE" line="6683">
@@ -12248,7 +12248,7 @@
     <actionAtPlace place="ICECAVE.30" line="6800">
       <actions>
         <action line="6801" indent="9" name="MOVE" verb="EAST" destination="ICECAVE.29" />
-        <action line="6802" indent="9" name="SMOVE" arguments="THURB,ICE,FOOF" />
+        <action line="6802" indent="9" name="SMOVE" verb="THURB" destination="ICE" message="FOOF" />
       </actions>
     </actionAtPlace>
     <actionAtPlace place="BRINK.3" line="6803">
@@ -12573,9 +12573,9 @@
     </actionAtPlace>
     <actionAtPlace place="TUBE.SLIDE" line="7018">
       <actions>
-        <action line="7019" indent="9" name="SMOVE" arguments="SOUTH,PLAIN.1,OOF" />
-        <action line="7020" indent="9" name="SMOVE" arguments="DOWN,PLAIN.1,OOF" />
-        <action line="7021" indent="9" name="SMOVE" arguments="SLIDE,PLAIN.1,OOF" />
+        <action line="7019" indent="9" name="SMOVE" verb="SOUTH" destination="PLAIN.1" message="OOF" />
+        <action line="7020" indent="9" name="SMOVE" verb="DOWN" destination="PLAIN.1" message="OOF" />
+        <action line="7021" indent="9" name="SMOVE" verb="SLIDE" destination="PLAIN.1" message="OOF" />
         <action line="7022" indent="9" name="MOVE" verb="NORTH" destination="TUBE" />
         <action line="7023" indent="9" name="MOVE" verb="CHIMNEY" destination="CHIMNEY" />
         <action line="7024" indent="9" name="MOVE" verb="TUBE" destination="CHIMNEY" />
@@ -12895,8 +12895,8 @@
     </actionAtPlace>
     <actionAtPlace place="PLATFORM" line="7229">
       <actions>
-        <action line="7230" indent="9" name="SMOVE" arguments="PLUGH,FAKE.Y2,FOOF" />
-        <action line="7231" indent="9" name="SMOVE" arguments="PLOVER,FAKE.Y2,FOOF" />
+        <action line="7230" indent="9" name="SMOVE" verb="PLUGH" destination="FAKE.Y2" message="FOOF" />
+        <action line="7231" indent="9" name="SMOVE" verb="PLOVER" destination="FAKE.Y2" message="FOOF" />
       </actions>
     </actionAtPlace>
     <actionAtPlace place="PLATFORM" line="7232">
