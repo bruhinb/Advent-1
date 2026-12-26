@@ -9821,7 +9821,7 @@
   </repeat>
   <at>
     <actionAtPlace place="ROAD" line="5136">
-      <code>
+      <actions>
         <instruction line="5137" indent="9" name="MOVE" arguments="ROAD,HILL" />
         <instruction line="5138" indent="9" name="MOVE" arguments="WEST,HILL" />
         <instruction line="5139" indent="9" name="MOVE" arguments="UP,HILL" />
@@ -9838,10 +9838,10 @@
         <instruction line="5150" indent="9" name="MOVE" arguments="NORTH,FOREST" />
         <instruction line="5151" indent="9" name="MOVE" arguments="EAST,FOREST" />
         <instruction line="5152" indent="9" name="MOVE" arguments="DEPRESSION,DEPRESSION" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="HILL" line="5153">
-      <code>
+      <actions>
         <instruction line="5154" indent="9" name="MOVE" arguments="ROAD,ROAD" />
         <instruction line="5155" indent="9" name="MOVE" arguments="BUILDING,ROAD" />
         <instruction line="5156" indent="9" name="MOVE" arguments="FORWARD,ROAD" />
@@ -9850,10 +9850,10 @@
         <instruction line="5159" indent="9" name="MOVE" arguments="FOREST,FOREST" />
         <instruction line="5160" indent="9" name="MOVE" arguments="NORTH,FOREST" />
         <instruction line="5161" indent="9" name="MOVE" arguments="SOUTH,FOREST" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="BUILDING" line="5162">
-      <code>
+      <actions>
         <instruction line="5163" indent="9" name="MOVE" arguments="ROAD,ROAD" />
         <instruction line="5164" indent="9" name="MOVE" arguments="OUT,ROAD" />
         <instruction line="5165" indent="9" name="MOVE" arguments="OUTDOORS,ROAD" />
@@ -9864,17 +9864,17 @@
         <instruction line="5168" indent="12" name="SMOVE" arguments="XYZZY,DEBRIS,FOOF" />
         <instruction line="5169" indent="12" name="SMOVE" arguments="PLUGH,Y2,FOOF" />
         <instruction line="5170" indent="9" name="FIN" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="BUILDING" line="5171">
-      <code>
+      <actions>
         <instruction line="5172" indent="9" name="ANYOF" arguments="STREAM,DOWNSTREAM" />
         <instruction line="5173" indent="9" name="SAY" arguments="PIPEFIT" />
         <instruction line="5174" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="VALLEY" line="5175">
-      <code>
+      <actions>
         <instruction line="5176" indent="9" name="MOVE" arguments="UPSTREAM,ROAD" />
         <instruction line="5177" indent="9" name="MOVE" arguments="BUILDING,ROAD" />
         <instruction line="5178" indent="9" name="MOVE" arguments="NORTH,ROAD" />
@@ -9890,19 +9890,19 @@
         <instruction line="5188" indent="12" name="GOTO" arguments="FAKE.SLIT" />
         <instruction line="5189" indent="9" name="FIN" />
         <instruction line="5190" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="FOREST" line="5191">
-      <code>
+      <actions>
         <instruction line="5192" indent="9" name="MOVE" arguments="VALLEY,VALLEY" />
         <instruction line="5193" indent="9" name="MOVE" arguments="EAST,VALLEY" />
         <instruction line="5194" indent="9" name="MOVE" arguments="DOWN,VALLEY" />
         <instruction line="5195" indent="9" name="MOVE" arguments="WEST,FOREST" />
         <instruction line="5196" indent="9" name="MOVE" arguments="SOUTH,FOREST" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="FOREST" line="5197">
-      <code>
+      <actions>
         <instruction line="5198" indent="9" name="ANYOF" arguments="FOREST,FORWARD,NORTH" />
         <instruction line="5199" indent="9" name="CHANCE" arguments="50" />
         <instruction line="5200" indent="13" name="GOTO" arguments="FOREST" />
@@ -9910,10 +9910,10 @@
         <instruction line="5202" indent="13" name="GOTO" arguments="FOREST2" />
         <instruction line="5203" indent="9" name="FIN" />
         <instruction line="5204" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="FOREST2" line="5205">
-      <code>
+      <actions>
         <instruction line="5206" indent="9" name="MOVE" arguments="ROAD,ROAD" />
         <instruction line="5207" indent="9" name="MOVE" arguments="NORTH,ROAD" />
         <instruction line="5208" indent="9" name="MOVE" arguments="VALLEY,VALLEY" />
@@ -9922,10 +9922,10 @@
         <instruction line="5211" indent="9" name="MOVE" arguments="DOWN,VALLEY" />
         <instruction line="5212" indent="9" name="MOVE" arguments="FOREST,FOREST" />
         <instruction line="5213" indent="9" name="MOVE" arguments="SOUTH,FOREST" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="SLIT" line="5214">
-      <code>
+      <actions>
         <instruction line="5215" indent="9" name="MOVE" arguments="BUILDING,ROAD" />
         <instruction line="5216" indent="9" name="MOVE" arguments="UPSTREAM,VALLEY" />
         <instruction line="5217" indent="9" name="MOVE" arguments="NORTH,VALLEY" />
@@ -9936,10 +9936,10 @@
         <instruction line="5222" indent="9" name="MOVE" arguments="ROCK,DEPRESSION" />
         <instruction line="5223" indent="9" name="MOVE" arguments="BED,DEPRESSION" />
         <instruction line="5224" indent="9" name="MOVE" arguments="SOUTH,DEPRESSION" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="FAKE.SLIT" line="5225">
-      <code>
+      <actions>
         <instruction line="5226" indent="9" name="MOVE" arguments="BUILDING,ROAD" />
         <instruction line="5227" indent="9" name="MOVE" arguments="UPSTREAM,VALLEY" />
         <instruction line="5228" indent="9" name="MOVE" arguments="NORTH,VALLEY" />
@@ -9950,17 +9950,17 @@
         <instruction line="5233" indent="9" name="MOVE" arguments="ROCK,DEPRESSION" />
         <instruction line="5234" indent="9" name="MOVE" arguments="BED,DEPRESSION" />
         <instruction line="5235" indent="9" name="MOVE" arguments="SOUTH,DEPRESSION" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="SLIT" line="5236">
-      <code>
+      <actions>
         <instruction line="5237" indent="9" name="ANYOF" arguments="SLIT,STREAM,DOWN,ENTER" />
         <instruction line="5238" indent="9" name="SAY" arguments="DONTFITSLIT" />
         <instruction line="5239" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="FAKE.SLIT" line="5240">
-      <code>
+      <actions>
         <instruction line="5241" indent="9" name="ANYOF" arguments="SLIT,STREAM,DOWN,ENTER" />
         <instruction line="5242" indent="9" name="SET" arguments="CLOSURE,5">
           <comment>victory!</comment>
@@ -9974,10 +9974,10 @@
         <instruction line="5247" indent="9" name="CALL" arguments="FINIS">
           <comment>end the game in triumph</comment>
         </instruction>
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="DEPRESSION" line="5248">
-      <code>
+      <actions>
         <instruction line="5249" indent="9" name="MOVE" arguments="FOREST,FOREST" />
         <instruction line="5250" indent="9" name="MOVE" arguments="EAST,FOREST2" />
         <instruction line="5251" indent="9" name="MOVE" arguments="WEST,FOREST" />
@@ -9990,10 +9990,10 @@
         <instruction line="5258" indent="12" name="GOTO" arguments="FAKE.SLIT" />
         <instruction line="5259" indent="9" name="FIN" />
         <instruction line="5260" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="DEPRESSION" line="5261">
-      <code>
+      <actions>
         <instruction line="5262" indent="9" name="ANYOF" arguments="IN,DOWN,ENTER" />
         <instruction line="5263" indent="9" name="IFEQ" arguments="GRATE,1" />
         <instruction line="5264" indent="13" name="GOTO" arguments="INCAVE" />
@@ -10001,10 +10001,10 @@
         <instruction line="5266" indent="13" name="SAY" arguments="CANTPASSLOCK" />
         <instruction line="5267" indent="9" name="FIN" />
         <instruction line="5268" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="INCAVE" line="5269">
-      <code>
+      <actions>
         <instruction line="5270" indent="9" name="ANYOF" arguments="UP,OUT,LEAVE,SURFACE" />
         <instruction line="5271" indent="9" name="IFEQ" arguments="GRATE,1" />
         <instruction line="5272" indent="13" name="GOTO" arguments="DEPRESSION" />
@@ -10012,20 +10012,20 @@
         <instruction line="5274" indent="13" name="SAY" arguments="CANTPASSLOCK" />
         <instruction line="5275" indent="9" name="FIN" />
         <instruction line="5276" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="INCAVE" line="5277">
-      <code>
+      <actions>
         <instruction line="5278" indent="9" name="MOVE" arguments="CRAWL,COBBLES" />
         <instruction line="5279" indent="9" name="MOVE" arguments="COBBLES,COBBLES" />
         <instruction line="5280" indent="9" name="MOVE" arguments="INWARD,COBBLES" />
         <instruction line="5281" indent="9" name="MOVE" arguments="WEST,COBBLES" />
         <instruction line="5282" indent="9" name="MOVE" arguments="PIT,PIT" />
         <instruction line="5283" indent="9" name="MOVE" arguments="DEBRIS,DEBRIS" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="COBBLES" line="5284">
-      <code>
+      <actions>
         <instruction line="5285" indent="9" name="MOVE" arguments="OUT,INCAVE" />
         <instruction line="5286" indent="9" name="MOVE" arguments="SURFACE,INCAVE" />
         <instruction line="5287" indent="9" name="MOVE" arguments="NULL,INCAVE" />
@@ -10036,10 +10036,10 @@
         <instruction line="5292" indent="9" name="MOVE" arguments="WEST,DEBRIS" />
         <instruction line="5293" indent="9" name="MOVE" arguments="DEBRIS,DEBRIS" />
         <instruction line="5294" indent="9" name="MOVE" arguments="PIT,PIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="DEBRIS" line="5295">
-      <code>
+      <actions>
         <instruction line="5296" indent="9" name="MOVE" arguments="ENTRANCE,INCAVE" />
         <instruction line="5297" indent="9" name="MOVE" arguments="CRAWL,COBBLES" />
         <instruction line="5298" indent="9" name="MOVE" arguments="COBBLES,COBBLES" />
@@ -10056,10 +10056,10 @@
         <instruction line="5309" indent="9" name="ELSE" />
         <instruction line="5310" indent="12" name="SMOVE" arguments="DEPRESSION,INCAVE,CANTPASSLOCK" />
         <instruction line="5311" indent="9" name="FIN" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="DEBRIS" line="5312">
-      <code>
+      <actions>
         <instruction line="5313" indent="9" name="KEYWORD" arguments="XYZZY" />
         <instruction line="5314" indent="9" name="IFGT" arguments="CLOSURE,1" />
         <instruction line="5315" indent="12" name="OR" />
@@ -10071,10 +10071,10 @@
         <instruction line="5321" indent="12" name="SMOVE" arguments="XYZZY,BUILDING,FOOF" />
         <instruction line="5322" indent="9" name="FIN" />
         <instruction line="5323" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="CANYON" line="5324">
-      <code>
+      <actions>
         <instruction line="5325" indent="9" name="MOVE" arguments="ENTRANCE,INCAVE" />
         <instruction line="5326" indent="9" name="MOVE" arguments="DOWN,DEBRIS" />
         <instruction line="5327" indent="9" name="MOVE" arguments="EAST,DEBRIS" />
@@ -10088,10 +10088,10 @@
         <instruction line="5335" indent="9" name="ELSE" />
         <instruction line="5336" indent="12" name="SMOVE" arguments="DEPRESSION,INCAVE,CANTPASSLOCK" />
         <instruction line="5337" indent="9" name="FIN" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="BIRDCHAMBER" line="5338">
-      <code>
+      <actions>
         <instruction line="5339" indent="9" name="MOVE" arguments="ENTRANCE,INCAVE" />
         <instruction line="5340" indent="9" name="MOVE" arguments="DEBRIS,DEBRIS" />
         <instruction line="5341" indent="9" name="MOVE" arguments="CANYON,CANYON" />
@@ -10104,10 +10104,10 @@
         <instruction line="5348" indent="9" name="ELSE" />
         <instruction line="5349" indent="12" name="SMOVE" arguments="DEPRESSION,INCAVE,CANTPASSLOCK" />
         <instruction line="5350" indent="9" name="FIN" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="PIT" line="5351">
-      <code>
+      <actions>
         <instruction line="5352" indent="9" name="MOVE" arguments="ENTRANCE,INCAVE" />
         <instruction line="5353" indent="9" name="MOVE" arguments="DEBRIS,DEBRIS" />
         <instruction line="5354" indent="9" name="MOVE" arguments="PASSAGE,BIRDCHAMBER" />
@@ -10118,10 +10118,10 @@
         <instruction line="5359" indent="9" name="ELSE" />
         <instruction line="5360" indent="12" name="SMOVE" arguments="DEPRESSION,INCAVE,CANTPASSLOCK" />
         <instruction line="5361" indent="9" name="FIN" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="PIT" line="5362">
-      <code>
+      <actions>
         <instruction line="5363" indent="9" name="ANYOF" arguments="DOWN,STEPS,PIT" />
         <instruction line="5364" indent="9" name="IFHAVE" arguments="GOLD" />
         <instruction line="5365" indent="13" name="SAY" arguments="BROKENECK" />
@@ -10131,25 +10131,25 @@
         <instruction line="5369" indent="13" name="GOTO" arguments="MISTS" />
         <instruction line="5370" indent="9" name="FIN" />
         <instruction line="5371" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="PIT" line="5372">
-      <code>
+      <actions>
         <instruction line="5373" indent="9" name="ANYOF" arguments="WEST,CRACK" />
         <instruction line="5374" indent="9" name="SAY" arguments="MISTCRACK" />
         <instruction line="5375" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="PIT" line="5376">
-      <code>
+      <actions>
         <instruction line="5377" indent="9" name="KEYWORD" arguments="JUMP" />
         <instruction line="5378" indent="9" name="GOTO" arguments="MISTS" />
         <instruction line="5379" indent="9" name="CALL" arguments="SPLATTER" />
         <instruction line="5380" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="MISTS" line="5381">
-      <code>
+      <actions>
         <instruction line="5382" indent="9" name="MOVE" arguments="LEFT,GOLDROOM" />
         <instruction line="5383" indent="9" name="MOVE" arguments="SOUTH,GOLDROOM" />
         <instruction line="5384" indent="9" name="MOVE" arguments="EAST,SANDSTONE" />
@@ -10160,10 +10160,10 @@
         <instruction line="5389" indent="9" name="MOVE" arguments="DOWN,MTKING" />
         <instruction line="5390" indent="9" name="MOVE" arguments="NORTH,MTKING" />
         <instruction line="5391" indent="9" name="MOVE" arguments="Y2,JUMBLE" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="MISTS" line="5392">
-      <code>
+      <actions>
         <instruction line="5393" indent="9" name="ANYOF" arguments="UP,PIT,STEPS,DOME,PASSAGE,ENTER" />
         <instruction line="5394" indent="9" name="IFHAVE" arguments="GOLD" />
         <instruction line="5395" indent="13" name="SAY" arguments="UNCLIMBABLE" />
@@ -10171,16 +10171,16 @@
         <instruction line="5397" indent="13" name="GOTO" arguments="PIT" />
         <instruction line="5398" indent="9" name="FIN" />
         <instruction line="5399" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="EASTOFFISSUR" line="5400">
-      <code>
+      <actions>
         <instruction line="5401" indent="9" name="MOVE" arguments="HALL,MISTS" />
         <instruction line="5402" indent="9" name="MOVE" arguments="EAST,MISTS" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="EASTOFFISSURE" line="5403">
-      <code>
+      <actions>
         <instruction line="5404" indent="9" name="ANYOF" arguments="FORWARD,OVER,WEST" />
         <instruction line="5405" indent="9" name="IFEQ" arguments="FISSURE,0" />
         <instruction line="5406" indent="12" name="SAY" arguments="NOWAYACROSS" />
@@ -10188,10 +10188,10 @@
         <instruction line="5408" indent="13" name="GOTO" arguments="WESTOFFISSURE" />
         <instruction line="5409" indent="9" name="FIN" />
         <instruction line="5410" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="EASTOFFISSURE" line="5411">
-      <code>
+      <actions>
         <instruction line="5412" indent="9" name="KEYWORD" arguments="JUMP" />
         <instruction line="5413" indent="9" name="IFEQ" arguments="FISSURE,1" />
         <instruction line="5414" indent="13" name="SAY" arguments="TRYTHEBRIDGE" />
@@ -10200,24 +10200,24 @@
         <instruction line="5417" indent="12" name="CALL" arguments="SPLATTER" />
         <instruction line="5418" indent="9" name="FIN" />
         <instruction line="5419" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="GOLDROOM" line="5420">
-      <code>
+      <actions>
         <instruction line="5421" indent="9" name="MOVE" arguments="HALL,MISTS" />
         <instruction line="5422" indent="9" name="MOVE" arguments="OUT,MISTS" />
         <instruction line="5423" indent="9" name="MOVE" arguments="NORTH,MISTS" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="MTKING" line="5424">
-      <code>
+      <actions>
         <instruction line="5425" indent="9" name="MOVE" arguments="STAIRS,MISTS" />
         <instruction line="5426" indent="9" name="MOVE" arguments="UP,MISTS" />
         <instruction line="5427" indent="9" name="MOVE" arguments="EAST,MISTS" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="MTKING" line="5428">
-      <code>
+      <actions>
         <instruction line="5429" indent="9" name="ANYOF" arguments="NORTH,LEFT,SOUTH,RIGHT,WEST,FORWARD,SW,SECRET" />
         <instruction line="5430" indent="9" name="ANYOF" arguments="NW,SE,NE,DOWN" />
         <instruction line="5431" indent="9" name="IFNEAR" arguments="SNAKE" />
@@ -10243,39 +10243,39 @@
         <instruction line="5449" indent="18" name="SAY" arguments="YOUDIDNTMOVE" />
         <instruction line="5450" indent="13" name="FIN" />
         <instruction line="5451" indent="13" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="WEND2PIT" line="5452">
-      <code>
+      <actions>
         <instruction line="5453" indent="9" name="MOVE" arguments="EAST,EEND2PIT" />
         <instruction line="5454" indent="9" name="MOVE" arguments="CROSS,EEND2PIT" />
         <instruction line="5455" indent="9" name="MOVE" arguments="WEST,SLAB" />
         <instruction line="5456" indent="9" name="MOVE" arguments="SLAB,SLAB" />
         <instruction line="5457" indent="9" name="MOVE" arguments="DOWN,WESTPIT" />
         <instruction line="5458" indent="9" name="MOVE" arguments="PIT,WESTPIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="WEND2PIT" line="5459">
-      <code>
+      <actions>
         <instruction line="5460" indent="9" name="KEYWORD" arguments="HOLE" />
         <instruction line="5461" indent="9" name="SAY" arguments="TOO.FAR.UP" />
         <instruction line="5462" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="EASTPIT" line="5463">
-      <code>
+      <actions>
         <instruction line="5464" indent="9" name="MOVE" arguments="UP,EEND2PIT" />
         <instruction line="5465" indent="9" name="MOVE" arguments="OUT,EEND2PIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="WESTPIT" line="5466">
-      <code>
+      <actions>
         <instruction line="5467" indent="9" name="MOVE" arguments="UP,WEND2PIT" />
         <instruction line="5468" indent="9" name="MOVE" arguments="OUT,WEND2PIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="WESTPIT" line="5469">
-      <code>
+      <actions>
         <instruction line="5470" indent="9" name="KEYWORD" arguments="CLIMB" />
         <instruction line="5471" indent="9" name="IFEQ" arguments="PLANT,0" />
         <instruction line="5472" indent="12" name="SAY" arguments="NOCLIMBUP" />
@@ -10289,22 +10289,22 @@
         <instruction line="5480" indent="12" name="FIN" />
         <instruction line="5481" indent="9" name="FIN" />
         <instruction line="5482" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="WESTPIT" line="5483">
-      <code>
+      <actions>
         <instruction line="5484" indent="9" name="KEYWORD" arguments="GET,PLANT" />
         <instruction line="5485" indent="9" name="SAY" arguments="GET..PLANT" />
         <instruction line="5486" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="WESTOFFISSUR" line="5487">
-      <code>
+      <actions>
         <instruction line="5488" indent="9" name="MOVE" arguments="WEST,WENDMISTS" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="WESTOFFISSURE" line="5489">
-      <code>
+      <actions>
         <instruction line="5490" indent="9" name="ANYOF" arguments="FORWARD,OVER,EAST" />
         <instruction line="5491" indent="9" name="IFEQ" arguments="FISSURE,0" />
         <instruction line="5492" indent="13" name="SAY" arguments="NOWAYACROSS" />
@@ -10312,10 +10312,10 @@
         <instruction line="5494" indent="13" name="GOTO" arguments="EASTOFFISSURE" />
         <instruction line="5495" indent="9" name="FIN" />
         <instruction line="5496" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="WESTOFFISSURE" line="5497">
-      <code>
+      <actions>
         <instruction line="5498" indent="9" name="KEYWORD" arguments="JUMP" />
         <instruction line="5499" indent="9" name="IFEQ" arguments="FISSURE,1" />
         <instruction line="5500" indent="13" name="SAY" arguments="TRYTHEBRIDGE" />
@@ -10324,18 +10324,18 @@
         <instruction line="5503" indent="13" name="CALL" arguments="SPLATTER" />
         <instruction line="5504" indent="9" name="FIN" />
         <instruction line="5505" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="WESTOFFISSURE" line="5506">
-      <code>
+      <actions>
         <instruction line="5507" indent="9" name="KEYWORD" arguments="NORTH" />
         <instruction line="5508" indent="9" name="SAY" arguments="MISTCRAWL" />
         <instruction line="5509" indent="9" name="GOTO" arguments="WENDMISTS" />
         <instruction line="5510" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="LOWNSPASSAGE" line="5511">
-      <code>
+      <actions>
         <instruction line="5512" indent="9" name="MOVE" arguments="HALL,MTKING" />
         <instruction line="5513" indent="9" name="MOVE" arguments="OUT,MTKING" />
         <instruction line="5514" indent="9" name="MOVE" arguments="SOUTH,MTKING" />
@@ -10343,34 +10343,34 @@
         <instruction line="5516" indent="9" name="MOVE" arguments="Y2,Y2" />
         <instruction line="5517" indent="9" name="MOVE" arguments="DOWN,DIRTY" />
         <instruction line="5518" indent="9" name="MOVE" arguments="HOLE,DIRTY" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="SOUTHSIDE" line="5519">
-      <code>
+      <actions>
         <instruction line="5520" indent="9" name="MOVE" arguments="HALL,MTKING" />
         <instruction line="5521" indent="9" name="MOVE" arguments="OUT,MTKING" />
         <instruction line="5522" indent="9" name="MOVE" arguments="NORTH,MTKING" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="WESTSIDE" line="5523">
-      <code>
+      <actions>
         <instruction line="5524" indent="9" name="MOVE" arguments="HALL,MTKING" />
         <instruction line="5525" indent="9" name="MOVE" arguments="OUT,MTKING" />
         <instruction line="5526" indent="9" name="MOVE" arguments="EAST,MTKING" />
         <instruction line="5527" indent="9" name="MOVE" arguments="WEST,CROSSOVER" />
         <instruction line="5528" indent="9" name="MOVE" arguments="UP,CROSSOVER" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="Y2" line="5529">
-      <code>
+      <actions>
         <instruction line="5530" indent="9" name="MOVE" arguments="SOUTH,LOWNSPASSAGE" />
         <instruction line="5531" indent="9" name="MOVE" arguments="EAST,JUMBLE" />
         <instruction line="5532" indent="9" name="MOVE" arguments="JUMBLE,JUMBLE" />
         <instruction line="5533" indent="9" name="MOVE" arguments="WEST,WINDOW" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="Y2" line="5534">
-      <code>
+      <actions>
         <instruction line="5535" indent="9" name="ANYOF" arguments="PLUGH,PLOVER" />
         <instruction line="5536" indent="9" name="IFEQ" arguments="STATUS,2" />
         <instruction line="5537" indent="12" name="AND" />
@@ -10393,73 +10393,73 @@
         <instruction line="5554" indent="12" name="SAY" arguments="FOOF" />
         <instruction line="5555" indent="12" name="QUIT" />
         <instruction line="5556" indent="9" name="FIN" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="JUMBLE" line="5557">
-      <code>
+      <actions>
         <instruction line="5558" indent="9" name="MOVE" arguments="DOWN,Y2" />
         <instruction line="5559" indent="9" name="MOVE" arguments="Y2,Y2" />
         <instruction line="5560" indent="9" name="MOVE" arguments="UP,MISTS" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="WINDOW" line="5561">
-      <code>
+      <actions>
         <instruction line="5562" indent="9" name="MOVE" arguments="EAST,Y2" />
         <instruction line="5563" indent="9" name="MOVE" arguments="Y2,Y2" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="WINDOW" line="5564">
-      <code>
+      <actions>
         <instruction line="5565" indent="9" name="KEYWORD" arguments="JUMP" />
         <instruction line="5566" indent="9" name="SAY" arguments="BROKENECK" />
         <instruction line="5567" indent="9" name="GOTO" arguments="MIRRORCNYN" />
         <instruction line="5568" indent="9" name="CALL" arguments="CORONER" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="DIRTY" line="5569">
-      <code>
+      <actions>
         <instruction line="5570" indent="9" name="MOVE" arguments="EAST,BRINK" />
         <instruction line="5571" indent="9" name="MOVE" arguments="CRAWL,BRINK" />
         <instruction line="5572" indent="9" name="MOVE" arguments="UP,LOWNSPASSAGE" />
         <instruction line="5573" indent="9" name="MOVE" arguments="HOLE,LOWNSPASSAGE" />
         <instruction line="5574" indent="9" name="MOVE" arguments="WEST,DUSTY" />
         <instruction line="5575" indent="9" name="MOVE" arguments="BEDQUILT,BEDQUILT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="BRINK" line="5576">
-      <code>
+      <actions>
         <instruction line="5577" indent="9" name="MOVE" arguments="WEST,DIRTY" />
         <instruction line="5578" indent="9" name="MOVE" arguments="CRAWL,DIRTY" />
         <instruction line="5579" indent="9" name="MOVE" arguments="DOWN,STREAMPIT" />
         <instruction line="5580" indent="9" name="MOVE" arguments="PIT,STREAMPIT" />
         <instruction line="5581" indent="9" name="MOVE" arguments="CLIMB,STREAMPIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="STREAMPIT" line="5582">
-      <code>
+      <actions>
         <instruction line="5583" indent="9" name="MOVE" arguments="CLIMB,BRINK" />
         <instruction line="5584" indent="9" name="MOVE" arguments="UP,BRINK" />
         <instruction line="5585" indent="9" name="MOVE" arguments="OUT,BRINK" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="STREAMPIT" line="5586">
-      <code>
+      <actions>
         <instruction line="5587" indent="9" name="ANYOF" arguments="SLIT,STREAM,DOWN,UPSTREAM,DOWNSTREAM" />
         <instruction line="5588" indent="9" name="SAY" arguments="DONTFITSLIT" />
         <instruction line="5589" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="DUSTY" line="5590">
-      <code>
+      <actions>
         <instruction line="5591" indent="9" name="MOVE" arguments="EAST,DIRTY" />
         <instruction line="5592" indent="9" name="MOVE" arguments="PASSAGE,DIRTY" />
         <instruction line="5593" indent="9" name="MOVE" arguments="DOWN,COMPLEX" />
         <instruction line="5594" indent="9" name="MOVE" arguments="HOLE,COMPLEX" />
         <instruction line="5595" indent="9" name="MOVE" arguments="BEDQUILT,BEDQUILT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="WENDMISTS" line="5596">
-      <code>
+      <actions>
         <instruction line="5597" indent="9" name="MOVE" arguments="SOUTH,MAZEA.42" />
         <instruction line="5598" indent="9" name="MOVE" arguments="UP,MAZEA.42" />
         <instruction line="5599" indent="9" name="MOVE" arguments="PASSAGE,MAZEA.42" />
@@ -10467,145 +10467,145 @@
         <instruction line="5601" indent="9" name="MOVE" arguments="EAST,WESTOFFISSUR" />
         <instruction line="5602" indent="9" name="MOVE" arguments="WEST,LONGHALLEAST" />
         <instruction line="5603" indent="9" name="MOVE" arguments="CRAWL,LONGHALLEAST" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="WENDMISTS" line="5604">
-      <code>
+      <actions>
         <instruction line="5605" indent="9" name="KEYWORD" arguments="NORTH" />
         <instruction line="5606" indent="9" name="SAY" arguments="MISTCRAWL" />
         <instruction line="5607" indent="9" name="GOTO" arguments="WESTOFFISSUR" />
         <instruction line="5608" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="MAZEA.42" line="5609">
-      <code>
+      <actions>
         <instruction line="5610" indent="9" name="MOVE" arguments="UP,WENDMISTS" />
         <instruction line="5611" indent="9" name="MOVE" arguments="NORTH,MAZEA.42" />
         <instruction line="5612" indent="9" name="MOVE" arguments="EAST,MAZEA.43" />
         <instruction line="5613" indent="9" name="MOVE" arguments="SOUTH,MAZEA.45" />
         <instruction line="5614" indent="9" name="MOVE" arguments="WEST,MAZEA.80" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="MAZEA.43" line="5615">
-      <code>
+      <actions>
         <instruction line="5616" indent="9" name="MOVE" arguments="WEST,MAZEA.42" />
         <instruction line="5617" indent="9" name="MOVE" arguments="SOUTH,MAZEA.44" />
         <instruction line="5618" indent="9" name="MOVE" arguments="EAST,MAZEA.45" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="MAZEA.44" line="5619">
-      <code>
+      <actions>
         <instruction line="5620" indent="9" name="MOVE" arguments="EAST,MAZEA.43" />
         <instruction line="5621" indent="9" name="MOVE" arguments="DOWN,MAZEA.48" />
         <instruction line="5622" indent="9" name="MOVE" arguments="SOUTH,MAZEA.50" />
         <instruction line="5623" indent="9" name="MOVE" arguments="NORTH,MAZEA.82" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="MAZEA.45" line="5624">
-      <code>
+      <actions>
         <instruction line="5625" indent="9" name="MOVE" arguments="WEST,MAZEA.42" />
         <instruction line="5626" indent="9" name="MOVE" arguments="NORTH,MAZEA.43" />
         <instruction line="5627" indent="9" name="MOVE" arguments="EAST,MAZEA.46" />
         <instruction line="5628" indent="9" name="MOVE" arguments="SOUTH,MAZEA.47" />
         <instruction line="5629" indent="9" name="MOVE" arguments="UP,MAZEA.87" />
         <instruction line="5630" indent="9" name="MOVE" arguments="DOWN,MAZEA.87" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="MAZEA.46" line="5631">
-      <code>
+      <actions>
         <instruction line="5632" indent="9" name="MOVE" arguments="WEST,MAZEA.45" />
         <instruction line="5633" indent="9" name="MOVE" arguments="OUT,MAZEA.45" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="MAZEA.47" line="5634">
-      <code>
+      <actions>
         <instruction line="5635" indent="9" name="MOVE" arguments="EAST,MAZEA.45" />
         <instruction line="5636" indent="9" name="MOVE" arguments="OUT,MAZEA.45" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="MAZEA.48" line="5637">
-      <code>
+      <actions>
         <instruction line="5638" indent="9" name="MOVE" arguments="UP,MAZEA.44" />
         <instruction line="5639" indent="9" name="MOVE" arguments="OUT,MAZEA.44" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="MAZEA.49" line="5640">
-      <code>
+      <actions>
         <instruction line="5641" indent="9" name="MOVE" arguments="EAST,MAZEA.50" />
         <instruction line="5642" indent="9" name="MOVE" arguments="WEST,MAZEA.51" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="MAZEA.50" line="5643">
-      <code>
+      <actions>
         <instruction line="5644" indent="9" name="MOVE" arguments="EAST,MAZEA.44" />
         <instruction line="5645" indent="9" name="MOVE" arguments="WEST,MAZEA.49" />
         <instruction line="5646" indent="9" name="MOVE" arguments="DOWN,MAZEA.51" />
         <instruction line="5647" indent="9" name="MOVE" arguments="SOUTH,MAZEA.52" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="MAZEA.51" line="5648">
-      <code>
+      <actions>
         <instruction line="5649" indent="9" name="MOVE" arguments="WEST,MAZEA.49" />
         <instruction line="5650" indent="9" name="MOVE" arguments="UP,MAZEA.50" />
         <instruction line="5651" indent="9" name="MOVE" arguments="EAST,MAZEA.52" />
         <instruction line="5652" indent="9" name="MOVE" arguments="SOUTH,MAZEA.53" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="MAZEA.52" line="5653">
-      <code>
+      <actions>
         <instruction line="5654" indent="9" name="MOVE" arguments="WEST,MAZEA.50" />
         <instruction line="5655" indent="9" name="MOVE" arguments="EAST,MAZEA.51" />
         <instruction line="5656" indent="9" name="MOVE" arguments="SOUTH,MAZEA.52" />
         <instruction line="5657" indent="9" name="MOVE" arguments="UP,MAZEA.53" />
         <instruction line="5658" indent="9" name="MOVE" arguments="NORTH,MAZEA.55" />
         <instruction line="5659" indent="9" name="MOVE" arguments="DOWN,MAZEA.86" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="MAZEA.53" line="5660">
-      <code>
+      <actions>
         <instruction line="5661" indent="9" name="MOVE" arguments="WEST,MAZEA.51" />
         <instruction line="5662" indent="9" name="MOVE" arguments="NORTH,MAZEA.52" />
         <instruction line="5663" indent="9" name="MOVE" arguments="SOUTH,MAZEA.54" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="MAZEA.54" line="5664">
-      <code>
+      <actions>
         <instruction line="5665" indent="9" name="MOVE" arguments="WEST,MAZEA.53" />
         <instruction line="5666" indent="9" name="MOVE" arguments="OUT,MAZEA.53" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="MAZEA.55" line="5667">
-      <code>
+      <actions>
         <instruction line="5668" indent="9" name="MOVE" arguments="WEST,MAZEA.52" />
         <instruction line="5669" indent="9" name="MOVE" arguments="NORTH,MAZEA.55" />
         <instruction line="5670" indent="9" name="MOVE" arguments="DOWN,MAZEA.56" />
         <instruction line="5671" indent="9" name="MOVE" arguments="EAST,MAZEA.57.PIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="MAZEA.56" line="5672">
-      <code>
+      <actions>
         <instruction line="5673" indent="9" name="MOVE" arguments="UP,MAZEA.55" />
         <instruction line="5674" indent="9" name="MOVE" arguments="OUT,MAZEA.55" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="MAZEA.57.PIT" line="5675">
-      <code>
+      <actions>
         <instruction line="5676" indent="9" name="MOVE" arguments="DOWN,BIRDCHAMBER" />
         <instruction line="5677" indent="9" name="MOVE" arguments="CLIMB,BIRDCHAMBER" />
         <instruction line="5678" indent="9" name="MOVE" arguments="WEST,MAZEA.55" />
         <instruction line="5679" indent="9" name="MOVE" arguments="SOUTH,MAZEA.58" />
         <instruction line="5680" indent="9" name="MOVE" arguments="NORTH,MAZEA.83" />
         <instruction line="5681" indent="9" name="MOVE" arguments="EAST,MAZEA.84" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="MAZEA.58" line="5682">
-      <code>
+      <actions>
         <instruction line="5683" indent="9" name="MOVE" arguments="EAST,MAZEA.57.PIT" />
         <instruction line="5684" indent="9" name="MOVE" arguments="OUT,MAZEA.57.PIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="LONGHALLEAST" line="5685">
-      <code>
+      <actions>
         <instruction line="5686" indent="9" name="MOVE" arguments="EAST,WENDMISTS" />
         <instruction line="5687" indent="9" name="MOVE" arguments="UP,WENDMISTS" />
         <instruction line="5688" indent="9" name="MOVE" arguments="CRAWL,WENDMISTS" />
@@ -10613,31 +10613,31 @@
         <instruction line="5690" indent="9" name="MOVE" arguments="NORTH,CROSSOVER" />
         <instruction line="5691" indent="9" name="MOVE" arguments="DOWN,CROSSOVER" />
         <instruction line="5692" indent="9" name="MOVE" arguments="HOLE,CROSSOVER" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="LONGHALLWEST" line="5693">
-      <code>
+      <actions>
         <instruction line="5694" indent="9" name="MOVE" arguments="EAST,LONGHALLEAST" />
         <instruction line="5695" indent="9" name="MOVE" arguments="NORTH,CROSSOVER" />
         <instruction line="5696" indent="9" name="MOVE" arguments="SOUTH,MAZED.107" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="CROSSOVER" line="5697">
-      <code>
+      <actions>
         <instruction line="5698" indent="9" name="MOVE" arguments="WEST,LONGHALLEAST" />
         <instruction line="5699" indent="9" name="MOVE" arguments="NORTH,DEADEND1" />
         <instruction line="5700" indent="9" name="MOVE" arguments="EAST,WESTSIDE" />
         <instruction line="5701" indent="9" name="MOVE" arguments="SOUTH,LONGHALLWEST" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="DEADEND1" line="5702">
-      <code>
+      <actions>
         <instruction line="5703" indent="9" name="MOVE" arguments="SOUTH,CROSSOVER" />
         <instruction line="5704" indent="9" name="MOVE" arguments="OUT,CROSSOVER" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="COMPLEX" line="5705">
-      <code>
+      <actions>
         <instruction line="5706" indent="9" name="MOVE" arguments="UP,DUSTY" />
         <instruction line="5707" indent="9" name="MOVE" arguments="CLIMB,DUSTY" />
         <instruction line="5708" indent="9" name="MOVE" arguments="WEST,BEDQUILT" />
@@ -10645,17 +10645,17 @@
         <instruction line="5710" indent="9" name="MOVE" arguments="NORTH,SHELL" />
         <instruction line="5711" indent="9" name="MOVE" arguments="SHELL,SHELL" />
         <instruction line="5712" indent="9" name="MOVE" arguments="EAST,ANTEROOM" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="BEDQUILT" line="5713">
-      <code>
+      <actions>
         <instruction line="5714" indent="9" name="MOVE" arguments="EAST,COMPLEX" />
         <instruction line="5715" indent="9" name="MOVE" arguments="WEST,SWISS" />
         <instruction line="5716" indent="9" name="MOVE" arguments="SLAB,SLAB" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="BEDQUILT" line="5717">
-      <code>
+      <actions>
         <instruction line="5718" indent="9" name="ANYOF" arguments="NORTH,SOUTH,UP,DOWN" />
         <instruction line="5719" indent="9" name="CHANCE" arguments="65" />
         <instruction line="5720" indent="13" name="SAY" arguments="CRAWL..CAVEIN" />
@@ -10672,10 +10672,10 @@
         <instruction line="5731" indent="18" name="MOVE" arguments="SOUTH,TALLEWCNYN" />
         <instruction line="5732" indent="12" name="FIN" />
         <instruction line="5733" indent="9" name="FIN" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="BEDQUILT" line="5734">
-      <code>
+      <actions>
         <instruction line="5735" indent="9" name="KEYWORD" arguments="NW" />
         <instruction line="5736" indent="9" name="CHANCE" arguments="50" />
         <instruction line="5737" indent="12" name="SAY" arguments="YOUDIDNTMOVE" />
@@ -10683,10 +10683,10 @@
         <instruction line="5739" indent="12" name="GOTO" arguments="ORIENTAL" />
         <instruction line="5740" indent="9" name="FIN" />
         <instruction line="5741" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="SWISS" line="5742">
-      <code>
+      <actions>
         <instruction line="5743" indent="9" name="MOVE" arguments="NE,BEDQUILT" />
         <instruction line="5744" indent="9" name="MOVE" arguments="WEST,EEND2PIT" />
         <instruction line="5745" indent="9" name="MOVE" arguments="CANYON,TALLEWCNYN" />
@@ -10703,75 +10703,75 @@
         <instruction line="5756" indent="12" name="FIN" />
         <instruction line="5757" indent="12" name="QUIT" />
         <instruction line="5758" indent="9" name="FIN" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="EEND2PIT" line="5759">
-      <code>
+      <actions>
         <instruction line="5760" indent="9" name="MOVE" arguments="EAST,SWISS" />
         <instruction line="5761" indent="9" name="MOVE" arguments="WEST,WEND2PIT" />
         <instruction line="5762" indent="9" name="MOVE" arguments="CROSS,WEND2PIT" />
         <instruction line="5763" indent="9" name="MOVE" arguments="DOWN,EASTPIT" />
         <instruction line="5764" indent="9" name="MOVE" arguments="PIT,EASTPIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="SLAB" line="5765">
-      <code>
+      <actions>
         <instruction line="5766" indent="9" name="MOVE" arguments="SOUTH,WEND2PIT" />
         <instruction line="5767" indent="9" name="MOVE" arguments="UP,SECRETNSCYN" />
         <instruction line="5768" indent="9" name="MOVE" arguments="CLIMB,SECRETNSCYN" />
         <instruction line="5769" indent="9" name="MOVE" arguments="NORTH,BEDQUILT" />
         <instruction line="5770" indent="9" name="MOVE" arguments="BEDQUILT,BEDQUILT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="SECRETNSCYN" line="5771">
-      <code>
+      <actions>
         <instruction line="5772" indent="9" name="MOVE" arguments="DOWN,SLAB" />
         <instruction line="5773" indent="9" name="MOVE" arguments="SLAB,SLAB" />
         <instruction line="5774" indent="9" name="MOVE" arguments="NORTH,MIRRORCNYN" />
         <instruction line="5775" indent="9" name="MOVE" arguments="MIRROR,MIRRORCNYN" />
         <instruction line="5776" indent="9" name="MOVE" arguments="RESERVOIR,RESERVOIR" />
         <instruction line="5777" indent="9" name="MOVE" arguments="SOUTH,SECRETCYNNE1" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="SECRETNSCPAS" line="5778">
-      <code>
+      <actions>
         <instruction line="5779" indent="9" name="MOVE" arguments="NORTH,SECRETJUNCTION" />
         <instruction line="5780" indent="9" name="MOVE" arguments="DOWN,BEDQUILT" />
         <instruction line="5781" indent="9" name="MOVE" arguments="PASSAGE,BEDQUILT" />
         <instruction line="5782" indent="9" name="MOVE" arguments="SOUTH,STALACT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="SECRETJUNCTION" line="5783">
-      <code>
+      <actions>
         <instruction line="5784" indent="9" name="MOVE" arguments="SE,BEDQUILT" />
         <instruction line="5785" indent="9" name="MOVE" arguments="SOUTH,SECRETNSCPAS" />
         <instruction line="5786" indent="9" name="MOVE" arguments="NORTH,WINDOW2" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="LOW" line="5787">
-      <code>
+      <actions>
         <instruction line="5788" indent="9" name="MOVE" arguments="BEDQUILT,BEDQUILT" />
         <instruction line="5789" indent="9" name="MOVE" arguments="SW,SLOPING" />
         <instruction line="5790" indent="9" name="MOVE" arguments="NORTH,DEADEND2" />
         <instruction line="5791" indent="9" name="MOVE" arguments="SE,ORIENTAL" />
         <instruction line="5792" indent="9" name="MOVE" arguments="ORIENTAL,ORIENTAL" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="DEADEND2" line="5793">
-      <code>
+      <actions>
         <instruction line="5794" indent="9" name="MOVE" arguments="SOUTH,LOW" />
         <instruction line="5795" indent="9" name="MOVE" arguments="CRAWL,LOW" />
         <instruction line="5796" indent="9" name="MOVE" arguments="OUT,LOW" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="SECRETEW.TITE" line="5797">
-      <code>
+      <actions>
         <instruction line="5798" indent="9" name="MOVE" arguments="EAST,MTKING" />
         <instruction line="5799" indent="9" name="MOVE" arguments="DOWN,NSCANYONWIDE" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="SECRETEW.TITE" line="5800">
-      <code>
+      <actions>
         <instruction line="5801" indent="9" name="KEYWORD" arguments="WEST" />
         <instruction line="5802" indent="9" name="IFEQ" arguments="DRAGON,0">
           <comment>If it's alive...</comment>
@@ -10781,126 +10781,126 @@
         <instruction line="5805" indent="13" name="GOTO" arguments="SECRETCYNNE1" />
         <instruction line="5806" indent="9" name="FIN" />
         <instruction line="5807" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="NSCANYONWIDE" line="5808">
-      <code>
+      <actions>
         <instruction line="5809" indent="9" name="MOVE" arguments="SOUTH,TIGHTERSTILL" />
         <instruction line="5810" indent="9" name="MOVE" arguments="NORTH,TALLEWCNYN" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="TIGHTERSTILL" line="5811">
-      <code>
+      <actions>
         <instruction line="5812" indent="9" name="MOVE" arguments="NORTH,NSCANYONWIDE" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="TALLEWCNYN" line="5813">
-      <code>
+      <actions>
         <instruction line="5814" indent="9" name="MOVE" arguments="EAST,NSCANYONWIDE" />
         <instruction line="5815" indent="9" name="MOVE" arguments="WEST,DEADEND3" />
         <instruction line="5816" indent="9" name="MOVE" arguments="NORTH,SWISS" />
         <instruction line="5817" indent="9" name="MOVE" arguments="CRAWL,SWISS" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="DEADEND3" line="5818">
-      <code>
+      <actions>
         <instruction line="5819" indent="9" name="MOVE" arguments="SOUTH,TALLEWCNYN" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="MAZEA.80" line="5820">
-      <code>
+      <actions>
         <instruction line="5821" indent="9" name="MOVE" arguments="NORTH,MAZEA.42" />
         <instruction line="5822" indent="9" name="MOVE" arguments="WEST,MAZEA.80" />
         <instruction line="5823" indent="9" name="MOVE" arguments="SOUTH,MAZEA.80" />
         <instruction line="5824" indent="9" name="MOVE" arguments="EAST,MAZEA.81" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="MAZEA.81" line="5825">
-      <code>
+      <actions>
         <instruction line="5826" indent="9" name="MOVE" arguments="WEST,MAZEA.80" />
         <instruction line="5827" indent="9" name="MOVE" arguments="OUT,MAZEA.80" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="MAZEA.82" line="5828">
-      <code>
+      <actions>
         <instruction line="5829" indent="9" name="MOVE" arguments="SOUTH,MAZEA.44" />
         <instruction line="5830" indent="9" name="MOVE" arguments="OUT,MAZEA.44" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="MAZEA.83" line="5831">
-      <code>
+      <actions>
         <instruction line="5832" indent="9" name="MOVE" arguments="SOUTH,MAZEA.57.PIT" />
         <instruction line="5833" indent="9" name="MOVE" arguments="EAST,MAZEA.84" />
         <instruction line="5834" indent="9" name="MOVE" arguments="WEST,MAZEA.85" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="MAZEA.84" line="5835">
-      <code>
+      <actions>
         <instruction line="5836" indent="9" name="MOVE" arguments="NORTH,MAZEA.57.PIT" />
         <instruction line="5837" indent="9" name="MOVE" arguments="WEST,MAZEA.83" />
         <instruction line="5838" indent="9" name="MOVE" arguments="NW,MAZEA.114" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="MAZEA.85" line="5839">
-      <code>
+      <actions>
         <instruction line="5840" indent="9" name="MOVE" arguments="EAST,MAZEA.83" />
         <instruction line="5841" indent="9" name="MOVE" arguments="OUT,MAZEA.83" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="MAZEA.86" line="5842">
-      <code>
+      <actions>
         <instruction line="5843" indent="9" name="MOVE" arguments="UP,MAZEA.52" />
         <instruction line="5844" indent="9" name="MOVE" arguments="OUT,MAZEA.52" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="MAZEA.87" line="5845">
-      <code>
+      <actions>
         <instruction line="5846" indent="9" name="MOVE" arguments="UP,MAZEA.45" />
         <instruction line="5847" indent="9" name="MOVE" arguments="DOWN,MAZEA.45" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="NARROWCORRID" line="5848">
-      <code>
+      <actions>
         <instruction line="5849" indent="9" name="MOVE" arguments="DOWN,WESTPIT" />
         <instruction line="5850" indent="9" name="MOVE" arguments="CLIMB,WESTPIT" />
         <instruction line="5851" indent="9" name="MOVE" arguments="EAST,WESTPIT" />
         <instruction line="5852" indent="9" name="MOVE" arguments="WEST,GIANT" />
         <instruction line="5853" indent="9" name="MOVE" arguments="GIANT,GIANT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="NARROWCORRIDOR" line="5854">
-      <code>
+      <actions>
         <instruction line="5855" indent="9" name="KEYWORD" arguments="JUMP" />
         <instruction line="5856" indent="9" name="GOTO" arguments="WESTPIT" />
         <instruction line="5857" indent="9" name="CALL" arguments="SPLATTER" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="INCLINE" line="5858">
-      <code>
+      <actions>
         <instruction line="5859" indent="9" name="MOVE" arguments="NORTH,CAVERN" />
         <instruction line="5860" indent="9" name="MOVE" arguments="CAVERN,CAVERN" />
         <instruction line="5861" indent="9" name="MOVE" arguments="PASSAGE,CAVERN" />
         <instruction line="5862" indent="9" name="SMOVE" arguments="DOWN,LOW,OOF" />
         <instruction line="5863" indent="9" name="SMOVE" arguments="CLIMB,LOW,OOF" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="GIANT" line="5864">
-      <code>
+      <actions>
         <instruction line="5865" indent="9" name="MOVE" arguments="SOUTH,NARROWCORRID" />
         <instruction line="5866" indent="9" name="MOVE" arguments="CORRIDOR,NARROWCORRID" />
         <instruction line="5867" indent="9" name="MOVE" arguments="EAST,TUNNEL.1" />
         <instruction line="5868" indent="9" name="MOVE" arguments="NORTH,IMMENSENSPASS" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="IMMENSENSPASS" line="5869">
-      <code>
+      <actions>
         <instruction line="5870" indent="9" name="MOVE" arguments="SOUTH,GIANT" />
         <instruction line="5871" indent="9" name="MOVE" arguments="GIANT,GIANT" />
         <instruction line="5872" indent="9" name="MOVE" arguments="PASSAGE,GIANT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="IMMENSENSPASS" line="5873">
-      <code>
+      <actions>
         <instruction line="5874" indent="9" name="ANYOF" arguments="NORTH,ENTER,CAVERN" />
         <instruction line="5875" indent="9" name="IFEQ" arguments="DOOR,0" />
         <instruction line="5876" indent="13" name="SAY" arguments="DOORNEEDSOIL" />
@@ -10908,19 +10908,19 @@
         <instruction line="5878" indent="13" name="GOTO" arguments="CAVERN" />
         <instruction line="5879" indent="9" name="FIN" />
         <instruction line="5880" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="CAVERN" line="5881">
-      <code>
+      <actions>
         <instruction line="5882" indent="9" name="MOVE" arguments="SOUTH,IMMENSENSPASS" />
         <instruction line="5883" indent="9" name="MOVE" arguments="OUT,IMMENSENSPASS" />
         <instruction line="5884" indent="9" name="MOVE" arguments="GIANT,GIANT" />
         <instruction line="5885" indent="9" name="MOVE" arguments="WEST,INCLINE" />
         <instruction line="5886" indent="9" name="MOVE" arguments="INCLINE,INCLINE" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="CAVERN" line="5887">
-      <code>
+      <actions>
         <instruction line="5888" indent="9" name="ANYOF" arguments="DOWN,JUMP">
           <comment>jumping into whirlpool</comment>
         </instruction>
@@ -10957,42 +10957,42 @@
         <instruction line="5919" indent="12" name="SAY" arguments="OK" />
         <instruction line="5920" indent="9" name="FIN" />
         <instruction line="5921" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="SOFT" line="5922">
-      <code>
+      <actions>
         <instruction line="5923" indent="9" name="MOVE" arguments="WEST,SWISS" />
         <instruction line="5924" indent="9" name="MOVE" arguments="OUT,SWISS" />
         <instruction line="5925" indent="9" name="MOVE" arguments="SWISS,SWISS" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="ORIENTAL" line="5926">
-      <code>
+      <actions>
         <instruction line="5927" indent="9" name="MOVE" arguments="SE,SWISS" />
         <instruction line="5928" indent="9" name="MOVE" arguments="WEST,LOW" />
         <instruction line="5929" indent="9" name="MOVE" arguments="CRAWL,LOW" />
         <instruction line="5930" indent="9" name="MOVE" arguments="UP,MISTY" />
         <instruction line="5931" indent="9" name="MOVE" arguments="NORTH,MISTY" />
         <instruction line="5932" indent="9" name="MOVE" arguments="CAVERN,MISTY" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="MISTY" line="5933">
-      <code>
+      <actions>
         <instruction line="5934" indent="9" name="MOVE" arguments="SOUTH,ORIENTAL" />
         <instruction line="5935" indent="9" name="MOVE" arguments="ORIENTAL,ORIENTAL" />
         <instruction line="5936" indent="9" name="MOVE" arguments="WEST,ALCOVE" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="MISTY" line="5937">
-      <code>
+      <actions>
         <instruction line="5938" indent="9" name="KEYWORD" arguments="JUMP" />
         <instruction line="5939" indent="9" name="GOTO" arguments="CAVERN" />
         <instruction line="5940" indent="9" name="CALL" arguments="SPLATTER" />
         <instruction line="5941" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="ALCOVE" line="5942">
-      <code>
+      <actions>
         <instruction line="5943" indent="9" name="ANYOF" arguments="EAST,PASSAGE,PLOVER" />
         <instruction line="5944" indent="9" name="IFEQ" arguments="INVCT,0" />
         <instruction line="5945" indent="12" name="GOTO" arguments="PLOVER" />
@@ -11008,16 +11008,16 @@
         <instruction line="5955" indent="12" name="FIN" />
         <instruction line="5956" indent="9" name="FIN" />
         <instruction line="5957" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="ALCOVE" line="5958">
-      <code>
+      <actions>
         <instruction line="5959" indent="9" name="MOVE" arguments="NW,MISTY" />
         <instruction line="5960" indent="9" name="MOVE" arguments="CAVERN,MISTY" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="PLOVER" line="5961">
-      <code>
+      <actions>
         <instruction line="5962" indent="9" name="AT" arguments="PLOVER">
           <comment>'cause can get here via "SAY PLOVER" too</comment>
         </instruction>
@@ -11032,10 +11032,10 @@
         <instruction line="5971" indent="12" name="GOTO" arguments="Y2" />
         <instruction line="5972" indent="12" name="QUIT" />
         <instruction line="5973" indent="9" name="FIN" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="PLOVER" line="5974">
-      <code>
+      <actions>
         <instruction line="5975" indent="9" name="ANYOF" arguments="WEST,PASSAGE,ALCOVE" />
         <instruction line="5976" indent="9" name="IFEQ" arguments="INVCT,0" />
         <instruction line="5977" indent="12" name="GOTO" arguments="ALCOVE" />
@@ -11051,39 +11051,39 @@
         <instruction line="5987" indent="12" name="FIN" />
         <instruction line="5988" indent="9" name="FIN" />
         <instruction line="5989" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="PLOVER" line="5990">
-      <code>
+      <actions>
         <instruction line="5991" indent="9" name="MOVE" arguments="NE,DARK" />
         <instruction line="5992" indent="9" name="MOVE" arguments="DARK,DARK" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="DARK" line="5993">
-      <code>
+      <actions>
         <instruction line="5994" indent="9" name="MOVE" arguments="SOUTH,PLOVER" />
         <instruction line="5995" indent="9" name="MOVE" arguments="PLOVER,PLOVER" />
         <instruction line="5996" indent="9" name="MOVE" arguments="OUT,PLOVER" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="ARCHED" line="5997">
-      <code>
+      <actions>
         <instruction line="5998" indent="9" name="MOVE" arguments="DOWN,SHELL" />
         <instruction line="5999" indent="9" name="MOVE" arguments="SHELL,SHELL" />
         <instruction line="6000" indent="9" name="MOVE" arguments="UP,ARCH.COR.1" />
         <instruction line="6001" indent="9" name="MOVE" arguments="EAST,ARCH.COR.1" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="SHELL" line="6002">
-      <code>
+      <actions>
         <instruction line="6003" indent="9" name="MOVE" arguments="UP,ARCHED" />
         <instruction line="6004" indent="9" name="MOVE" arguments="HALL,ARCHED" />
         <instruction line="6005" indent="9" name="MOVE" arguments="DOWN,RAGGEDCORRID" />
         <instruction line="6006" indent="9" name="MOVE" arguments="CORRIDOR,RAGGEDCORRID" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="SHELL" line="6007">
-      <code>
+      <actions>
         <instruction line="6008" indent="9" name="ANYOF" arguments="SOUTH,COMPLEX" />
         <instruction line="6009" indent="9" name="IFHAVE" arguments="CLAM" />
         <instruction line="6010" indent="13" name="SAY" arguments="CLAM.2.BIG" />
@@ -11094,32 +11094,32 @@
         <instruction line="6015" indent="18" name="GOTO" arguments="COMPLEX" />
         <instruction line="6016" indent="9" name="EOF" />
         <instruction line="6017" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="RAGGEDCORRID" line="6018">
-      <code>
+      <actions>
         <instruction line="6019" indent="9" name="MOVE" arguments="UP,SHELL" />
         <instruction line="6020" indent="9" name="MOVE" arguments="SHELL,SHELL" />
         <instruction line="6021" indent="9" name="MOVE" arguments="DOWN,CULDESAC" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="CULDESAC" line="6022">
-      <code>
+      <actions>
         <instruction line="6023" indent="9" name="MOVE" arguments="UP,RAGGEDCORRID" />
         <instruction line="6024" indent="9" name="MOVE" arguments="OUT,RAGGEDCORRID" />
         <instruction line="6025" indent="9" name="MOVE" arguments="CORRIDOR,RAGGEDCORRID" />
         <instruction line="6026" indent="9" name="MOVE" arguments="SHELL,SHELL" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="ANTEROOM" line="6027">
-      <code>
+      <actions>
         <instruction line="6028" indent="9" name="MOVE" arguments="UP,COMPLEX" />
         <instruction line="6029" indent="9" name="MOVE" arguments="WEST,BEDQUILT" />
         <instruction line="6030" indent="9" name="MOVE" arguments="EAST,WITTSEND" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="MAZED.107" line="6031">
-      <code>
+      <actions>
         <instruction line="6032" indent="9" name="MOVE" arguments="SOUTH,MAZED.131" />
         <instruction line="6033" indent="9" name="MOVE" arguments="SW,MAZED.132" />
         <instruction line="6034" indent="9" name="MOVE" arguments="NE,MAZED.133" />
@@ -11130,10 +11130,10 @@
         <instruction line="6039" indent="9" name="MOVE" arguments="WEST,MAZED.138" />
         <instruction line="6040" indent="9" name="MOVE" arguments="NORTH,MAZED.139" />
         <instruction line="6041" indent="9" name="MOVE" arguments="DOWN,LONGHALLWEST" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="WITTSEND" line="6042">
-      <code>
+      <actions>
         <instruction line="6043" indent="9" name="ANYOF" arguments="NORTH,SOUTH,EAST,UP,DOWN,NE,NW,SE,SW" />
         <instruction line="6044" indent="9" name="CHANCE" arguments="95" />
         <instruction line="6045" indent="13" name="GOTO" arguments="WITTSEND" />
@@ -11141,49 +11141,49 @@
         <instruction line="6047" indent="13" name="GOTO" arguments="ANTEROOM" />
         <instruction line="6048" indent="9" name="FIN" />
         <instruction line="6049" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="WITTSEND" line="6050">
-      <code>
+      <actions>
         <instruction line="6051" indent="9" name="KEYWORD" arguments="WEST" />
         <instruction line="6052" indent="9" name="GOTO" arguments="WITTSEND" />
         <instruction line="6053" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="MIRRORCNYN" line="6054">
-      <code>
+      <actions>
         <instruction line="6055" indent="9" name="KEYWORD" arguments="MIRROR" />
         <instruction line="6056" indent="9" name="SAY" arguments="TOO.FAR.UP" />
         <instruction line="6057" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="MIRRORCNYN" line="6058">
-      <code>
+      <actions>
         <instruction line="6059" indent="9" name="MOVE" arguments="SOUTH,SECRETNSCYN" />
         <instruction line="6060" indent="9" name="MOVE" arguments="NORTH,RESERVOIR" />
         <instruction line="6061" indent="9" name="MOVE" arguments="RESERVOIR,RESERVOIR" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="WINDOW2" line="6062">
-      <code>
+      <actions>
         <instruction line="6063" indent="9" name="MOVE" arguments="WEST,SECRETJUNCTION" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="WINDOW2" line="6064">
-      <code>
+      <actions>
         <instruction line="6065" indent="9" name="KEYWORD" arguments="JUMP" />
         <instruction line="6066" indent="9" name="SAY" arguments="BROKENECK" />
         <instruction line="6067" indent="9" name="GOTO" arguments="MIRRORCNYN" />
         <instruction line="6068" indent="9" name="CALL" arguments="CORONER" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="STALACT" line="6069">
-      <code>
+      <actions>
         <instruction line="6070" indent="9" name="MOVE" arguments="NORTH,SECRETNSCPAS" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="STALACT" line="6071">
-      <code>
+      <actions>
         <instruction line="6072" indent="9" name="ANYOF" arguments="DOWN,JUMP,CLIMB" />
         <instruction line="6073" indent="9" name="CHANCE" arguments="40" />
         <instruction line="6074" indent="13" name="GOTO" arguments="MAZEA.50" />
@@ -11194,10 +11194,10 @@
         <instruction line="6079" indent="18" name="GOTO" arguments="MAZEA.45" />
         <instruction line="6080" indent="9" name="EOF" />
         <instruction line="6081" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="MAZED.112" line="6082">
-      <code>
+      <actions>
         <instruction line="6083" indent="9" name="MOVE" arguments="SW,MAZED.131" />
         <instruction line="6084" indent="9" name="MOVE" arguments="NORTH,MAZED.132" />
         <instruction line="6085" indent="9" name="MOVE" arguments="EAST,MAZED.133" />
@@ -11208,20 +11208,20 @@
         <instruction line="6090" indent="9" name="MOVE" arguments="DOWN,MAZED.138" />
         <instruction line="6091" indent="9" name="MOVE" arguments="UP,MAZED.139" />
         <instruction line="6092" indent="9" name="MOVE" arguments="SOUTH,MAZED.140" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="RESERVOIR" line="6093">
-      <code>
+      <actions>
         <instruction line="6094" indent="9" name="MOVE" arguments="SOUTH,MIRRORCNYN" />
         <instruction line="6095" indent="9" name="MOVE" arguments="OUT,MIRRORCNYN" />
         <instruction line="6096" indent="9" name="MOVE" arguments="MIRROR,MIRRORCNYN" />
         <instruction line="6097" indent="9" name="ANYOF" arguments="NORTH,CROSS" />
         <instruction line="6098" indent="9" name="SAY" arguments="CANT.SWIM" />
         <instruction line="6099" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="RESERVOIR.N" line="6100">
-      <code>
+      <actions>
         <instruction line="6101" indent="9" name="MOVE" arguments="NORTH,WARM" />
         <instruction line="6102" indent="9" name="MOVE" arguments="PASSAGE,WARM" />
         <instruction line="6103" indent="9" name="MOVE" arguments="WARM,WARM" />
@@ -11235,18 +11235,18 @@
         <instruction line="6111" indent="12" name="SAY" arguments="CANT.SWIM" />
         <instruction line="6112" indent="9" name="FIN" />
         <instruction line="6113" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="WARM" line="6114">
-      <code>
+      <actions>
         <instruction line="6115" indent="9" name="MOVE" arguments="SOUTH,RESERVOIR.N" />
         <instruction line="6116" indent="9" name="MOVE" arguments="RESERVOIR,RESERVOIR.N" />
         <instruction line="6117" indent="9" name="MOVE" arguments="NORTHEAST,BALCONY" />
         <instruction line="6118" indent="9" name="MOVE" arguments="BALCONY,BALCONY" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="BALCONY" line="6119">
-      <code>
+      <actions>
         <instruction line="6120" indent="9" name="MOVE" arguments="WEST,WARM" />
         <instruction line="6121" indent="9" name="MOVE" arguments="OUT,WARM" />
         <instruction line="6122" indent="9" name="MOVE" arguments="WARM,WARM" />
@@ -11254,22 +11254,22 @@
         <instruction line="6124" indent="9" name="KEYWORD" arguments="JUMP" />
         <instruction line="6125" indent="9" name="GOTO" arguments="YLEM" />
         <instruction line="6126" indent="9" name="CALL" arguments="SPLATTER" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="MAZEA.114" line="6127">
-      <code>
+      <actions>
         <instruction line="6128" indent="9" name="MOVE" arguments="SE,MAZEA.84" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="SWOFCHASM" line="6129">
-      <code>
+      <actions>
         <instruction line="6130" indent="9" name="MOVE" arguments="SW,SLOPING" />
         <instruction line="6131" indent="9" name="MOVE" arguments="SLOPING,SLOPING" />
         <instruction line="6132" indent="9" name="MOVE" arguments="CORRIDOR,SLOPING" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="SWOFCHASM" line="6133">
-      <code>
+      <actions>
         <instruction line="6134" indent="9" name="KEYWORD" arguments="THROW" />
         <instruction line="6135" indent="9" name="IFEQ" arguments="STATUS,1" />
         <instruction line="6136" indent="12" name="OR" />
@@ -11319,10 +11319,10 @@
         <instruction line="6176" indent="12" name="FIN" />
         <instruction line="6177" indent="9" name="FIN" />
         <instruction line="6178" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="SWOFCHASM" line="6179">
-      <code>
+      <actions>
         <instruction line="6180" indent="9" name="ANYOF" arguments="CROSS,NE" />
         <instruction line="6181" indent="9" name="IFGT" arguments="CHASM,0" />
         <instruction line="6182" indent="12" name="SAY" arguments="NO.BRIDGE" />
@@ -11345,10 +11345,10 @@
         <instruction line="6199" indent="12" name="FIN" />
         <instruction line="6200" indent="9" name="FIN" />
         <instruction line="6201" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="SWOFCHASM" line="6202">
-      <code>
+      <actions>
         <instruction line="6203" indent="9" name="KEYWORD" arguments="JUMP" />
         <instruction line="6204" indent="9" name="IFEQ" arguments="CHASM,0" />
         <instruction line="6205" indent="12" name="SAY" arguments="TRYTHEBRIDGE" />
@@ -11357,34 +11357,34 @@
         <instruction line="6208" indent="12" name="CALL" arguments="SPLATTER" />
         <instruction line="6209" indent="9" name="FIN" />
         <instruction line="6210" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="SLOPING" line="6211">
-      <code>
+      <actions>
         <instruction line="6212" indent="9" name="MOVE" arguments="DOWN,LOW" />
         <instruction line="6213" indent="9" name="MOVE" arguments="UP,SWOFCHASM" />
         <instruction line="6214" indent="9" name="MOVE" arguments="CHASM,SWOFCHASM" />
         <instruction line="6215" indent="9" name="MOVE" arguments="LOW,LOW" />
         <instruction line="6216" indent="9" name="MOVE" arguments="OUT,LOW" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="SECRETCYNNE1" line="6217">
-      <code>
+      <actions>
         <instruction line="6218" indent="9" name="KEYWORD" arguments="RUG" />
         <instruction line="6219" indent="9" name="IFEQ" arguments="DRAGON,0" />
         <instruction line="6220" indent="12" name="SAY" arguments="DRAGON.RUG" />
         <instruction line="6221" indent="12" name="QUIT" />
         <instruction line="6222" indent="9" name="FIN" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="SECRETCYNNE1" line="6223">
-      <code>
+      <actions>
         <instruction line="6224" indent="9" name="MOVE" arguments="NORTH,SECRETNSCYN" />
         <instruction line="6225" indent="9" name="MOVE" arguments="OUT,SECRETNSCYN" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="SECRETCYNNE1" line="6226">
-      <code>
+      <actions>
         <instruction line="6227" indent="9" name="ANYOF" arguments="FORWARD,EAST" />
         <instruction line="6228" indent="9" name="IFEQ" arguments="DRAGON,0" />
         <instruction line="6229" indent="13" name="SAY" arguments="PAST.DRAGON" />
@@ -11392,25 +11392,25 @@
         <instruction line="6231" indent="13" name="GOTO" arguments="SECRETEW.TITE" />
         <instruction line="6232" indent="9" name="FIN" />
         <instruction line="6233" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="SECRETCYNNE2" line="6234">
-      <code>
+      <actions>
         <instruction line="6235" indent="9" name="KEYWORD" arguments="RUG" />
         <instruction line="6236" indent="9" name="IFEQ" arguments="DRAGON,0" />
         <instruction line="6237" indent="12" name="SAY" arguments="DRAGON.RUG" />
         <instruction line="6238" indent="12" name="QUIT" />
         <instruction line="6239" indent="9" name="FIN" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="SECRETCYNNE2" line="6240">
-      <code>
+      <actions>
         <instruction line="6241" indent="9" name="MOVE" arguments="EAST,SECRETEW.TITE" />
         <instruction line="6242" indent="9" name="MOVE" arguments="OUT,SECRETEW.TITE" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="SECRETCYNNE2" line="6243">
-      <code>
+      <actions>
         <instruction line="6244" indent="9" name="ANYOF" arguments="FORWARD,NORTH" />
         <instruction line="6245" indent="9" name="IFEQ" arguments="DRAGON,0" />
         <instruction line="6246" indent="13" name="SAY" arguments="PAST.DRAGON" />
@@ -11418,10 +11418,10 @@
         <instruction line="6248" indent="13" name="GOTO" arguments="SECRETNSCYN" />
         <instruction line="6249" indent="9" name="FIN" />
         <instruction line="6250" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="NEOFCHASM" line="6251">
-      <code>
+      <actions>
         <instruction line="6252" indent="9" name="KEYWORD" arguments="RELEASE,BEAR" />
         <instruction line="6253" indent="9" name="HAVE" arguments="BEAR" />
         <instruction line="6254" indent="9" name="NEAR" arguments="TROLL" />
@@ -11431,10 +11431,10 @@
         <instruction line="6258" indent="9" name="APPORT" arguments="TROLL2,SWOFCHASM" />
         <instruction line="6259" indent="9" name="DROP" arguments="BEAR" />
         <instruction line="6260" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="NEOFCHASM" line="6261">
-      <code>
+      <actions>
         <instruction line="6262" indent="9" name="KEYWORD" arguments="THROW" />
         <instruction line="6263" indent="9" name="IFEQ" arguments="STATUS,1" />
         <instruction line="6264" indent="12" name="OR" />
@@ -11484,10 +11484,10 @@
         <instruction line="6304" indent="12" name="FIN" />
         <instruction line="6305" indent="9" name="FIN" />
         <instruction line="6306" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="NEOFCHASM" line="6307">
-      <code>
+      <actions>
         <instruction line="6308" indent="9" name="ANYOF" arguments="CROSS,SW" />
         <instruction line="6309" indent="9" name="IFGT" arguments="CHASM,0" />
         <instruction line="6310" indent="12" name="SAY" arguments="NO.BRIDGE" />
@@ -11538,10 +11538,10 @@
         <instruction line="6351" indent="12" name="FIN" />
         <instruction line="6352" indent="9" name="FIN" />
         <instruction line="6353" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="NEOFCHASM" line="6354">
-      <code>
+      <actions>
         <instruction line="6355" indent="9" name="KEYWORD" arguments="JUMP" />
         <instruction line="6356" indent="9" name="IFEQ" arguments="CHASM,0" />
         <instruction line="6357" indent="12" name="SAY" arguments="TRYTHEBRIDGE" />
@@ -11550,29 +11550,29 @@
         <instruction line="6360" indent="12" name="CALL" arguments="SPLATTER" />
         <instruction line="6361" indent="9" name="FIN" />
         <instruction line="6362" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="NEOFCHASM" line="6363">
-      <code>
+      <actions>
         <instruction line="6364" indent="9" name="MOVE" arguments="NE,CORRIDOR" />
         <instruction line="6365" indent="9" name="MOVE" arguments="CORRIDOR,CORRIDOR" />
         <instruction line="6366" indent="9" name="MOVE" arguments="FORK,FORK" />
         <instruction line="6367" indent="9" name="MOVE" arguments="VIEW,BREATHTAKER" />
         <instruction line="6368" indent="9" name="MOVE" arguments="BARREN,BARREN" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="CORRIDOR" line="6369">
-      <code>
+      <actions>
         <instruction line="6370" indent="9" name="MOVE" arguments="CHASM,NEOFCHASM" />
         <instruction line="6371" indent="9" name="MOVE" arguments="WEST,NEOFCHASM" />
         <instruction line="6372" indent="9" name="MOVE" arguments="EAST,FORK" />
         <instruction line="6373" indent="9" name="MOVE" arguments="FORK,FORK" />
         <instruction line="6374" indent="9" name="MOVE" arguments="VIEW,BREATHTAKER" />
         <instruction line="6375" indent="9" name="MOVE" arguments="BARREN,BARREN" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="FORK" line="6376">
-      <code>
+      <actions>
         <instruction line="6377" indent="9" name="MOVE" arguments="CHASM,NEOFCHASM" />
         <instruction line="6378" indent="9" name="MOVE" arguments="WEST,CORRIDOR" />
         <instruction line="6379" indent="9" name="MOVE" arguments="CORRIDOR,CORRIDOR" />
@@ -11583,37 +11583,37 @@
         <instruction line="6384" indent="9" name="MOVE" arguments="DOWN,LIMESTONE" />
         <instruction line="6385" indent="9" name="MOVE" arguments="VIEW,BREATHTAKER" />
         <instruction line="6386" indent="9" name="MOVE" arguments="BARREN,BARREN" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="WARMJUNCTN" line="6387">
-      <code>
+      <actions>
         <instruction line="6388" indent="9" name="MOVE" arguments="SOUTH,FORK" />
         <instruction line="6389" indent="9" name="MOVE" arguments="FORK,FORK" />
         <instruction line="6390" indent="9" name="MOVE" arguments="NORTH,BREATHTAKER" />
         <instruction line="6391" indent="9" name="MOVE" arguments="VIEW,BREATHTAKER" />
         <instruction line="6392" indent="9" name="MOVE" arguments="EAST,BOULDERS" />
         <instruction line="6393" indent="9" name="MOVE" arguments="CRAWL,BOULDERS" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="BREATHTAKER" line="6394">
-      <code>
+      <actions>
         <instruction line="6395" indent="9" name="MOVE" arguments="SOUTH,WARMJUNCTN" />
         <instruction line="6396" indent="9" name="MOVE" arguments="PASSAGE,WARMJUNCTN" />
         <instruction line="6397" indent="9" name="MOVE" arguments="OUT,WARMJUNCTN" />
         <instruction line="6398" indent="9" name="MOVE" arguments="FORK,FORK" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="BREATHTAKER" line="6399">
-      <code>
+      <actions>
         <instruction line="6400" indent="9" name="ANYOF" arguments="JUMP,DOWN,CLIMB" />
         <instruction line="6401" indent="9" name="GOTO" arguments="YLEM" />
         <instruction line="6402" indent="9" name="CALL" arguments="SPLATTER">
           <comment>let him plummet to a painful death.</comment>
         </instruction>
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="BREATHTAKER" line="6403">
-      <code>
+      <actions>
         <instruction line="6404" indent="9" name="ANYOF" arguments="VALLEY,CROSS,GORGE,NORTH" />
         <instruction line="6405" indent="9" name="IFEQ" arguments="GORGE,0" />
         <instruction line="6406" indent="12" name="SAY" arguments="NO.ARCH" />
@@ -11640,19 +11640,19 @@
         <instruction line="6427" indent="12" name="FIN" />
         <instruction line="6428" indent="9" name="FIN" />
         <instruction line="6429" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="BOULDERS" line="6430">
-      <code>
+      <actions>
         <instruction line="6431" indent="9" name="MOVE" arguments="WEST,WARMJUNCTN" />
         <instruction line="6432" indent="9" name="MOVE" arguments="OUT,WARMJUNCTN" />
         <instruction line="6433" indent="9" name="MOVE" arguments="CRAWL,WARMJUNCTN" />
         <instruction line="6434" indent="9" name="MOVE" arguments="FORK,FORK" />
         <instruction line="6435" indent="9" name="MOVE" arguments="VIEW,BREATHTAKER" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="LIMESTONE" line="6436">
-      <code>
+      <actions>
         <instruction line="6437" indent="9" name="MOVE" arguments="NORTH,FORK" />
         <instruction line="6438" indent="9" name="MOVE" arguments="UP,FORK" />
         <instruction line="6439" indent="9" name="MOVE" arguments="FORK,FORK" />
@@ -11660,10 +11660,10 @@
         <instruction line="6441" indent="9" name="MOVE" arguments="DOWN,BARREN" />
         <instruction line="6442" indent="9" name="MOVE" arguments="BARREN,BARREN" />
         <instruction line="6443" indent="9" name="MOVE" arguments="VIEW,BREATHTAKER" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="BARREN" line="6444">
-      <code>
+      <actions>
         <instruction line="6445" indent="9" name="MOVE" arguments="WEST,LIMESTONE" />
         <instruction line="6446" indent="9" name="MOVE" arguments="UP,LIMESTONE" />
         <instruction line="6447" indent="9" name="MOVE" arguments="FORK,FORK" />
@@ -11672,10 +11672,10 @@
         <instruction line="6450" indent="9" name="MOVE" arguments="BARREN,BEARHERE" />
         <instruction line="6451" indent="9" name="MOVE" arguments="ENTER,BEARHERE" />
         <instruction line="6452" indent="9" name="MOVE" arguments="VIEW,BREATHTAKER" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="BEARHERE" line="6453">
-      <code>
+      <actions>
         <instruction line="6454" indent="9" name="KEYWORD" arguments="GET,AXE" />
         <instruction line="6455" indent="9" name="NEAR" arguments="AXE" />
         <instruction line="6456" indent="9" name="IFHAVE" arguments="AXE" />
@@ -11686,18 +11686,18 @@
         <instruction line="6461" indent="12" name="NAME" arguments="CANTGETAXE,ARG2" />
         <instruction line="6462" indent="12" name="QUIT" />
         <instruction line="6463" indent="9" name="FIN" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="BEARHERE" line="6464">
-      <code>
+      <actions>
         <instruction line="6465" indent="9" name="MOVE" arguments="WEST,BARREN" />
         <instruction line="6466" indent="9" name="MOVE" arguments="OUT,BARREN" />
         <instruction line="6467" indent="9" name="MOVE" arguments="FORK,FORK" />
         <instruction line="6468" indent="9" name="MOVE" arguments="VIEW,BREATHTAKER" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="MAZED.131" line="6469">
-      <code>
+      <actions>
         <instruction line="6470" indent="9" name="MOVE" arguments="WEST,MAZED.107" />
         <instruction line="6471" indent="9" name="MOVE" arguments="SE,MAZED.132" />
         <instruction line="6472" indent="9" name="MOVE" arguments="NW,MAZED.133" />
@@ -11708,10 +11708,10 @@
         <instruction line="6477" indent="9" name="MOVE" arguments="NORTH,MAZED.138" />
         <instruction line="6478" indent="9" name="MOVE" arguments="SOUTH,MAZED.139" />
         <instruction line="6479" indent="9" name="MOVE" arguments="EAST,MAZED.112" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="MAZED.132" line="6480">
-      <code>
+      <actions>
         <instruction line="6481" indent="9" name="MOVE" arguments="NW,MAZED.107" />
         <instruction line="6482" indent="9" name="MOVE" arguments="UP,MAZED.131" />
         <instruction line="6483" indent="9" name="MOVE" arguments="NORTH,MAZED.133" />
@@ -11722,10 +11722,10 @@
         <instruction line="6488" indent="9" name="MOVE" arguments="EAST,MAZED.138" />
         <instruction line="6489" indent="9" name="MOVE" arguments="DOWN,MAZED.139" />
         <instruction line="6490" indent="9" name="MOVE" arguments="SE,MAZED.112" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="MAZED.133" line="6491">
-      <code>
+      <actions>
         <instruction line="6492" indent="9" name="MOVE" arguments="UP,MAZED.107" />
         <instruction line="6493" indent="9" name="MOVE" arguments="DOWN,MAZED.131" />
         <instruction line="6494" indent="9" name="MOVE" arguments="WEST,MAZED.132" />
@@ -11736,10 +11736,10 @@
         <instruction line="6499" indent="9" name="MOVE" arguments="NW,MAZED.138" />
         <instruction line="6500" indent="9" name="MOVE" arguments="SE,MAZED.139" />
         <instruction line="6501" indent="9" name="MOVE" arguments="SOUTH,MAZED.112" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="MAZED.134" line="6502">
-      <code>
+      <actions>
         <instruction line="6503" indent="9" name="MOVE" arguments="NE,MAZED.107" />
         <instruction line="6504" indent="9" name="MOVE" arguments="NORTH,MAZED.131" />
         <instruction line="6505" indent="9" name="MOVE" arguments="NW,MAZED.132" />
@@ -11750,10 +11750,10 @@
         <instruction line="6510" indent="9" name="MOVE" arguments="UP,MAZED.138" />
         <instruction line="6511" indent="9" name="MOVE" arguments="WEST,MAZED.139" />
         <instruction line="6512" indent="9" name="MOVE" arguments="SW,MAZED.112" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="MAZED.135" line="6513">
-      <code>
+      <actions>
         <instruction line="6514" indent="9" name="MOVE" arguments="NORTH,MAZED.107" />
         <instruction line="6515" indent="9" name="MOVE" arguments="SE,MAZED.131" />
         <instruction line="6516" indent="9" name="MOVE" arguments="DOWN,MAZED.132" />
@@ -11764,10 +11764,10 @@
         <instruction line="6521" indent="9" name="MOVE" arguments="NE,MAZED.138" />
         <instruction line="6522" indent="9" name="MOVE" arguments="NW,MAZED.139" />
         <instruction line="6523" indent="9" name="MOVE" arguments="UP,MAZED.112" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="MAZED.136" line="6524">
-      <code>
+      <actions>
         <instruction line="6525" indent="9" name="MOVE" arguments="EAST,MAZED.107" />
         <instruction line="6526" indent="9" name="MOVE" arguments="WEST,MAZED.131" />
         <instruction line="6527" indent="9" name="MOVE" arguments="UP,MAZED.132" />
@@ -11778,10 +11778,10 @@
         <instruction line="6532" indent="9" name="MOVE" arguments="SE,MAZED.138" />
         <instruction line="6533" indent="9" name="MOVE" arguments="NE,MAZED.139" />
         <instruction line="6534" indent="9" name="MOVE" arguments="NORTH,MAZED.112" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="MAZED.137" line="6535">
-      <code>
+      <actions>
         <instruction line="6536" indent="9" name="MOVE" arguments="SE,MAZED.107" />
         <instruction line="6537" indent="9" name="MOVE" arguments="NE,MAZED.131" />
         <instruction line="6538" indent="9" name="MOVE" arguments="SOUTH,MAZED.132" />
@@ -11792,10 +11792,10 @@
         <instruction line="6543" indent="9" name="MOVE" arguments="SW,MAZED.138" />
         <instruction line="6544" indent="9" name="MOVE" arguments="EAST,MAZED.139" />
         <instruction line="6545" indent="9" name="MOVE" arguments="WEST,MAZED.112" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="MAZED.138" line="6546">
-      <code>
+      <actions>
         <instruction line="6547" indent="9" name="MOVE" arguments="DOWN,MAZED.107" />
         <instruction line="6548" indent="9" name="MOVE" arguments="EAST,MAZED.131" />
         <instruction line="6549" indent="9" name="MOVE" arguments="NE,MAZED.132" />
@@ -11806,10 +11806,10 @@
         <instruction line="6554" indent="9" name="MOVE" arguments="SE,MAZED.137" />
         <instruction line="6555" indent="9" name="MOVE" arguments="SW,MAZED.139" />
         <instruction line="6556" indent="9" name="MOVE" arguments="NW,MAZED.112" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="MAZED.139" line="6557">
-      <code>
+      <actions>
         <instruction line="6558" indent="9" name="MOVE" arguments="SW,MAZED.107" />
         <instruction line="6559" indent="9" name="MOVE" arguments="NW,MAZED.131" />
         <instruction line="6560" indent="9" name="MOVE" arguments="EAST,MAZED.132" />
@@ -11820,16 +11820,16 @@
         <instruction line="6565" indent="9" name="MOVE" arguments="UP,MAZED.137" />
         <instruction line="6566" indent="9" name="MOVE" arguments="SOUTH,MAZED.138" />
         <instruction line="6567" indent="9" name="MOVE" arguments="NE,MAZED.112" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="MAZED.140" line="6568">
-      <code>
+      <actions>
         <instruction line="6569" indent="9" name="MOVE" arguments="NORTH,MAZED.112" />
         <instruction line="6570" indent="9" name="MOVE" arguments="OUT,MAZED.112" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="MAZED.140" line="6571">
-      <code>
+      <actions>
         <instruction line="6572" indent="9" name="KEYWORD" arguments="DROP,COINS" />
         <instruction line="6573" indent="9" name="HAVE" arguments="COINS" />
         <instruction line="6574" indent="9" name="APPORT" arguments="COINS,LIMBO" />
@@ -11837,30 +11837,30 @@
         <instruction line="6576" indent="9" name="SAY" arguments="OK" />
         <instruction line="6577" indent="9" name="SAY" arguments="BATTERIES" />
         <instruction line="6578" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="LIMBO" line="6579">
-      <code>
+      <actions>
         <instruction line="6580" indent="9" name="MOVE" arguments="OUT,BUILDING">
           <comment>kludge to get out of here if needed</comment>
         </instruction>
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="SANDSTONE" line="6581">
-      <code>
+      <actions>
         <instruction line="6582" indent="9" name="MOVE" arguments="WEST,MISTS" />
         <instruction line="6583" indent="9" name="MOVE" arguments="OUT,MISTS" />
         <instruction line="6584" indent="9" name="MOVE" arguments="MISTS,MISTS" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="MORION" line="6585">
-      <code>
+      <actions>
         <instruction line="6586" indent="9" name="MOVE" arguments="SOUTH,MTKING" />
         <instruction line="6587" indent="9" name="MOVE" arguments="OUT,MTKING" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="VAULT" line="6588">
-      <code>
+      <actions>
         <instruction line="6589" indent="9" name="ANYOF" arguments="UP,OUT,NORTH" />
         <instruction line="6590" indent="9" name="IFEQ" arguments="SAFE,1" />
         <instruction line="6591" indent="12" name="SAY" arguments="SAFE.BLOCKS" />
@@ -11868,10 +11868,10 @@
         <instruction line="6593" indent="12" name="GOTO" arguments="MTKING" />
         <instruction line="6594" indent="9" name="FIN" />
         <instruction line="6595" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="VAULT" line="6596">
-      <code>
+      <actions>
         <instruction line="6597" indent="9" name="KEYWORD" arguments="IN" />
         <instruction line="6598" indent="9" name="IFEQ" arguments="SAFE,1" />
         <instruction line="6599" indent="12" name="SET" arguments="SAFEEXIT,HERE" />
@@ -11880,11 +11880,11 @@
         <instruction line="6602" indent="12" name="SAY" arguments="CANTENTERSAFE" />
         <instruction line="6603" indent="9" name="FIN" />
         <instruction line="6604" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="INSAFE" line="6605">
       <comment>inside the safe - strange stuff happens here!</comment>
-      <code>
+      <actions>
         <instruction line="6606" indent="9" name="KEYWORD" arguments="OUT">
           <comment>it's the only way you can go</comment>
         </instruction>
@@ -11892,11 +11892,11 @@
           <comment>which was set when you came in</comment>
         </instruction>
         <instruction line="6608" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="INSAFE" line="6609">
       <comment>special handling for the safe, within the safe!</comment>
-      <code>
+      <actions>
         <instruction line="6610" indent="9" name="KEYWORD" arguments="SAFE" />
         <instruction line="6611" indent="9" name="IFEQ" arguments="STATUS,1" />
         <instruction line="6612" indent="12" name="NAME" arguments="WHAT.DO,ARG2" />
@@ -11912,62 +11912,62 @@
         <instruction line="6622" indent="12" name="FIN" />
         <instruction line="6623" indent="9" name="FIN" />
         <instruction line="6624" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="CORRID.1" line="6625">
-      <code>
+      <actions>
         <instruction line="6626" indent="9" name="MOVE" arguments="SOUTH,MTKING" />
         <instruction line="6627" indent="9" name="MOVE" arguments="NORTH,CORRID.2" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="CORRID.2" line="6628">
-      <code>
+      <actions>
         <instruction line="6629" indent="9" name="MOVE" arguments="SOUTH,CORRID.1" />
         <instruction line="6630" indent="9" name="MOVE" arguments="WEST,CORRID.1" />
         <instruction line="6631" indent="9" name="MOVE" arguments="NORTH,TOOL" />
         <instruction line="6632" indent="9" name="MOVE" arguments="EAST,TOOL" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="TOOL" line="6633">
-      <code>
+      <actions>
         <instruction line="6634" indent="9" name="MOVE" arguments="OUT,CORRID.2" />
         <instruction line="6635" indent="9" name="MOVE" arguments="SOUTH,CORRID.2" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="CORRID.3" line="6636">
-      <code>
+      <actions>
         <instruction line="6637" indent="9" name="MOVE" arguments="SOUTH,MTKING" />
         <instruction line="6638" indent="9" name="MOVE" arguments="NORTH,SPHERICAL" />
         <instruction line="6639" indent="9" name="MOVE" arguments="EAST,CUBICLE" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="CUBICLE" line="6640">
-      <code>
+      <actions>
         <instruction line="6641" indent="9" name="MOVE" arguments="OUT,CORRID.3" />
         <instruction line="6642" indent="9" name="MOVE" arguments="CORRIDOR,CORRID.3" />
         <instruction line="6643" indent="9" name="MOVE" arguments="SOUTH,CORRID.3" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="SPHERICAL" line="6644">
-      <code>
+      <actions>
         <instruction line="6645" indent="9" name="MOVE" arguments="OUT,CORRID.3" />
         <instruction line="6646" indent="9" name="MOVE" arguments="NORTH,CORRID.3" />
         <instruction line="6647" indent="9" name="MOVE" arguments="CORRIDOR,CORRID.3" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="TUNNEL.1" line="6648">
-      <code>
+      <actions>
         <instruction line="6649" indent="9" name="MOVE" arguments="SOUTH,GIANT" />
         <instruction line="6650" indent="9" name="MOVE" arguments="NORTH,GLASSY" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="GLASSY" line="6651">
-      <code>
+      <actions>
         <instruction line="6652" indent="9" name="MOVE" arguments="SOUTH,TUNNEL.1" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="GLASSY" line="6653">
-      <code>
+      <actions>
         <instruction line="6654" indent="9" name="ANYOF" arguments="NORTH,LAIR" />
         <instruction line="6655" indent="9" name="IFNEAR" arguments="OGRE" />
         <instruction line="6656" indent="12" name="SAY" arguments="OGRE.BLOCKS" />
@@ -11975,308 +11975,308 @@
         <instruction line="6658" indent="12" name="GOTO" arguments="LAIR" />
         <instruction line="6659" indent="9" name="FIN" />
         <instruction line="6660" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="LAIR" line="6661">
-      <code>
+      <actions>
         <instruction line="6662" indent="9" name="MOVE" arguments="EAST,BRINK.1" />
         <instruction line="6663" indent="9" name="MOVE" arguments="WEST,GLASSY" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="BRINK.1" line="6664">
-      <code>
+      <actions>
         <instruction line="6665" indent="9" name="MOVE" arguments="NORTH,LAIR" />
         <instruction line="6666" indent="9" name="MOVE" arguments="WEST,BRINK.2" />
         <instruction line="6667" indent="9" name="MOVE" arguments="EAST,BRINK.3" />
         <instruction line="6668" indent="10" name="MOVE" arguments="NORTH,LAIR" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="BRINK.1" line="6669">
-      <code>
+      <actions>
         <instruction line="6670" indent="9" name="KEYWORD" arguments="JUMP" />
         <instruction line="6671" indent="9" name="CALL" arguments="PLUNGE" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="BRINK.2" line="6672">
-      <code>
+      <actions>
         <instruction line="6673" indent="9" name="MOVE" arguments="NORTH,BRINK.1" />
         <instruction line="6674" indent="9" name="MOVE" arguments="SOUTHEAST,ICE" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="BRINK.2" line="6675">
-      <code>
+      <actions>
         <instruction line="6676" indent="9" name="KEYWORD" arguments="JUMP" />
         <instruction line="6677" indent="9" name="CALL" arguments="PLUNGE" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="ICE" line="6678">
-      <code>
+      <actions>
         <instruction line="6679" indent="9" name="MOVE" arguments="NORTHWEST,BRINK.2" />
         <instruction line="6680" indent="9" name="SMOVE" arguments="DOWN,SLIDE,OOF" />
         <instruction line="6681" indent="9" name="SMOVE" arguments="EAST,SLIDE,OOF" />
         <instruction line="6682" indent="9" name="SMOVE" arguments="SLIDE,SLIDE,OOF" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="SLIDE" line="6683">
-      <code>
+      <actions>
         <instruction line="6684" indent="9" name="ANYOF" arguments="SLIDE,UP,NORTH,CLIMB" />
         <instruction line="6685" indent="9" name="SAY" arguments="SLIDE.SLIPPERY" />
         <instruction line="6686" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="SLIDE" line="6687">
-      <code>
+      <actions>
         <instruction line="6688" indent="9" name="MOVE" arguments="SOUTH,ICECAVE.2A" />
         <instruction line="6689" indent="9" name="MOVE" arguments="NORTHWEST,ICECAVE.4" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="ICECAVE.1" line="6690">
-      <code>
+      <actions>
         <instruction line="6691" indent="9" name="MOVE" arguments="WEST,ICECAVE.2" />
         <instruction line="6692" indent="9" name="MOVE" arguments="NORTH,ICECAVE.1A" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="ICECAVE.1A" line="6693">
-      <code>
+      <actions>
         <instruction line="6694" indent="9" name="MOVE" arguments="SOUTH,ICECAVE.1" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="ICECAVE.2" line="6695">
-      <code>
+      <actions>
         <instruction line="6696" indent="9" name="MOVE" arguments="EAST,ICECAVE.1" />
         <instruction line="6697" indent="9" name="MOVE" arguments="WEST,ICECAVE.3" />
         <instruction line="6698" indent="9" name="MOVE" arguments="NORTH,ICECAVE.2A" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="ICECAVE.2A" line="6699">
-      <code>
+      <actions>
         <instruction line="6700" indent="9" name="MOVE" arguments="NORTH,SLIDE" />
         <instruction line="6701" indent="9" name="MOVE" arguments="SOUTH,ICECAVE.2" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="ICECAVE.3" line="6702">
-      <code>
+      <actions>
         <instruction line="6703" indent="9" name="MOVE" arguments="EAST,ICECAVE.2" />
         <instruction line="6704" indent="9" name="MOVE" arguments="NORTH,ICECAVE.3A" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="ICECAVE.3A" line="6705">
-      <code>
+      <actions>
         <instruction line="6706" indent="9" name="MOVE" arguments="SOUTH,ICECAVE.3" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="ICECAVE.4" line="6707">
-      <code>
+      <actions>
         <instruction line="6708" indent="9" name="MOVE" arguments="EAST,SLIDE" />
         <instruction line="6709" indent="9" name="MOVE" arguments="WEST,ICECAVE.5" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="ICECAVE.5" line="6710">
-      <code>
+      <actions>
         <instruction line="6711" indent="9" name="MOVE" arguments="NORTHEAST,ICECAVE.4" />
         <instruction line="6712" indent="9" name="MOVE" arguments="SOUTH,ICECAVE.6" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="ICECAVE.6" line="6713">
-      <code>
+      <actions>
         <instruction line="6714" indent="9" name="MOVE" arguments="NORTH,ICECAVE.5" />
         <instruction line="6715" indent="9" name="MOVE" arguments="SOUTH,ICECAVE.7" />
         <instruction line="6716" indent="9" name="MOVE" arguments="WEST,ICECAVE.9" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="ICECAVE.7" line="6717">
-      <code>
+      <actions>
         <instruction line="6718" indent="9" name="MOVE" arguments="NORTH,ICECAVE.6" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="ICECAVE.8" line="6719">
-      <code>
+      <actions>
         <instruction line="6720" indent="9" name="MOVE" arguments="NORTH,ICECAVE.9" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="ICECAVE.9" line="6721">
-      <code>
+      <actions>
         <instruction line="6722" indent="9" name="MOVE" arguments="EAST,ICECAVE.6" />
         <instruction line="6723" indent="9" name="MOVE" arguments="SOUTH,ICECAVE.8" />
         <instruction line="6724" indent="9" name="MOVE" arguments="NORTH,ICECAVE.10" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="ICECAVE.10" line="6725">
-      <code>
+      <actions>
         <instruction line="6726" indent="9" name="MOVE" arguments="SOUTH,ICECAVE.9" />
         <instruction line="6727" indent="9" name="MOVE" arguments="NORTHWEST,ICECAVE.11" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="ICECAVE.11" line="6728">
-      <code>
+      <actions>
         <instruction line="6729" indent="9" name="MOVE" arguments="EAST,ICECAVE.10" />
         <instruction line="6730" indent="9" name="MOVE" arguments="WEST,ICECAVE.12" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="ICECAVE.12" line="6731">
-      <code>
+      <actions>
         <instruction line="6732" indent="9" name="MOVE" arguments="NORTHEAST,ICECAVE.11" />
         <instruction line="6733" indent="9" name="MOVE" arguments="SOUTH,ICECAVE.12A" />
         <instruction line="6734" indent="9" name="MOVE" arguments="WEST,ICECAVE.15" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="ICECAVE.12A" line="6735">
-      <code>
+      <actions>
         <instruction line="6736" indent="9" name="MOVE" arguments="NORTH,ICECAVE.12" />
         <instruction line="6737" indent="9" name="MOVE" arguments="SOUTH,ICECAVE.13" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="ICECAVE.13" line="6738">
-      <code>
+      <actions>
         <instruction line="6739" indent="9" name="MOVE" arguments="NORTH,ICECAVE.12A" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="ICECAVE.14" line="6740">
-      <code>
+      <actions>
         <instruction line="6741" indent="9" name="MOVE" arguments="NORTH,ICECAVE.15A" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="ICECAVE.15" line="6742">
-      <code>
+      <actions>
         <instruction line="6743" indent="9" name="MOVE" arguments="EAST,ICECAVE.12" />
         <instruction line="6744" indent="9" name="MOVE" arguments="SOUTH,ICECAVE.15A" />
         <instruction line="6745" indent="9" name="MOVE" arguments="NORTHWEST,ICECAVE.16" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="ICECAVE.15A" line="6746">
-      <code>
+      <actions>
         <instruction line="6747" indent="9" name="MOVE" arguments="SOUTH,ICECAVE.14" />
         <instruction line="6748" indent="9" name="MOVE" arguments="NORTH,ICECAVE.15" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="ICECAVE.16" line="6749">
-      <code>
+      <actions>
         <instruction line="6750" indent="9" name="MOVE" arguments="EAST,ICECAVE.15" />
         <instruction line="6751" indent="9" name="MOVE" arguments="WEST,ICECAVE.17" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="ICECAVE.17" line="6752">
-      <code>
+      <actions>
         <instruction line="6753" indent="9" name="MOVE" arguments="NORTHEAST,ICECAVE.16" />
         <instruction line="6754" indent="9" name="MOVE" arguments="SOUTH,ICECAVE.18" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="ICECAVE.18" line="6755">
-      <code>
+      <actions>
         <instruction line="6756" indent="9" name="MOVE" arguments="NORTH,ICECAVE.17" />
         <instruction line="6757" indent="9" name="MOVE" arguments="SOUTH,ICECAVE.19" />
         <instruction line="6758" indent="9" name="MOVE" arguments="WEST,ICECAVE.21" />
         <instruction line="6759" indent="9" name="MOVE" arguments="NORTHWEST,ICECAVE.22" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="ICECAVE.19" line="6760">
-      <code>
+      <actions>
         <instruction line="6761" indent="9" name="MOVE" arguments="NORTH,ICECAVE.18" />
         <instruction line="6762" indent="9" name="MOVE" arguments="WEST,ICECAVE.20" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="ICECAVE.20" line="6763">
-      <code>
+      <actions>
         <instruction line="6764" indent="9" name="MOVE" arguments="EAST,ICECAVE.19" />
         <instruction line="6765" indent="9" name="MOVE" arguments="NORTH,ICECAVE.21" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="ICECAVE.21" line="6766">
-      <code>
+      <actions>
         <instruction line="6767" indent="9" name="MOVE" arguments="EAST,ICECAVE.18" />
         <instruction line="6768" indent="9" name="MOVE" arguments="SOUTH,ICECAVE.20" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="ICECAVE.22" line="6769">
-      <code>
+      <actions>
         <instruction line="6770" indent="9" name="MOVE" arguments="SOUTHEAST,ICECAVE.18" />
         <instruction line="6771" indent="9" name="MOVE" arguments="NORTHWEST,ICECAVE.23" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="ICECAVE.23" line="6772">
-      <code>
+      <actions>
         <instruction line="6773" indent="9" name="MOVE" arguments="EAST,ICECAVE.22" />
         <instruction line="6774" indent="9" name="MOVE" arguments="WEST,ICECAVE.24" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="ICECAVE.24" line="6775">
-      <code>
+      <actions>
         <instruction line="6776" indent="9" name="MOVE" arguments="NORTHEAST,ICECAVE.23" />
         <instruction line="6777" indent="9" name="MOVE" arguments="SOUTH,ICECAVE.25" />
         <instruction line="6778" indent="9" name="MOVE" arguments="WEST,ICECAVE.29" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="ICECAVE.25" line="6779">
-      <code>
+      <actions>
         <instruction line="6780" indent="9" name="MOVE" arguments="NORTH,ICECAVE.24" />
         <instruction line="6781" indent="9" name="MOVE" arguments="SOUTH,ICECAVE.26" />
         <instruction line="6782" indent="9" name="MOVE" arguments="WEST,ICECAVE.28" />
         <instruction line="6783" indent="9" name="MOVE" arguments="NORTHWEST,ICECAVE.28A" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="ICECAVE.26" line="6784">
-      <code>
+      <actions>
         <instruction line="6785" indent="9" name="MOVE" arguments="NORTH,ICECAVE.25" />
         <instruction line="6786" indent="9" name="MOVE" arguments="NORTHWEST,ICECAVE.27" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="ICECAVE.27" line="6787">
-      <code>
+      <actions>
         <instruction line="6788" indent="9" name="MOVE" arguments="SOUTHEAST,ICECAVE.26" />
         <instruction line="6789" indent="9" name="MOVE" arguments="NORTH,ICECAVE.28" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="ICECAVE.28" line="6790">
-      <code>
+      <actions>
         <instruction line="6791" indent="9" name="MOVE" arguments="EAST,ICECAVE.25" />
         <instruction line="6792" indent="9" name="MOVE" arguments="SOUTH,ICECAVE.27" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="ICECAVE.28A" line="6793">
-      <code>
+      <actions>
         <instruction line="6794" indent="9" name="MOVE" arguments="SOUTHEAST,ICECAVE.25" />
         <instruction line="6795" indent="9" name="MOVE" arguments="NORTH,ICECAVE.29" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="ICECAVE.29" line="6796">
-      <code>
+      <actions>
         <instruction line="6797" indent="9" name="MOVE" arguments="EAST,ICECAVE.24" />
         <instruction line="6798" indent="9" name="MOVE" arguments="SOUTH,ICECAVE.28A" />
         <instruction line="6799" indent="9" name="MOVE" arguments="NORTHWEST,ICECAVE.30" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="ICECAVE.30" line="6800">
-      <code>
+      <actions>
         <instruction line="6801" indent="9" name="MOVE" arguments="EAST,ICECAVE.29" />
         <instruction line="6802" indent="9" name="SMOVE" arguments="THURB,ICE,FOOF" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="BRINK.3" line="6803">
-      <code>
+      <actions>
         <instruction line="6804" indent="9" name="MOVE" arguments="NORTH,BRINK.1" />
         <instruction line="6805" indent="9" name="MOVE" arguments="NORTHEAST,CRACK.1" />
         <instruction line="6806" indent="9" name="MOVE" arguments="CRACK,CRACK.1" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="BRINK.3" line="6807">
-      <code>
+      <actions>
         <instruction line="6808" indent="9" name="KEYWORD" arguments="JUMP" />
         <instruction line="6809" indent="9" name="CALL" arguments="PLUNGE" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="CRACK.1" line="6810">
-      <code>
+      <actions>
         <instruction line="6811" indent="9" name="MOVE" arguments="SOUTHWEST,BRINK.3" />
         <instruction line="6812" indent="9" name="MOVE" arguments="SOUTHEAST,CRACK.2" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="CRACK.2" line="6813">
-      <code>
+      <actions>
         <instruction line="6814" indent="9" name="MOVE" arguments="WEST,CRACK.1" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="CRACK.2" line="6815">
-      <code>
+      <actions>
         <instruction line="6816" indent="9" name="KEYWORD" arguments="SOUTH" />
         <instruction line="6817" indent="9" name="IFNEAR" arguments="SLIME" />
         <instruction line="6818" indent="12" name="SAY" arguments="SLIMED" />
@@ -12285,29 +12285,29 @@
         <instruction line="6821" indent="12" name="GOTO" arguments="CRACK.3" />
         <instruction line="6822" indent="9" name="FIN" />
         <instruction line="6823" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="CRACK.3" line="6824">
-      <code>
+      <actions>
         <instruction line="6825" indent="9" name="MOVE" arguments="NORTH,CRACK.2" />
         <instruction line="6826" indent="9" name="MOVE" arguments="SOUTH,CRACK.4" />
         <instruction line="6827" indent="9" name="MOVE" arguments="CRAWL,CRACK.4" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="CRACK.4" line="6828">
-      <code>
+      <actions>
         <instruction line="6829" indent="9" name="MOVE" arguments="NORTH,CRACK.3" />
         <instruction line="6830" indent="9" name="MOVE" arguments="OUT,CRACK.3" />
         <instruction line="6831" indent="9" name="MOVE" arguments="CRAWL,CRACK.3" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="ARCH.COR.1" line="6832">
-      <code>
+      <actions>
         <instruction line="6833" indent="9" name="MOVE" arguments="WEST,ARCHED" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="ARCH.COR.1" line="6834">
-      <code>
+      <actions>
         <instruction line="6835" indent="9" name="KEYWORD" arguments="EAST" />
         <instruction line="6836" indent="9" name="IFEQ" arguments="QUICKSAND,0" />
         <instruction line="6837" indent="12" name="OR" />
@@ -12328,15 +12328,15 @@
         <instruction line="6852" indent="12" name="SET" arguments="QUICKSAND,0" />
         <instruction line="6853" indent="9" name="FIN" />
         <instruction line="6854" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="ARCH.COR.2" line="6855">
-      <code>
+      <actions>
         <instruction line="6856" indent="9" name="MOVE" arguments="NORTH,ARCH.FORK" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="ARCH.COR.2" line="6857">
-      <code>
+      <actions>
         <instruction line="6858" indent="9" name="KEYWORD" arguments="WEST" />
         <instruction line="6859" indent="9" name="IFEQ" arguments="QUICKSAND,0" />
         <instruction line="6860" indent="12" name="BIT" arguments="QUICKSAND,SPECIAL1" />
@@ -12352,64 +12352,64 @@
         <instruction line="6870" indent="12" name="SET" arguments="QUICKSAND,0" />
         <instruction line="6871" indent="9" name="FIN" />
         <instruction line="6872" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="ARCH.FORK" line="6873">
-      <code>
+      <actions>
         <instruction line="6874" indent="9" name="MOVE" arguments="SOUTH,ARCH.COR.2" />
         <instruction line="6875" indent="9" name="MOVE" arguments="NORTH,FOURIER" />
         <instruction line="6876" indent="9" name="MOVE" arguments="EAST,JONAH" />
         <instruction line="6877" indent="9" name="MOVE" arguments="JONAH,JONAH" />
         <instruction line="6878" indent="9" name="MOVE" arguments="FOURIER,FOURIER" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="FOURIER" line="6879">
-      <code>
+      <actions>
         <instruction line="6880" indent="9" name="MOVE" arguments="NORTHWEST,ARCH.FORK" />
         <instruction line="6881" indent="9" name="MOVE" arguments="SOUTHWEST,SHELF" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="SHELF" line="6882">
-      <code>
+      <actions>
         <instruction line="6883" indent="9" name="MOVE" arguments="WEST,FOURIER" />
         <instruction line="6884" indent="9" name="MOVE" arguments="DOWN,BEACH" />
         <instruction line="6885" indent="9" name="MOVE" arguments="STEPS,BEACH" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="BEACH" line="6886">
-      <code>
+      <actions>
         <instruction line="6887" indent="9" name="ANYOF" arguments="UP,SHELF,STEPS,WEST" />
         <instruction line="6888" indent="9" name="SET" arguments="DINGHY,1" />
         <instruction line="6889" indent="9" name="GOTO" arguments="SHELF" />
         <instruction line="6890" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="BEACH" line="6891">
-      <code>
+      <actions>
         <instruction line="6892" indent="9" name="ANYOF" arguments="WATER,FILL,DRINK" />
         <instruction line="6893" indent="9" name="SAY" arguments="SALT.H20.BAD" />
         <instruction line="6894" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="JONAH" line="6895">
-      <code>
+      <actions>
         <instruction line="6896" indent="9" name="MOVE" arguments="SOUTH,IN.JONAH" />
         <instruction line="6897" indent="9" name="MOVE" arguments="WEST,ARCH.FORK" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="IN.JONAH" line="6898">
-      <code>
+      <actions>
         <instruction line="6899" indent="9" name="MOVE" arguments="NORTH,JONAH" />
         <instruction line="6900" indent="9" name="MOVE" arguments="OUT,JONAH" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="FACES" line="6901">
-      <code>
+      <actions>
         <instruction line="6902" indent="9" name="MOVE" arguments="NORTH,BY.FIGURE" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="FACES" line="6903">
-      <code>
+      <actions>
         <instruction line="6904" indent="9" name="ANYOF" arguments="CROSS,GORGE,SOUTH" />
         <instruction line="6905" indent="9" name="IFEQ" arguments="GORGE,0" />
         <instruction line="6906" indent="12" name="SAY" arguments="NO.ARCH" />
@@ -12430,20 +12430,20 @@
         <instruction line="6921" indent="12" name="FIN" />
         <instruction line="6922" indent="9" name="FIN" />
         <instruction line="6923" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="BY.FIGURE" line="6924">
-      <code>
+      <actions>
         <instruction line="6925" indent="9" name="IFEQ" arguments="STATUE,1" />
         <instruction line="6926" indent="12" name="MOVE" arguments="NORTHWEST,PLAIN.1" />
         <instruction line="6927" indent="12" name="MOVE" arguments="NORTH,BASQUE.1" />
         <instruction line="6928" indent="12" name="MOVE" arguments="NORTHEAST,BANSHEE.1" />
         <instruction line="6929" indent="9" name="FIN" />
         <instruction line="6930" indent="9" name="MOVE" arguments="SOUTH,FACES" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="PLAIN.1" line="6931">
-      <code>
+      <actions>
         <instruction line="6932" indent="9" name="MOVE" arguments="SOUTH,BY.FIGURE" />
         <instruction line="6933" indent="9" name="IFKEY" arguments="NORTH" />
         <instruction line="6934" indent="12" name="SET" arguments="FOG,0" />
@@ -12451,10 +12451,10 @@
         <instruction line="6936" indent="12" name="GOTO" arguments="PLAIN.2" />
         <instruction line="6937" indent="12" name="QUIT" />
         <instruction line="6938" indent="9" name="FIN" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="PLAIN.2" line="6939">
-      <code>
+      <actions>
         <instruction line="6940" indent="9" name="ANYOF" arguments="NORTH,EAST,SOUTH,WEST" />
         <instruction line="6941" indent="9" name="ANYOF" arguments="NE,NW,SE,SW" />
         <instruction line="6942" indent="9" name="ITLIST" arguments="I">
@@ -12492,19 +12492,19 @@
         </instruction>
         <instruction line="6965" indent="9" name="FIN" />
         <instruction line="6966" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="PLAIN.3" line="6967">
-      <code>
+      <actions>
         <instruction line="6968" indent="9" name="IFKEY" arguments="DOWN" />
         <instruction line="6969" indent="12" name="GOTO" arguments="NONDESCRIPT" />
         <instruction line="6970" indent="12" name="APPORT" arguments="FOG,PLAIN.1" />
         <instruction line="6971" indent="12" name="QUIT" />
         <instruction line="6972" indent="9" name="FIN" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="PLAIN.3" line="6973">
-      <code>
+      <actions>
         <instruction line="6974" indent="9" name="ANYOF" arguments="NORTH,EAST,SOUTH,WEST" />
         <instruction line="6975" indent="9" name="ANYOF" arguments="NE,NW,SE,SW" />
         <instruction line="6976" indent="9" name="GOTO" arguments="PLAIN.2" />
@@ -12512,24 +12512,24 @@
           <comment>so it starts changing again</comment>
         </instruction>
         <instruction line="6978" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="NONDESCRIPT" line="6979">
-      <code>
+      <actions>
         <instruction line="6980" indent="9" name="MOVE" arguments="NORTH,PENTAGRAM" />
         <instruction line="6981" indent="9" name="MOVE" arguments="PENTAGRAM,PENTAGRAM" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="NONDESCRIPT" line="6982">
-      <code>
+      <actions>
         <instruction line="6983" indent="9" name="ANYOF" arguments="UP,SOUTH" />
         <instruction line="6984" indent="9" name="APPORT" arguments="FOG,PLAIN.2" />
         <instruction line="6985" indent="9" name="GOTO" arguments="PLAIN.3" />
         <instruction line="6986" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="PENTAGRAM" line="6987">
-      <code>
+      <actions>
         <instruction line="6988" indent="9" name="KEYWORD" arguments="FLASK" />
         <instruction line="6989" indent="9" name="ANYOF" arguments="DROP,THROW" />
         <instruction line="6990" indent="9" name="HAVE" arguments="FLASK" />
@@ -12539,50 +12539,50 @@
         <instruction line="6994" indent="12" name="SET" arguments="FLASK,0" />
         <instruction line="6995" indent="12" name="QUIT" />
         <instruction line="6996" indent="9" name="FIN" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="PENTAGRAM" line="6997">
-      <code>
+      <actions>
         <instruction line="6998" indent="9" name="MOVE" arguments="WEST,NONDESCRIPT" />
         <instruction line="6999" indent="9" name="MOVE" arguments="OUT,NONDESCRIPT" />
         <instruction line="7000" indent="9" name="MOVE" arguments="NONDESCRIPT,NONDESCRIPT" />
         <instruction line="7001" indent="9" name="MOVE" arguments="NORTH,CHIMNEY" />
         <instruction line="7002" indent="9" name="MOVE" arguments="CRACK,CHIMNEY" />
         <instruction line="7003" indent="9" name="MOVE" arguments="CHIMNEY,CHIMNEY" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="CHIMNEY" line="7004">
-      <code>
+      <actions>
         <instruction line="7005" indent="9" name="MOVE" arguments="UP,TUBE" />
         <instruction line="7006" indent="9" name="MOVE" arguments="CLIMB,TUBE" />
         <instruction line="7007" indent="9" name="MOVE" arguments="TUBE,TUBE" />
         <instruction line="7008" indent="9" name="MOVE" arguments="SOUTH,PENTAGRAM" />
         <instruction line="7009" indent="9" name="MOVE" arguments="PENTAGRAM,PENTAGRAM" />
         <instruction line="7010" indent="9" name="MOVE" arguments="CRACK,PENTAGRAM" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="TUBE" line="7011">
-      <code>
+      <actions>
         <instruction line="7012" indent="9" name="MOVE" arguments="DOWN,CHIMNEY" />
         <instruction line="7013" indent="9" name="MOVE" arguments="CHIMNEY,CHIMNEY" />
         <instruction line="7014" indent="9" name="MOVE" arguments="CLIMB,CHIMNEY" />
         <instruction line="7015" indent="9" name="MOVE" arguments="TUBE,TUBE.SLIDE" />
         <instruction line="7016" indent="9" name="MOVE" arguments="SLIDE,TUBE.SLIDE" />
         <instruction line="7017" indent="9" name="MOVE" arguments="SOUTH,TUBE.SLIDE" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="TUBE.SLIDE" line="7018">
-      <code>
+      <actions>
         <instruction line="7019" indent="9" name="SMOVE" arguments="SOUTH,PLAIN.1,OOF" />
         <instruction line="7020" indent="9" name="SMOVE" arguments="DOWN,PLAIN.1,OOF" />
         <instruction line="7021" indent="9" name="SMOVE" arguments="SLIDE,PLAIN.1,OOF" />
         <instruction line="7022" indent="9" name="MOVE" arguments="NORTH,TUBE" />
         <instruction line="7023" indent="9" name="MOVE" arguments="CHIMNEY,CHIMNEY" />
         <instruction line="7024" indent="9" name="MOVE" arguments="TUBE,CHIMNEY" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="BASQUE.1" line="7025">
-      <code>
+      <actions>
         <instruction line="7026" indent="9" name="MOVE" arguments="SOUTH,BY.FIGURE" />
         <instruction line="7027" indent="9" name="IFKEY" arguments="NORTH" />
         <instruction line="7028" indent="12" name="GOTO" arguments="BASQUE.2" />
@@ -12592,10 +12592,10 @@
         <instruction line="7032" indent="12" name="FIN" />
         <instruction line="7033" indent="12" name="QUIT" />
         <instruction line="7034" indent="9" name="FIN" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="BASQUE.2" line="7035">
-      <code>
+      <actions>
         <instruction line="7036" indent="9" name="MOVE" arguments="NORTH,BASQUE.FORK" />
         <instruction line="7037" indent="9" name="IFKEY" arguments="SOUTH" />
         <instruction line="7038" indent="12" name="SUB" arguments="BASILISK,1" />
@@ -12611,19 +12611,19 @@
         <instruction line="7048" indent="12" name="GOTO" arguments="BASQUE.1" />
         <instruction line="7049" indent="12" name="QUIT" />
         <instruction line="7050" indent="9" name="FIN" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="BASQUE.FORK" line="7051">
-      <code>
+      <actions>
         <instruction line="7052" indent="9" name="MOVE" arguments="NORTH,PEELGRUNT" />
         <instruction line="7053" indent="9" name="MOVE" arguments="PEELGRUNT,PEELGRUNT" />
         <instruction line="7054" indent="9" name="MOVE" arguments="SOUTH,BASQUE.2" />
         <instruction line="7055" indent="9" name="MOVE" arguments="DOWN,ON.STEPS" />
         <instruction line="7056" indent="9" name="MOVE" arguments="STEPS,ON.STEPS" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="PEELGRUNT" line="7057">
-      <code>
+      <actions>
         <instruction line="7058" indent="9" name="ANYOF" arguments="SOUTH,OUT,FORK" />
         <instruction line="7059" indent="9" name="IFEQ" arguments="SAFE,1" />
         <instruction line="7060" indent="12" name="SAY" arguments="SAFE.BLOCKS" />
@@ -12631,10 +12631,10 @@
         <instruction line="7062" indent="12" name="GOTO" arguments="BASQUE.FORK" />
         <instruction line="7063" indent="9" name="FIN" />
         <instruction line="7064" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="PEELGRUNT" line="7065">
-      <code>
+      <actions>
         <instruction line="7066" indent="9" name="KEYWORD" arguments="IN" />
         <instruction line="7067" indent="9" name="IFEQ" arguments="SAFE,1" />
         <instruction line="7068" indent="12" name="SET" arguments="SAFEEXIT,HERE" />
@@ -12643,39 +12643,39 @@
         <instruction line="7071" indent="12" name="SAY" arguments="CANTENTERSAFE" />
         <instruction line="7072" indent="9" name="FIN" />
         <instruction line="7073" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="ON.STEPS" line="7074">
-      <code>
+      <actions>
         <instruction line="7075" indent="9" name="MOVE" arguments="UP,BASQUE.FORK" />
         <instruction line="7076" indent="9" name="MOVE" arguments="DOWN,STEPS.EXIT" />
         <instruction line="7077" indent="9" name="MOVE" arguments="STEPS,STEPS.EXIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="STEPS.EXIT" line="7078">
-      <code>
+      <actions>
         <instruction line="7079" indent="9" name="MOVE" arguments="UP,ON.STEPS" />
         <instruction line="7080" indent="9" name="MOVE" arguments="DOWN,STORAGE" />
         <instruction line="7081" indent="9" name="MOVE" arguments="NORTH,FAKE.Y2" />
         <instruction line="7082" indent="9" name="MOVE" arguments="STEPS,STORAGE" />
         <instruction line="7083" indent="9" name="MOVE" arguments="EXIT,FAKE.Y2" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="STORAGE" line="7084">
-      <code>
+      <actions>
         <instruction line="7085" indent="9" name="MOVE" arguments="UP,STEPS.EXIT" />
         <instruction line="7086" indent="9" name="MOVE" arguments="STEPS,STEPS.EXIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="FAKE.Y2" line="7087">
-      <code>
+      <actions>
         <instruction line="7088" indent="9" name="MOVE" arguments="SOUTH,STEPS.EXIT" />
         <instruction line="7089" indent="9" name="MOVE" arguments="WEST,CATACOMBS.1" />
         <instruction line="7090" indent="9" name="MOVE" arguments="EAST,FAKE.JUMBLE" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="FAKE.Y2" line="7091">
-      <code>
+      <actions>
         <instruction line="7092" indent="9" name="ANYOF" arguments="PLUGH,PLOVER" />
         <instruction line="7093" indent="9" name="BIT" arguments="ADMIN,NOMAGIC" />
         <instruction line="7094" indent="12" name="SAY" arguments="NOTHING" />
@@ -12684,204 +12684,204 @@
         <instruction line="7097" indent="12" name="GOTO" arguments="PLATFORM" />
         <instruction line="7098" indent="9" name="FIN" />
         <instruction line="7099" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="FAKE.JUMBLE" line="7100">
-      <code>
+      <actions>
         <instruction line="7101" indent="9" name="MOVE" arguments="DOWN,FAKE.Y2" />
         <instruction line="7102" indent="9" name="MOVE" arguments="WEST,FAKE.Y2" />
         <instruction line="7103" indent="9" name="MOVE" arguments="UP,CATACOMBS.1" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="AUDIENCE" line="7104">
-      <code>
+      <actions>
         <instruction line="7105" indent="9" name="MOVE" arguments="EAST,AUDIENCE.E" />
         <instruction line="7106" indent="9" name="MOVE" arguments="WEST,CATACOMBS.11" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="AUDIENCE.E" line="7107">
-      <code>
+      <actions>
         <instruction line="7108" indent="9" name="MOVE" arguments="WEST,AUDIENCE" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="CATACOMBS.1" line="7109">
-      <code>
+      <actions>
         <instruction line="7110" indent="9" name="MOVE" arguments="SOUTH,CATACOMBS.2" />
         <instruction line="7111" indent="9" name="ANYOF" arguments="NORTH,NW,WEST,SW,SE,EAST,NE,UP,DOWN" />
         <instruction line="7112" indent="9" name="GOTO" arguments="CATACOMBS.1" />
         <instruction line="7113" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="CATACOMBS.2" line="7114">
-      <code>
+      <actions>
         <instruction line="7115" indent="9" name="MOVE" arguments="SW,CATACOMBS.3" />
         <instruction line="7116" indent="9" name="ANYOF" arguments="NORTH,NW,WEST,SOUTH,SE,EAST,NE,UP,DOWN" />
         <instruction line="7117" indent="9" name="GOTO" arguments="CATACOMBS.1" />
         <instruction line="7118" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="CATACOMBS.3" line="7119">
-      <code>
+      <actions>
         <instruction line="7120" indent="9" name="MOVE" arguments="NW,CATACOMBS.4" />
         <instruction line="7121" indent="9" name="ANYOF" arguments="NORTH,WEST,SW,SOUTH,SE,EAST,NE,UP,DOWN" />
         <instruction line="7122" indent="9" name="GOTO" arguments="CATACOMBS.2" />
         <instruction line="7123" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="CATACOMBS.4" line="7124">
-      <code>
+      <actions>
         <instruction line="7125" indent="9" name="MOVE" arguments="SOUTH,CATACOMBS.5" />
         <instruction line="7126" indent="9" name="ANYOF" arguments="NORTH,NW,WEST,SW,SE,EAST,NE,UP,DOWN" />
         <instruction line="7127" indent="9" name="GOTO" arguments="CATACOMBS.3" />
         <instruction line="7128" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="CATACOMBS.5" line="7129">
-      <code>
+      <actions>
         <instruction line="7130" indent="9" name="MOVE" arguments="DOWN,CATACOMBS.6" />
         <instruction line="7131" indent="9" name="ANYOF" arguments="NORTH,NW,WEST,SW,SOUTH,SE,EAST,NE,UP" />
         <instruction line="7132" indent="9" name="GOTO" arguments="CATACOMBS.4" />
         <instruction line="7133" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="CATACOMBS.6" line="7134">
-      <code>
+      <actions>
         <instruction line="7135" indent="9" name="MOVE" arguments="WEST,CATACOMBS.7" />
         <instruction line="7136" indent="9" name="ANYOF" arguments="NORTH,NW,SW,SOUTH,SE,EAST,NE,UP,DOWN" />
         <instruction line="7137" indent="9" name="GOTO" arguments="CATACOMBS.5" />
         <instruction line="7138" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="CATACOMBS.7" line="7139">
-      <code>
+      <actions>
         <instruction line="7140" indent="9" name="MOVE" arguments="NW,CATACOMBS.8" />
         <instruction line="7141" indent="9" name="ANYOF" arguments="NORTH,WEST,SW,SOUTH,SE,EAST,NE,UP,DOWN" />
         <instruction line="7142" indent="9" name="GOTO" arguments="CATACOMBS.6" />
         <instruction line="7143" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="CATACOMBS.8" line="7144">
-      <code>
+      <actions>
         <instruction line="7145" indent="9" name="MOVE" arguments="NORTH,CATACOMBS.9" />
         <instruction line="7146" indent="9" name="ANYOF" arguments="NW,WEST,SW,SOUTH,SE,EAST,NE,UP,DOWN" />
         <instruction line="7147" indent="9" name="GOTO" arguments="CATACOMBS.7" />
         <instruction line="7148" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="CATACOMBS.9" line="7149">
-      <code>
+      <actions>
         <instruction line="7150" indent="9" name="MOVE" arguments="SOUTH,CATACOMBS.10" />
         <instruction line="7151" indent="9" name="ANYOF" arguments="NORTH,NW,WEST,SW,SE,EAST,NE,UP,DOWN" />
         <instruction line="7152" indent="9" name="GOTO" arguments="CATACOMBS.8" />
         <instruction line="7153" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="CATACOMBS.10" line="7154">
-      <code>
+      <actions>
         <instruction line="7155" indent="9" name="MOVE" arguments="NORTH,CATACOMBS.11" />
         <instruction line="7156" indent="9" name="ANYOF" arguments="NW,WEST,SW,SOUTH,SE,EAST,NE,UP,DOWN" />
         <instruction line="7157" indent="9" name="GOTO" arguments="CATACOMBS.9" />
         <instruction line="7158" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="CATACOMBS.11" line="7159">
-      <code>
+      <actions>
         <instruction line="7160" indent="9" name="MOVE" arguments="SW,CATACOMBS.12" />
         <instruction line="7161" indent="9" name="MOVE" arguments="EAST,AUDIENCE" />
         <instruction line="7162" indent="9" name="ANYOF" arguments="NORTH,NW,WEST,SOUTH,SE,NE,UP,DOWN" />
         <instruction line="7163" indent="9" name="GOTO" arguments="CATACOMBS.10" />
         <instruction line="7164" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="CATACOMBS.12" line="7165">
-      <code>
+      <actions>
         <instruction line="7166" indent="9" name="MOVE" arguments="EAST,CATACOMBS.13" />
         <instruction line="7167" indent="9" name="ANYOF" arguments="NORTH,NW,WEST,SW,SOUTH,SE,NE,UP,DOWN" />
         <instruction line="7168" indent="9" name="GOTO" arguments="CATACOMBS.11" />
         <instruction line="7169" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="CATACOMBS.13" line="7170">
-      <code>
+      <actions>
         <instruction line="7171" indent="9" name="MOVE" arguments="SE,CATACOMBS.14" />
         <instruction line="7172" indent="9" name="ANYOF" arguments="NORTH,NW,WEST,SW,SOUTH,EAST,NE,UP,DOWN" />
         <instruction line="7173" indent="9" name="GOTO" arguments="CATACOMBS.12" />
         <instruction line="7174" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="CATACOMBS.14" line="7175">
-      <code>
+      <actions>
         <instruction line="7176" indent="9" name="MOVE" arguments="NE,CATACOMBS.15" />
         <instruction line="7177" indent="9" name="ANYOF" arguments="NORTH,NW,WEST,SW,SOUTH,SE,EAST,UP,DOWN" />
         <instruction line="7178" indent="9" name="GOTO" arguments="CATACOMBS.13" />
         <instruction line="7179" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="CATACOMBS.15" line="7180">
-      <code>
+      <actions>
         <instruction line="7181" indent="9" name="MOVE" arguments="EAST,CATACOMBS.16" />
         <instruction line="7182" indent="9" name="ANYOF" arguments="NORTH,NW,WEST,SW,SOUTH,SE,NE,UP,DOWN" />
         <instruction line="7183" indent="9" name="GOTO" arguments="CATACOMBS.14" />
         <instruction line="7184" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="CATACOMBS.16" line="7185">
-      <code>
+      <actions>
         <instruction line="7186" indent="9" name="MOVE" arguments="SE,CATACOMBS.17" />
         <instruction line="7187" indent="9" name="ANYOF" arguments="NORTH,NW,WEST,SW,SOUTH,EAST,NE,UP,DOWN" />
         <instruction line="7188" indent="9" name="GOTO" arguments="CATACOMBS.15" />
         <instruction line="7189" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="CATACOMBS.17" line="7190">
-      <code>
+      <actions>
         <instruction line="7191" indent="9" name="MOVE" arguments="DOWN,CATACOMBS.18" />
         <instruction line="7192" indent="9" name="ANYOF" arguments="NORTH,NW,WEST,SW,SOUTH,SE,EAST,NE,UP" />
         <instruction line="7193" indent="9" name="GOTO" arguments="CATACOMBS.16" />
         <instruction line="7194" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="CATACOMBS.18" line="7195">
-      <code>
+      <actions>
         <instruction line="7196" indent="9" name="MOVE" arguments="SOUTH,CATACOMBS.19" />
         <instruction line="7197" indent="9" name="ANYOF" arguments="NORTH,NW,WEST,SW,SE,EAST,NE,UP,DOWN" />
         <instruction line="7198" indent="9" name="GOTO" arguments="CATACOMBS.17" />
         <instruction line="7199" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="CATACOMBS.19" line="7200">
-      <code>
+      <actions>
         <instruction line="7201" indent="9" name="MOVE" arguments="NORTH,FAKE.Y2" />
         <instruction line="7202" indent="9" name="ANYOF" arguments="NW,WEST,SW,SOUTH,SE,EAST,NE,UP,DOWN" />
         <instruction line="7203" indent="9" name="GOTO" arguments="CATACOMBS.18" />
         <instruction line="7204" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="BANSHEE.1" line="7205">
-      <code>
+      <actions>
         <instruction line="7206" indent="9" name="MOVE" arguments="NORTHWEST,BY.FIGURE" />
         <instruction line="7207" indent="9" name="MOVE" arguments="NORTH,GOLDEN" />
         <instruction line="7208" indent="9" name="MOVE" arguments="GOLDEN,GOLDEN" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="GOLDEN" line="7209">
-      <code>
+      <actions>
         <instruction line="7210" indent="9" name="MOVE" arguments="NORTHEAST,ARABESQUE" />
         <instruction line="7211" indent="9" name="MOVE" arguments="NORTHWEST,TRANSLUCENT" />
         <instruction line="7212" indent="9" name="MOVE" arguments="ARABESQUE,ARABESQUE" />
         <instruction line="7213" indent="9" name="MOVE" arguments="TRANSLUCENT,TRANSLUCENT" />
         <instruction line="7214" indent="9" name="MOVE" arguments="SOUTH,BANSHEE.1" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="ARABESQUE" line="7215">
-      <code>
+      <actions>
         <instruction line="7216" indent="9" name="MOVE" arguments="SOUTH,GOLDEN" />
         <instruction line="7217" indent="9" name="MOVE" arguments="OUT,GOLDEN" />
         <instruction line="7218" indent="9" name="MOVE" arguments="GOLDEN,GOLDEN" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="TRANSLUCENT" line="7219">
-      <code>
+      <actions>
         <instruction line="7220" indent="9" name="ANYOF" arguments="OUT,EAST,GOLDEN" />
         <instruction line="7221" indent="9" name="NOT" />
         <instruction line="7222" indent="9" name="BIT" arguments="GOBLINS,SPECIAL1" />
@@ -12891,25 +12891,25 @@
         <instruction line="7226" indent="9" name="FIN" />
         <instruction line="7227" indent="9" name="GOTO" arguments="GOLDEN" />
         <instruction line="7228" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="PLATFORM" line="7229">
-      <code>
+      <actions>
         <instruction line="7230" indent="9" name="SMOVE" arguments="PLUGH,FAKE.Y2,FOOF" />
         <instruction line="7231" indent="9" name="SMOVE" arguments="PLOVER,FAKE.Y2,FOOF" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="PLATFORM" line="7232">
-      <code>
+      <actions>
         <instruction line="7233" indent="9" name="ANYOF" arguments="DOWN,CLIMB,NORTH,SOUTH,EAST,WEST,NORTHEAST" />
         <instruction line="7234" indent="9" name="ANYOF" arguments="NORTHWEST,SOUTHEAST,SOUTHWEST,JUMP" />
         <instruction line="7235" indent="9" name="SAY" arguments="SIZZLE" />
         <instruction line="7236" indent="9" name="GOTO" arguments="YLEM" />
         <instruction line="7237" indent="9" name="CALL" arguments="CORONER" />
-      </code>
+      </actions>
     </actionAtPlace>
     <actionAtPlace place="CYLINDRICAL" line="7238">
-      <code>
+      <actions>
         <instruction line="7239" indent="9" name="ANYOF" arguments="ZORTON,XYZZY,THURB,SNOEZE,SAMOHT,PLUGH,NOSIDE,MELENKURION" />
         <instruction line="7240" indent="9" name="ANYOF" arguments="KNERL,KLAETU,FOO,FOE,FIE,FEE,BLERBI,PHUGGG" />
         <instruction line="7241" indent="9" name="IFKEY" arguments="SAY" />
@@ -12945,7 +12945,7 @@
         <instruction line="7263" indent="12" name="SAY" arguments="NOTHING" />
         <instruction line="7264" indent="9" name="FIN" />
         <instruction line="7265" indent="9" name="QUIT" />
-      </code>
+      </actions>
     </actionAtPlace>
   </at>
   <define line="7266" name="HERE,THERE,ARG1,ARG2,STATUS" />
