@@ -1,0 +1,190 @@
+<!-- External DTD for the restructured Dave Platt A-code adventure database. -->
+<!-- Operation content models permit ordered opcode sequences; DTDs cannot encode all interpreter semantics. -->
+<!ENTITY % action-items "action | add | any-of | apport | at | bic | bis | bit | call | chance | comment | default-object | deposit | divide | drop | else | evaluate | execute | fin | for-each-object | for-each-place | get | go-to-place | have | if | if-at | if-eq | if-gt | if-have | if-key | if-lt | if-near | if-object-at | input | keyword | lda | locate | move | multiply | name | near | next-record | query | random | reset-condition-skip | return | say | say-value | set | smove | stop-program | sub | system-variable">
+<!ENTITY % condition-items "and | bit | chance | eor | if-at | if-eq | if-gt | if-have | if-key | if-lt | if-near | if-object-at | not | or">
+
+<!ELEMENT action (comment?, actions)>
+<!ELEMENT actionAtPlace (comment?, actions)>
+<!ELEMENT actions (#PCDATA | %action-items;)*>
+<!ELEMENT add (comment)*>
+<!ELEMENT adventure (prologue, nullWords, synonyms, places, objects, verbs, variables, texts, actions, initial, labels, repeat, at, define+, sourceComposition, statistics)>
+<!ELEMENT and (comment?)>
+<!ELEMENT any-of (comment?, then)>
+<!ELEMENT apport (comment)*>
+<!ELEMENT at (#PCDATA | actionAtPlace | then | comment)*>
+<!ELEMENT bic (comment)*>
+<!ELEMENT bis (comment)*>
+<!ELEMENT bit (comment?, then?, else?, comment?)>
+<!ELEMENT block (actions)>
+<!ELEMENT body (%action-items;)*>
+<!ELEMENT brief (#PCDATA)>
+<!ELEMENT call (comment)*>
+<!ELEMENT chance (comment?, then?, else?, comment?)>
+<!ELEMENT comment (#PCDATA)>
+<!ELEMENT condition (%condition-items;)+>
+<!ELEMENT default-object (comment)*>
+<!ELEMENT define (#PCDATA)>
+<!ELEMENT deposit EMPTY>
+<!ELEMENT description (line+)>
+<!ELEMENT divide (comment)>
+<!ELEMENT drop EMPTY>
+<!ELEMENT else (%action-items;)*>
+<!ELEMENT entry (name+, comment?)>
+<!ELEMENT eor EMPTY>
+<!ELEMENT evaluate EMPTY>
+<!ELEMENT execute (comment)*>
+<!ELEMENT fin EMPTY>
+<!ELEMENT for-each-object (comment?, body)>
+<!ELEMENT for-each-place (body)>
+<!ELEMENT get (comment)*>
+<!ELEMENT go-to-place (comment)*>
+<!ELEMENT have (then)>
+<!ELEMENT if (condition, then, else?, comment?)>
+<!ELEMENT if-at (comment?, then?, else?, comment?)>
+<!ELEMENT if-eq (comment?, then?, else?, comment?)>
+<!ELEMENT if-gt (comment?, then?, else?, comment?)>
+<!ELEMENT if-have (comment?, then?, else?, comment?)>
+<!ELEMENT if-key (comment?, then?, else?, comment?)>
+<!ELEMENT if-lt (comment?, then?, else?, comment?)>
+<!ELEMENT if-near (comment?, then?, else?, comment?)>
+<!ELEMENT if-object-at (comment?, then?, else?, comment?)>
+<!ELEMENT include (#PCDATA)>
+<!ELEMENT initial (#PCDATA | block)*>
+<!ELEMENT input EMPTY>
+<!ELEMENT keyword (comment?, then)>
+<!ELEMENT label (actions)>
+<!ELEMENT labels (#PCDATA | label)*>
+<!ELEMENT lda (comment)*>
+<!ELEMENT line (#PCDATA)>
+<!ELEMENT list (#PCDATA)>
+<!ELEMENT locate EMPTY>
+<!ELEMENT move (comment)*>
+<!ELEMENT multiply (comment)*>
+<!ELEMENT name (#PCDATA)>
+<!ELEMENT near (then)>
+<!ELEMENT next-record (comment)*>
+<!ELEMENT nolist (#PCDATA)>
+<!ELEMENT not EMPTY>
+<!ELEMENT nullWords (#PCDATA | entry)*>
+<!ELEMENT object (#PCDATA | state)*>
+<!ELEMENT objects (#PCDATA | object)*>
+<!ELEMENT or EMPTY>
+<!ELEMENT place (brief?, description)>
+<!ELEMENT places (#PCDATA | place)*>
+<!ELEMENT prologue (line+)>
+<!ELEMENT query (then, else?)>
+<!ELEMENT random (comment)*>
+<!ELEMENT repeat (#PCDATA | block)*>
+<!ELEMENT reset-condition-skip EMPTY>
+<!ELEMENT return EMPTY>
+<!ELEMENT say (comment)*>
+<!ELEMENT say-value (comment)*>
+<!ELEMENT set (comment)*>
+<!ELEMENT smove EMPTY>
+<!ELEMENT sourceComposition (define, include, list, nolist, xref)>
+<!ELEMENT state (#PCDATA)>
+<!ELEMENT statistics (nullWords, synonyms, places, objects, verbs, variables, texts, actions, initial, labels, repeat, at, define, include, list, nolist, xref)>
+<!ELEMENT stop-program (comment)*>
+<!ELEMENT sub (comment)*>
+<!ELEMENT synonyms (#PCDATA | entry)*>
+<!ELEMENT system-variable (comment)*>
+<!ELEMENT text (#PCDATA | line)*>
+<!ELEMENT texts (#PCDATA | text)*>
+<!ELEMENT then (%action-items;)*>
+<!ELEMENT variable EMPTY>
+<!ELEMENT variables (#PCDATA | variable)*>
+<!ELEMENT verb EMPTY>
+<!ELEMENT verbs (#PCDATA | verb)*>
+<!ELEMENT xref (#PCDATA)>
+
+<!ATTLIST action object CDATA #IMPLIED>
+<!ATTLIST action verb CDATA #REQUIRED>
+<!ATTLIST actionAtPlace place CDATA #REQUIRED>
+<!ATTLIST add target CDATA #REQUIRED>
+<!ATTLIST add value CDATA #REQUIRED>
+<!ATTLIST adventure format CDATA #REQUIRED>
+<!ATTLIST adventure source CDATA #REQUIRED>
+<!ATTLIST any-of words CDATA #REQUIRED>
+<!ATTLIST apport destination CDATA #REQUIRED>
+<!ATTLIST apport object CDATA #REQUIRED>
+<!ATTLIST at places CDATA #IMPLIED>
+<!ATTLIST bic mask CDATA #REQUIRED>
+<!ATTLIST bic target CDATA #REQUIRED>
+<!ATTLIST bis mask CDATA #REQUIRED>
+<!ATTLIST bis target CDATA #REQUIRED>
+<!ATTLIST bit mask CDATA #REQUIRED>
+<!ATTLIST bit target CDATA #REQUIRED>
+<!ATTLIST block name CDATA #REQUIRED>
+<!ATTLIST call label CDATA #REQUIRED>
+<!ATTLIST chance percent CDATA #REQUIRED>
+<!ATTLIST default-object object-mask CDATA #REQUIRED>
+<!ATTLIST define name CDATA #IMPLIED>
+<!ATTLIST deposit object CDATA #REQUIRED>
+<!ATTLIST deposit value CDATA #REQUIRED>
+<!ATTLIST divide target CDATA #REQUIRED>
+<!ATTLIST divide value CDATA #REQUIRED>
+<!ATTLIST drop object CDATA #REQUIRED>
+<!ATTLIST entry bitOrValue CDATA #IMPLIED>
+<!ATTLIST entry extra CDATA #IMPLIED>
+<!ATTLIST evaluate source CDATA #REQUIRED>
+<!ATTLIST evaluate target CDATA #REQUIRED>
+<!ATTLIST execute operation CDATA #REQUIRED>
+<!ATTLIST execute source-opcode CDATA #REQUIRED>
+<!ATTLIST execute target CDATA #REQUIRED>
+<!ATTLIST fin unreachable CDATA #REQUIRED>
+<!ATTLIST for-each-object source-opcode CDATA #REQUIRED>
+<!ATTLIST for-each-object variable CDATA #REQUIRED>
+<!ATTLIST for-each-place source-opcode CDATA #REQUIRED>
+<!ATTLIST for-each-place variable CDATA #REQUIRED>
+<!ATTLIST get object CDATA #REQUIRED>
+<!ATTLIST go-to-place destination CDATA #REQUIRED>
+<!ATTLIST have object CDATA #REQUIRED>
+<!ATTLIST if-at place CDATA #REQUIRED>
+<!ATTLIST if-eq left CDATA #REQUIRED>
+<!ATTLIST if-eq right CDATA #REQUIRED>
+<!ATTLIST if-gt left CDATA #REQUIRED>
+<!ATTLIST if-gt right CDATA #REQUIRED>
+<!ATTLIST if-have object CDATA #REQUIRED>
+<!ATTLIST if-key word CDATA #REQUIRED>
+<!ATTLIST if-lt left CDATA #REQUIRED>
+<!ATTLIST if-lt right CDATA #REQUIRED>
+<!ATTLIST if-near object CDATA #REQUIRED>
+<!ATTLIST if-object-at object CDATA #REQUIRED>
+<!ATTLIST if-object-at place CDATA #REQUIRED>
+<!ATTLIST keyword words CDATA #REQUIRED>
+<!ATTLIST label name CDATA #REQUIRED>
+<!ATTLIST lda raw-value CDATA #REQUIRED>
+<!ATTLIST lda target CDATA #REQUIRED>
+<!ATTLIST line number CDATA #IMPLIED>
+<!ATTLIST locate object CDATA #REQUIRED>
+<!ATTLIST locate target CDATA #REQUIRED>
+<!ATTLIST move destination CDATA #REQUIRED>
+<!ATTLIST move verb CDATA #REQUIRED>
+<!ATTLIST multiply source-opcode CDATA #REQUIRED>
+<!ATTLIST multiply target CDATA #REQUIRED>
+<!ATTLIST multiply value CDATA #REQUIRED>
+<!ATTLIST name text-key CDATA #IMPLIED>
+<!ATTLIST name value CDATA #IMPLIED>
+<!ATTLIST near object CDATA #REQUIRED>
+<!ATTLIST object name CDATA #REQUIRED>
+<!ATTLIST place name CDATA #REQUIRED>
+<!ATTLIST query prompt CDATA #REQUIRED>
+<!ATTLIST random maximum CDATA #REQUIRED>
+<!ATTLIST random target CDATA #REQUIRED>
+<!ATTLIST say key CDATA #REQUIRED>
+<!ATTLIST say-value text-key CDATA #REQUIRED>
+<!ATTLIST say-value value CDATA #REQUIRED>
+<!ATTLIST set target CDATA #REQUIRED>
+<!ATTLIST set value CDATA #REQUIRED>
+<!ATTLIST smove destination CDATA #REQUIRED>
+<!ATTLIST smove message CDATA #REQUIRED>
+<!ATTLIST smove verb CDATA #REQUIRED>
+<!ATTLIST state index CDATA #REQUIRED>
+<!ATTLIST sub target CDATA #REQUIRED>
+<!ATTLIST sub value CDATA #REQUIRED>
+<!ATTLIST system-variable key CDATA #REQUIRED>
+<!ATTLIST system-variable source-opcode CDATA #REQUIRED>
+<!ATTLIST system-variable target CDATA #REQUIRED>
+<!ATTLIST text name CDATA #REQUIRED>
+<!ATTLIST variable name CDATA #REQUIRED>
+<!ATTLIST verb name CDATA #REQUIRED>

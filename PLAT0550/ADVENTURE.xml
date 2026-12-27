@@ -1,4 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
+<!DOCTYPE adventure SYSTEM "ADVENTURE.dtd">
 <adventure source="PLAT0550/ADVENTURE.ACODE" format="Dave Platt A-code">
   <prologue>
     <line number="1">*</line>
