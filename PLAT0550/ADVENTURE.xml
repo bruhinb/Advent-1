@@ -7728,709 +7728,723 @@
   </actions>
   <initial>
     <block line="9016" name="INITIAL">
-      <code>
-        <instruction line="9017" indent="9" name="SAY" arguments="BLANK" />
-        <instruction line="9018" indent="9" name="ITOBJ" arguments="I" />
-        <instruction line="9019" indent="12" name="APPORT" arguments="I,LIMBO" />
-        <instruction line="9020" indent="12" name="RANDOM" arguments="J,100">
-          <comment>kick the random number generator</comment>
-        </instruction>
-        <instruction line="9021" indent="9" name="EOI" />
-      </code>
+      <actions>
+        <say line="9017" indent="9" key="BLANK" />
+        <for-each-object line="9018" indent="9" variable="I" source-opcode="ITOBJ" eoi-line="9021" eoi-indent="9">
+          <body>
+            <apport line="9019" indent="12" object="I" destination="LIMBO" />
+            <random line="9020" indent="12" target="J" maximum="100">
+              <comment>kick the random number generator</comment>
+            </random>
+          </body>
+        </for-each-object>
+      </actions>
     </block>
     <block line="9022" name="{Initialize portability of some objects}">
-      <code>
-        <instruction line="9023" indent="10" name="BIS" arguments="KEYS,PORTABLE" />
-        <instruction line="9024" indent="10" name="BIS" arguments="LAMP,PORTABLE" />
-        <instruction line="9025" indent="10" name="BIS" arguments="CAGE,PORTABLE" />
-        <instruction line="9026" indent="10" name="BIS" arguments="ROD,PORTABLE" />
-        <instruction line="9027" indent="10" name="BIS" arguments="DYNAMITE,PORTABLE" />
-        <instruction line="9028" indent="10" name="BIS" arguments="BIRD,PORTABLE" />
-        <instruction line="9029" indent="10" name="BIS" arguments="PILLOW,PORTABLE" />
-        <instruction line="9030" indent="10" name="BIS" arguments="CLAM,PORTABLE" />
-        <instruction line="9031" indent="10" name="BIS" arguments="OYSTER,PORTABLE" />
-        <instruction line="9032" indent="10" name="BIS" arguments="MAGAZINES,PORTABLE" />
-        <instruction line="9033" indent="10" name="BIS" arguments="KNIFE,PORTABLE" />
-        <instruction line="9034" indent="10" name="BIS" arguments="FOOD,PORTABLE" />
-        <instruction line="9035" indent="10" name="BIS" arguments="BOTTLE,PORTABLE" />
-        <instruction line="9036" indent="10" name="BIS" arguments="WATER,PORTABLE" />
-        <instruction line="9037" indent="10" name="BIS" arguments="OIL,PORTABLE" />
-        <instruction line="9038" indent="10" name="BIS" arguments="AXE,PORTABLE" />
-        <instruction line="9039" indent="10" name="BIS" arguments="BEAR,PORTABLE" />
-        <instruction line="9040" indent="10" name="BIS" arguments="BATTERIES,PORTABLE" />
-        <instruction line="9041" indent="10" name="BIS" arguments="GOLD,PORTABLE" />
-        <instruction line="9042" indent="10" name="BIS" arguments="DIAMONDS,PORTABLE" />
-        <instruction line="9043" indent="10" name="BIS" arguments="SILVER,PORTABLE" />
-        <instruction line="9044" indent="10" name="BIS" arguments="JEWELRY,PORTABLE" />
-        <instruction line="9045" indent="10" name="BIS" arguments="COINS,PORTABLE" />
-        <instruction line="9046" indent="10" name="BIS" arguments="CHEST,PORTABLE" />
-        <instruction line="9047" indent="10" name="BIS" arguments="EGGS,PORTABLE" />
-        <instruction line="9048" indent="10" name="BIS" arguments="TRIDENT,PORTABLE" />
-        <instruction line="9049" indent="10" name="BIS" arguments="VASE,PORTABLE" />
-        <instruction line="9050" indent="10" name="BIS" arguments="POTTERY,PORTABLE" />
-        <instruction line="9051" indent="10" name="BIS" arguments="EMERALD,PORTABLE" />
-        <instruction line="9052" indent="10" name="BIS" arguments="PYRAMID,PORTABLE" />
-        <instruction line="9053" indent="10" name="BIS" arguments="PEARL,PORTABLE" />
-        <instruction line="9054" indent="10" name="BIS" arguments="RUG,PORTABLE" />
-        <instruction line="9055" indent="10" name="BIS" arguments="SPICES,PORTABLE" />
-        <instruction line="9056" indent="10" name="BIS" arguments="CHAIN,PORTABLE" />
-        <instruction line="9057" indent="10" name="BIS" arguments="RING,PORTABLE" />
-        <instruction line="9058" indent="10" name="BIS" arguments="SPYGLASS,PORTABLE" />
-        <instruction line="9059" indent="10" name="BIS" arguments="BAG,PORTABLE" />
-        <instruction line="9060" indent="10" name="BIS" arguments="HELMET,PORTABLE" />
-        <instruction line="9061" indent="10" name="BIS" arguments="TEETH,PORTABLE" />
-        <instruction line="9062" indent="10" name="BIS" arguments="VIAL,PORTABLE" />
-        <instruction line="9063" indent="10" name="BIS" arguments="MUSHROOM,PORTABLE" />
-        <instruction line="9064" indent="10" name="BIS" arguments="SCULPTURE,PORTABLE" />
-        <instruction line="9065" indent="10" name="BIS" arguments="BRACELET,PORTABLE" />
-        <instruction line="9066" indent="10" name="BIS" arguments="CASKET,PORTABLE" />
-        <instruction line="9067" indent="10" name="BIS" arguments="SWORD,PORTABLE" />
-        <instruction line="9068" indent="9" name="BIS" arguments="CROWN,PORTABLE" />
-        <instruction line="9069" indent="9" name="BIS" arguments="SCEPTRE,PORTABLE" />
-        <instruction line="9070" indent="9" name="BIS" arguments="YACHT,PORTABLE" />
-        <instruction line="9071" indent="9" name="BIS" arguments="FLASK,PORTABLE" />
-        <instruction line="9072" indent="9" name="BIS" arguments="PLATE,PORTABLE" />
-        <instruction line="9073" indent="9" name="BIS" arguments="BEADS,PORTABLE" />
-      </code>
+      <actions>
+        <bis line="9023" indent="10" target="KEYS" mask="PORTABLE" />
+        <bis line="9024" indent="10" target="LAMP" mask="PORTABLE" />
+        <bis line="9025" indent="10" target="CAGE" mask="PORTABLE" />
+        <bis line="9026" indent="10" target="ROD" mask="PORTABLE" />
+        <bis line="9027" indent="10" target="DYNAMITE" mask="PORTABLE" />
+        <bis line="9028" indent="10" target="BIRD" mask="PORTABLE" />
+        <bis line="9029" indent="10" target="PILLOW" mask="PORTABLE" />
+        <bis line="9030" indent="10" target="CLAM" mask="PORTABLE" />
+        <bis line="9031" indent="10" target="OYSTER" mask="PORTABLE" />
+        <bis line="9032" indent="10" target="MAGAZINES" mask="PORTABLE" />
+        <bis line="9033" indent="10" target="KNIFE" mask="PORTABLE" />
+        <bis line="9034" indent="10" target="FOOD" mask="PORTABLE" />
+        <bis line="9035" indent="10" target="BOTTLE" mask="PORTABLE" />
+        <bis line="9036" indent="10" target="WATER" mask="PORTABLE" />
+        <bis line="9037" indent="10" target="OIL" mask="PORTABLE" />
+        <bis line="9038" indent="10" target="AXE" mask="PORTABLE" />
+        <bis line="9039" indent="10" target="BEAR" mask="PORTABLE" />
+        <bis line="9040" indent="10" target="BATTERIES" mask="PORTABLE" />
+        <bis line="9041" indent="10" target="GOLD" mask="PORTABLE" />
+        <bis line="9042" indent="10" target="DIAMONDS" mask="PORTABLE" />
+        <bis line="9043" indent="10" target="SILVER" mask="PORTABLE" />
+        <bis line="9044" indent="10" target="JEWELRY" mask="PORTABLE" />
+        <bis line="9045" indent="10" target="COINS" mask="PORTABLE" />
+        <bis line="9046" indent="10" target="CHEST" mask="PORTABLE" />
+        <bis line="9047" indent="10" target="EGGS" mask="PORTABLE" />
+        <bis line="9048" indent="10" target="TRIDENT" mask="PORTABLE" />
+        <bis line="9049" indent="10" target="VASE" mask="PORTABLE" />
+        <bis line="9050" indent="10" target="POTTERY" mask="PORTABLE" />
+        <bis line="9051" indent="10" target="EMERALD" mask="PORTABLE" />
+        <bis line="9052" indent="10" target="PYRAMID" mask="PORTABLE" />
+        <bis line="9053" indent="10" target="PEARL" mask="PORTABLE" />
+        <bis line="9054" indent="10" target="RUG" mask="PORTABLE" />
+        <bis line="9055" indent="10" target="SPICES" mask="PORTABLE" />
+        <bis line="9056" indent="10" target="CHAIN" mask="PORTABLE" />
+        <bis line="9057" indent="10" target="RING" mask="PORTABLE" />
+        <bis line="9058" indent="10" target="SPYGLASS" mask="PORTABLE" />
+        <bis line="9059" indent="10" target="BAG" mask="PORTABLE" />
+        <bis line="9060" indent="10" target="HELMET" mask="PORTABLE" />
+        <bis line="9061" indent="10" target="TEETH" mask="PORTABLE" />
+        <bis line="9062" indent="10" target="VIAL" mask="PORTABLE" />
+        <bis line="9063" indent="10" target="MUSHROOM" mask="PORTABLE" />
+        <bis line="9064" indent="10" target="SCULPTURE" mask="PORTABLE" />
+        <bis line="9065" indent="10" target="BRACELET" mask="PORTABLE" />
+        <bis line="9066" indent="10" target="CASKET" mask="PORTABLE" />
+        <bis line="9067" indent="10" target="SWORD" mask="PORTABLE" />
+        <bis line="9068" indent="9" target="CROWN" mask="PORTABLE" />
+        <bis line="9069" indent="9" target="SCEPTRE" mask="PORTABLE" />
+        <bis line="9070" indent="9" target="YACHT" mask="PORTABLE" />
+        <bis line="9071" indent="9" target="FLASK" mask="PORTABLE" />
+        <bis line="9072" indent="9" target="PLATE" mask="PORTABLE" />
+        <bis line="9073" indent="9" target="BEADS" mask="PORTABLE" />
+      </actions>
     </block>
     <block line="9107" name="{Set dwarf-inhibits for appropriate places}">
-      <code>
-        <instruction line="9108" indent="9" name="BIS" arguments="INCAVE,NODWARF" />
-        <instruction line="9109" indent="9" name="BIS" arguments="COBBLES,NODWARF" />
-        <instruction line="9110" indent="9" name="BIS" arguments="ALCOVE,NODWARF" />
-        <instruction line="9111" indent="9" name="BIS" arguments="PLOVER,NODWARF" />
-        <instruction line="9112" indent="9" name="BIS" arguments="DARK,NODWARF" />
-        <instruction line="9113" indent="9" name="BIS" arguments="SWOFCHASM,NODWARF" />
-        <instruction line="9114" indent="9" name="BIS" arguments="NEOFCHASM,NODWARF" />
-        <instruction line="9115" indent="9" name="BIS" arguments="CORRIDOR,NODWARF" />
-        <instruction line="9116" indent="9" name="BIS" arguments="FORK,NODWARF" />
-        <instruction line="9117" indent="9" name="BIS" arguments="WARMJUNCTN,NODWARF" />
-        <instruction line="9118" indent="9" name="BIS" arguments="BREATHTAKER,NODWARF" />
-        <instruction line="9119" indent="9" name="BIS" arguments="BOULDERS,NODWARF" />
-        <instruction line="9120" indent="9" name="BIS" arguments="LIMESTONE,NODWARF" />
-        <instruction line="9121" indent="9" name="BIS" arguments="BARREN,NODWARF" />
-        <instruction line="9122" indent="9" name="BIS" arguments="BEARHERE,NODWARF" />
-        <instruction line="9123" indent="9" name="BIS" arguments="MAZEA.114,NODWARF" />
-        <instruction line="9124" indent="9" name="BIS" arguments="EASTPIT,NODWARF" />
-        <instruction line="9125" indent="9" name="BIS" arguments="WESTPIT,NODWARF" />
-        <instruction line="9126" indent="9" name="BIS" arguments="STREAMPIT,NODWARF" />
-        <instruction line="9127" indent="9" name="BIS" arguments="FACES,NODWARF" />
-        <instruction line="9128" indent="9" name="BIS" arguments="BY.FIGURE,NODWARF" />
-        <instruction line="9129" indent="9" name="BIS" arguments="PLAIN.1,NODWARF" />
-        <instruction line="9130" indent="9" name="BIS" arguments="PLAIN.2,NODWARF" />
-        <instruction line="9131" indent="9" name="BIS" arguments="PLAIN.3,NODWARF" />
-        <instruction line="9132" indent="9" name="BIS" arguments="NONDESCRIPT,NODWARF" />
-        <instruction line="9133" indent="9" name="BIS" arguments="PENTAGRAM,NODWARF" />
-        <instruction line="9134" indent="9" name="BIS" arguments="CHIMNEY,NODWARF" />
-        <instruction line="9135" indent="9" name="BIS" arguments="TUBE,NODWARF" />
-        <instruction line="9136" indent="9" name="BIS" arguments="TUBE.SLIDE,NODWARF" />
-        <instruction line="9137" indent="9" name="BIS" arguments="BASQUE.1,NODWARF" />
-        <instruction line="9138" indent="9" name="BIS" arguments="BASQUE.2,NODWARF" />
-        <instruction line="9139" indent="9" name="BIS" arguments="BASQUE.FORK,NODWARF" />
-        <instruction line="9140" indent="9" name="BIS" arguments="PEELGRUNT,NODWARF" />
-        <instruction line="9141" indent="9" name="BIS" arguments="ON.STEPS,NODWARF" />
-        <instruction line="9142" indent="9" name="BIS" arguments="STEPS.EXIT,NODWARF" />
-        <instruction line="9143" indent="9" name="BIS" arguments="STORAGE,NODWARF" />
-        <instruction line="9144" indent="9" name="BIS" arguments="FAKE.Y2,NODWARF" />
-        <instruction line="9145" indent="9" name="BIS" arguments="FAKE.JUMBLE,NODWARF" />
-        <instruction line="9146" indent="9" name="BIS" arguments="CATACOMBS.1,NODWARF" />
-        <instruction line="9147" indent="9" name="BIS" arguments="CATACOMBS.2,NODWARF" />
-        <instruction line="9148" indent="9" name="BIS" arguments="CATACOMBS.3,NODWARF" />
-        <instruction line="9149" indent="9" name="BIS" arguments="CATACOMBS.4,NODWARF" />
-        <instruction line="9150" indent="9" name="BIS" arguments="CATACOMBS.5,NODWARF" />
-        <instruction line="9151" indent="9" name="BIS" arguments="CATACOMBS.6,NODWARF" />
-        <instruction line="9152" indent="9" name="BIS" arguments="CATACOMBS.7,NODWARF" />
-        <instruction line="9153" indent="9" name="BIS" arguments="CATACOMBS.8,NODWARF" />
-        <instruction line="9154" indent="9" name="BIS" arguments="CATACOMBS.9,NODWARF" />
-        <instruction line="9155" indent="9" name="BIS" arguments="CATACOMBS.10,NODWARF" />
-        <instruction line="9156" indent="9" name="BIS" arguments="CATACOMBS.11,NODWARF" />
-        <instruction line="9157" indent="9" name="BIS" arguments="CATACOMBS.12,NODWARF" />
-        <instruction line="9158" indent="9" name="BIS" arguments="CATACOMBS.13,NODWARF" />
-        <instruction line="9159" indent="9" name="BIS" arguments="CATACOMBS.14,NODWARF" />
-        <instruction line="9160" indent="9" name="BIS" arguments="CATACOMBS.15,NODWARF" />
-        <instruction line="9161" indent="9" name="BIS" arguments="CATACOMBS.16,NODWARF" />
-        <instruction line="9162" indent="9" name="BIS" arguments="CATACOMBS.17,NODWARF" />
-        <instruction line="9163" indent="9" name="BIS" arguments="CATACOMBS.18,NODWARF" />
-        <instruction line="9164" indent="9" name="BIS" arguments="CATACOMBS.19,NODWARF" />
-        <instruction line="9165" indent="9" name="BIS" arguments="AUDIENCE,NODWARF" />
-        <instruction line="9166" indent="9" name="BIS" arguments="AUDIENCE.E,NODWARF" />
-        <instruction line="9167" indent="9" name="BIS" arguments="BANSHEE.1,NODWARF" />
-        <instruction line="9168" indent="9" name="BIS" arguments="GOLDEN,NODWARF" />
-        <instruction line="9169" indent="9" name="BIS" arguments="ARABESQUE,NODWARF" />
-        <instruction line="9170" indent="9" name="BIS" arguments="TRANSLUCENT,NODWARF" />
-        <instruction line="9171" indent="8" name="BIS" arguments="RESERVOIR.N,NODWARF" />
-        <instruction line="9172" indent="8" name="BIS" arguments="WARM,NODWARF" />
-        <instruction line="9173" indent="8" name="BIS" arguments="BALCONY,NODWARF" />
-        <instruction line="9174" indent="9" name="BIS" arguments="INSAFE,NODWARF" />
-      </code>
+      <actions>
+        <bis line="9108" indent="9" target="INCAVE" mask="NODWARF" />
+        <bis line="9109" indent="9" target="COBBLES" mask="NODWARF" />
+        <bis line="9110" indent="9" target="ALCOVE" mask="NODWARF" />
+        <bis line="9111" indent="9" target="PLOVER" mask="NODWARF" />
+        <bis line="9112" indent="9" target="DARK" mask="NODWARF" />
+        <bis line="9113" indent="9" target="SWOFCHASM" mask="NODWARF" />
+        <bis line="9114" indent="9" target="NEOFCHASM" mask="NODWARF" />
+        <bis line="9115" indent="9" target="CORRIDOR" mask="NODWARF" />
+        <bis line="9116" indent="9" target="FORK" mask="NODWARF" />
+        <bis line="9117" indent="9" target="WARMJUNCTN" mask="NODWARF" />
+        <bis line="9118" indent="9" target="BREATHTAKER" mask="NODWARF" />
+        <bis line="9119" indent="9" target="BOULDERS" mask="NODWARF" />
+        <bis line="9120" indent="9" target="LIMESTONE" mask="NODWARF" />
+        <bis line="9121" indent="9" target="BARREN" mask="NODWARF" />
+        <bis line="9122" indent="9" target="BEARHERE" mask="NODWARF" />
+        <bis line="9123" indent="9" target="MAZEA.114" mask="NODWARF" />
+        <bis line="9124" indent="9" target="EASTPIT" mask="NODWARF" />
+        <bis line="9125" indent="9" target="WESTPIT" mask="NODWARF" />
+        <bis line="9126" indent="9" target="STREAMPIT" mask="NODWARF" />
+        <bis line="9127" indent="9" target="FACES" mask="NODWARF" />
+        <bis line="9128" indent="9" target="BY.FIGURE" mask="NODWARF" />
+        <bis line="9129" indent="9" target="PLAIN.1" mask="NODWARF" />
+        <bis line="9130" indent="9" target="PLAIN.2" mask="NODWARF" />
+        <bis line="9131" indent="9" target="PLAIN.3" mask="NODWARF" />
+        <bis line="9132" indent="9" target="NONDESCRIPT" mask="NODWARF" />
+        <bis line="9133" indent="9" target="PENTAGRAM" mask="NODWARF" />
+        <bis line="9134" indent="9" target="CHIMNEY" mask="NODWARF" />
+        <bis line="9135" indent="9" target="TUBE" mask="NODWARF" />
+        <bis line="9136" indent="9" target="TUBE.SLIDE" mask="NODWARF" />
+        <bis line="9137" indent="9" target="BASQUE.1" mask="NODWARF" />
+        <bis line="9138" indent="9" target="BASQUE.2" mask="NODWARF" />
+        <bis line="9139" indent="9" target="BASQUE.FORK" mask="NODWARF" />
+        <bis line="9140" indent="9" target="PEELGRUNT" mask="NODWARF" />
+        <bis line="9141" indent="9" target="ON.STEPS" mask="NODWARF" />
+        <bis line="9142" indent="9" target="STEPS.EXIT" mask="NODWARF" />
+        <bis line="9143" indent="9" target="STORAGE" mask="NODWARF" />
+        <bis line="9144" indent="9" target="FAKE.Y2" mask="NODWARF" />
+        <bis line="9145" indent="9" target="FAKE.JUMBLE" mask="NODWARF" />
+        <bis line="9146" indent="9" target="CATACOMBS.1" mask="NODWARF" />
+        <bis line="9147" indent="9" target="CATACOMBS.2" mask="NODWARF" />
+        <bis line="9148" indent="9" target="CATACOMBS.3" mask="NODWARF" />
+        <bis line="9149" indent="9" target="CATACOMBS.4" mask="NODWARF" />
+        <bis line="9150" indent="9" target="CATACOMBS.5" mask="NODWARF" />
+        <bis line="9151" indent="9" target="CATACOMBS.6" mask="NODWARF" />
+        <bis line="9152" indent="9" target="CATACOMBS.7" mask="NODWARF" />
+        <bis line="9153" indent="9" target="CATACOMBS.8" mask="NODWARF" />
+        <bis line="9154" indent="9" target="CATACOMBS.9" mask="NODWARF" />
+        <bis line="9155" indent="9" target="CATACOMBS.10" mask="NODWARF" />
+        <bis line="9156" indent="9" target="CATACOMBS.11" mask="NODWARF" />
+        <bis line="9157" indent="9" target="CATACOMBS.12" mask="NODWARF" />
+        <bis line="9158" indent="9" target="CATACOMBS.13" mask="NODWARF" />
+        <bis line="9159" indent="9" target="CATACOMBS.14" mask="NODWARF" />
+        <bis line="9160" indent="9" target="CATACOMBS.15" mask="NODWARF" />
+        <bis line="9161" indent="9" target="CATACOMBS.16" mask="NODWARF" />
+        <bis line="9162" indent="9" target="CATACOMBS.17" mask="NODWARF" />
+        <bis line="9163" indent="9" target="CATACOMBS.18" mask="NODWARF" />
+        <bis line="9164" indent="9" target="CATACOMBS.19" mask="NODWARF" />
+        <bis line="9165" indent="9" target="AUDIENCE" mask="NODWARF" />
+        <bis line="9166" indent="9" target="AUDIENCE.E" mask="NODWARF" />
+        <bis line="9167" indent="9" target="BANSHEE.1" mask="NODWARF" />
+        <bis line="9168" indent="9" target="GOLDEN" mask="NODWARF" />
+        <bis line="9169" indent="9" target="ARABESQUE" mask="NODWARF" />
+        <bis line="9170" indent="9" target="TRANSLUCENT" mask="NODWARF" />
+        <bis line="9171" indent="8" target="RESERVOIR.N" mask="NODWARF" />
+        <bis line="9172" indent="8" target="WARM" mask="NODWARF" />
+        <bis line="9173" indent="8" target="BALCONY" mask="NODWARF" />
+        <bis line="9174" indent="9" target="INSAFE" mask="NODWARF" />
+      </actions>
     </block>
     <block line="9175" name="{Specify which places aren't in the cave}">
-      <code>
-        <instruction line="9176" indent="9" name="BIS" arguments="ROAD,NOTINCAVE" />
-        <instruction line="9177" indent="9" name="BIS" arguments="HILL,NOTINCAVE" />
-        <instruction line="9178" indent="9" name="BIS" arguments="BUILDING,NOTINCAVE" />
-        <instruction line="9179" indent="9" name="BIS" arguments="VALLEY,NOTINCAVE" />
-        <instruction line="9180" indent="9" name="BIS" arguments="FOREST,NOTINCAVE" />
-        <instruction line="9181" indent="9" name="BIS" arguments="FOREST2,NOTINCAVE" />
-        <instruction line="9182" indent="9" name="BIS" arguments="SLIT,NOTINCAVE" />
-        <instruction line="9183" indent="9" name="BIS" arguments="DEPRESSION,NOTINCAVE" />
-        <instruction line="9184" indent="9" name="BIS" arguments="FAKE.SLIT,NOTINCAVE" />
-      </code>
+      <actions>
+        <bis line="9176" indent="9" target="ROAD" mask="NOTINCAVE" />
+        <bis line="9177" indent="9" target="HILL" mask="NOTINCAVE" />
+        <bis line="9178" indent="9" target="BUILDING" mask="NOTINCAVE" />
+        <bis line="9179" indent="9" target="VALLEY" mask="NOTINCAVE" />
+        <bis line="9180" indent="9" target="FOREST" mask="NOTINCAVE" />
+        <bis line="9181" indent="9" target="FOREST2" mask="NOTINCAVE" />
+        <bis line="9182" indent="9" target="SLIT" mask="NOTINCAVE" />
+        <bis line="9183" indent="9" target="DEPRESSION" mask="NOTINCAVE" />
+        <bis line="9184" indent="9" target="FAKE.SLIT" mask="NOTINCAVE" />
+      </actions>
     </block>
     <block line="9185" name="{indicate where &quot;BACK&quot; command invalid}">
-      <code>
-        <instruction line="9196" indent="9" name="BIS" arguments="MAZEA.43,NOBACK" />
-        <instruction line="9197" indent="9" name="BIS" arguments="MAZEA.44,NOBACK" />
-        <instruction line="9198" indent="9" name="BIS" arguments="MAZEA.45,NOBACK" />
-        <instruction line="9199" indent="9" name="BIS" arguments="MAZEA.46,NOBACK" />
-        <instruction line="9200" indent="9" name="BIS" arguments="MAZEA.47,NOBACK" />
-        <instruction line="9201" indent="9" name="BIS" arguments="MAZEA.48,NOBACK" />
-        <instruction line="9202" indent="9" name="BIS" arguments="MAZEA.49,NOBACK" />
-        <instruction line="9203" indent="9" name="BIS" arguments="MAZEA.50,NOBACK" />
-        <instruction line="9204" indent="9" name="BIS" arguments="MAZEA.51,NOBACK" />
-        <instruction line="9205" indent="9" name="BIS" arguments="MAZEA.52,NOBACK" />
-        <instruction line="9206" indent="9" name="BIS" arguments="MAZEA.53,NOBACK" />
-        <instruction line="9207" indent="9" name="BIS" arguments="MAZEA.54,NOBACK" />
-        <instruction line="9208" indent="9" name="BIS" arguments="MAZEA.55,NOBACK" />
-        <instruction line="9209" indent="9" name="BIS" arguments="MAZEA.56,NOBACK" />
-        <instruction line="9210" indent="9" name="BIS" arguments="MAZEA.57.PIT,NOBACK" />
-        <instruction line="9211" indent="9" name="BIS" arguments="MAZEA.58,NOBACK" />
-        <instruction line="9212" indent="9" name="BIS" arguments="MAZEA.80,NOBACK" />
-        <instruction line="9213" indent="9" name="BIS" arguments="MAZEA.81,NOBACK" />
-        <instruction line="9214" indent="9" name="BIS" arguments="MAZEA.82,NOBACK" />
-        <instruction line="9215" indent="9" name="BIS" arguments="MAZEA.83,NOBACK" />
-        <instruction line="9216" indent="9" name="BIS" arguments="MAZEA.84,NOBACK" />
-        <instruction line="9217" indent="9" name="BIS" arguments="MAZEA.85,NOBACK" />
-        <instruction line="9218" indent="9" name="BIS" arguments="MAZEA.86,NOBACK" />
-        <instruction line="9219" indent="9" name="BIS" arguments="MAZEA.87,NOBACK" />
-        <instruction line="9220" indent="9" name="BIS" arguments="MAZED.112,NOBACK" />
-        <instruction line="9221" indent="9" name="BIS" arguments="MAZEA.114,NOBACK" />
-        <instruction line="9222" indent="9" name="BIS" arguments="MAZED.131,NOBACK" />
-        <instruction line="9223" indent="9" name="BIS" arguments="MAZED.132,NOBACK" />
-        <instruction line="9224" indent="9" name="BIS" arguments="MAZED.133,NOBACK" />
-        <instruction line="9225" indent="9" name="BIS" arguments="MAZED.134,NOBACK" />
-        <instruction line="9226" indent="9" name="BIS" arguments="MAZED.135,NOBACK" />
-        <instruction line="9227" indent="9" name="BIS" arguments="MAZED.136,NOBACK" />
-        <instruction line="9228" indent="9" name="BIS" arguments="MAZED.137,NOBACK" />
-        <instruction line="9229" indent="9" name="BIS" arguments="MAZED.138,NOBACK" />
-        <instruction line="9230" indent="9" name="BIS" arguments="MAZED.139,NOBACK" />
-        <instruction line="9231" indent="9" name="BIS" arguments="MAZED.140,NOBACK" />
-        <instruction line="9232" indent="9" name="BIS" arguments="SHELL,NOBACK" />
-        <instruction line="9233" indent="9" name="BIS" arguments="ARCH.COR.1,NOBACK" />
-        <instruction line="9234" indent="9" name="BIS" arguments="ARCH.COR.2,NOBACK" />
-        <instruction line="9235" indent="9" name="BIS" arguments="RESERVOIR.N,NOBACK" />
-        <instruction line="9236" indent="9" name="BIS" arguments="INCLINE,NOBACK" />
-        <instruction line="9237" indent="9" name="BIS" arguments="STALACT,NOBACK" />
-        <instruction line="9238" indent="9" name="BIS" arguments="SWOFCHASM,NOBACK" />
-        <instruction line="9239" indent="9" name="BIS" arguments="NEOFCHASM,NOBACK" />
-        <instruction line="9240" indent="9" name="BIS" arguments="WITTSEND,NOBACK" />
-        <instruction line="9241" indent="9" name="BIS" arguments="ALCOVE,NOBACK" />
-        <instruction line="9242" indent="9" name="BIS" arguments="PLOVER,NOBACK" />
-        <instruction line="9243" indent="9" name="BIS" arguments="DARK,NOBACK" />
-        <instruction line="9244" indent="9" name="BIS" arguments="NSCANYONWIDE,NOBACK" />
-        <instruction line="9245" indent="9" name="BIS" arguments="ICECAVE.1,NOBACK" />
-        <instruction line="9246" indent="9" name="BIS" arguments="ICECAVE.2,NOBACK" />
-        <instruction line="9247" indent="9" name="BIS" arguments="ICECAVE.3,NOBACK" />
-        <instruction line="9248" indent="9" name="BIS" arguments="ICECAVE.4,NOBACK" />
-        <instruction line="9249" indent="9" name="BIS" arguments="ICECAVE.5,NOBACK" />
-        <instruction line="9250" indent="9" name="BIS" arguments="ICECAVE.6,NOBACK" />
-        <instruction line="9251" indent="9" name="BIS" arguments="ICECAVE.7,NOBACK" />
-        <instruction line="9252" indent="9" name="BIS" arguments="ICECAVE.8,NOBACK" />
-        <instruction line="9253" indent="9" name="BIS" arguments="ICECAVE.9,NOBACK" />
-        <instruction line="9254" indent="9" name="BIS" arguments="ICECAVE.10,NOBACK" />
-        <instruction line="9255" indent="9" name="BIS" arguments="ICECAVE.11,NOBACK" />
-        <instruction line="9256" indent="9" name="BIS" arguments="ICECAVE.12,NOBACK" />
-        <instruction line="9257" indent="9" name="BIS" arguments="ICECAVE.13,NOBACK" />
-        <instruction line="9258" indent="9" name="BIS" arguments="ICECAVE.14,NOBACK" />
-        <instruction line="9259" indent="9" name="BIS" arguments="ICECAVE.15,NOBACK" />
-        <instruction line="9260" indent="9" name="BIS" arguments="ICECAVE.16,NOBACK" />
-        <instruction line="9261" indent="9" name="BIS" arguments="ICECAVE.17,NOBACK" />
-        <instruction line="9262" indent="9" name="BIS" arguments="ICECAVE.18,NOBACK" />
-        <instruction line="9263" indent="9" name="BIS" arguments="ICECAVE.19,NOBACK" />
-        <instruction line="9264" indent="9" name="BIS" arguments="ICECAVE.20,NOBACK" />
-        <instruction line="9265" indent="9" name="BIS" arguments="ICECAVE.21,NOBACK" />
-        <instruction line="9266" indent="9" name="BIS" arguments="SLIDE,NOBACK" />
-        <instruction line="9267" indent="9" name="BIS" arguments="ICE,NOBACK" />
-        <instruction line="9268" indent="9" name="BIS" arguments="CATACOMBS.1,NOBACK" />
-        <instruction line="9269" indent="9" name="BIS" arguments="CATACOMBS.2,NOBACK" />
-        <instruction line="9270" indent="9" name="BIS" arguments="CATACOMBS.3,NOBACK" />
-        <instruction line="9271" indent="9" name="BIS" arguments="CATACOMBS.4,NOBACK" />
-        <instruction line="9272" indent="9" name="BIS" arguments="CATACOMBS.5,NOBACK" />
-        <instruction line="9273" indent="9" name="BIS" arguments="CATACOMBS.6,NOBACK" />
-        <instruction line="9274" indent="9" name="BIS" arguments="CATACOMBS.7,NOBACK" />
-        <instruction line="9275" indent="9" name="BIS" arguments="CATACOMBS.8,NOBACK" />
-        <instruction line="9276" indent="9" name="BIS" arguments="CATACOMBS.9,NOBACK" />
-        <instruction line="9277" indent="9" name="BIS" arguments="CATACOMBS.10,NOBACK" />
-        <instruction line="9278" indent="9" name="BIS" arguments="CATACOMBS.11,NOBACK" />
-        <instruction line="9279" indent="9" name="BIS" arguments="CATACOMBS.12,NOBACK" />
-        <instruction line="9280" indent="9" name="BIS" arguments="CATACOMBS.13,NOBACK" />
-        <instruction line="9281" indent="9" name="BIS" arguments="CATACOMBS.14,NOBACK" />
-        <instruction line="9282" indent="9" name="BIS" arguments="CATACOMBS.15,NOBACK" />
-        <instruction line="9283" indent="9" name="BIS" arguments="CATACOMBS.16,NOBACK" />
-        <instruction line="9284" indent="9" name="BIS" arguments="CATACOMBS.17,NOBACK" />
-        <instruction line="9285" indent="9" name="BIS" arguments="CATACOMBS.18,NOBACK" />
-        <instruction line="9286" indent="9" name="BIS" arguments="CATACOMBS.19,NOBACK" />
-        <instruction line="9287" indent="9" name="BIS" arguments="FACES,NOBACK" />
-        <instruction line="9288" indent="9" name="BIS" arguments="PLAIN.1,NOBACK" />
-        <instruction line="9289" indent="9" name="BIS" arguments="PLAIN.2,NOBACK" />
-        <instruction line="9290" indent="9" name="BIS" arguments="BASQUE.1,NOBACK" />
-        <instruction line="9291" indent="9" name="BIS" arguments="CYLINDRICAL,NOBACK" />
-        <instruction line="9292" indent="9" name="BIS" arguments="PLATFORM,NOBACK" />
-      </code>
+      <actions>
+        <bis line="9196" indent="9" target="MAZEA.43" mask="NOBACK" />
+        <bis line="9197" indent="9" target="MAZEA.44" mask="NOBACK" />
+        <bis line="9198" indent="9" target="MAZEA.45" mask="NOBACK" />
+        <bis line="9199" indent="9" target="MAZEA.46" mask="NOBACK" />
+        <bis line="9200" indent="9" target="MAZEA.47" mask="NOBACK" />
+        <bis line="9201" indent="9" target="MAZEA.48" mask="NOBACK" />
+        <bis line="9202" indent="9" target="MAZEA.49" mask="NOBACK" />
+        <bis line="9203" indent="9" target="MAZEA.50" mask="NOBACK" />
+        <bis line="9204" indent="9" target="MAZEA.51" mask="NOBACK" />
+        <bis line="9205" indent="9" target="MAZEA.52" mask="NOBACK" />
+        <bis line="9206" indent="9" target="MAZEA.53" mask="NOBACK" />
+        <bis line="9207" indent="9" target="MAZEA.54" mask="NOBACK" />
+        <bis line="9208" indent="9" target="MAZEA.55" mask="NOBACK" />
+        <bis line="9209" indent="9" target="MAZEA.56" mask="NOBACK" />
+        <bis line="9210" indent="9" target="MAZEA.57.PIT" mask="NOBACK" />
+        <bis line="9211" indent="9" target="MAZEA.58" mask="NOBACK" />
+        <bis line="9212" indent="9" target="MAZEA.80" mask="NOBACK" />
+        <bis line="9213" indent="9" target="MAZEA.81" mask="NOBACK" />
+        <bis line="9214" indent="9" target="MAZEA.82" mask="NOBACK" />
+        <bis line="9215" indent="9" target="MAZEA.83" mask="NOBACK" />
+        <bis line="9216" indent="9" target="MAZEA.84" mask="NOBACK" />
+        <bis line="9217" indent="9" target="MAZEA.85" mask="NOBACK" />
+        <bis line="9218" indent="9" target="MAZEA.86" mask="NOBACK" />
+        <bis line="9219" indent="9" target="MAZEA.87" mask="NOBACK" />
+        <bis line="9220" indent="9" target="MAZED.112" mask="NOBACK" />
+        <bis line="9221" indent="9" target="MAZEA.114" mask="NOBACK" />
+        <bis line="9222" indent="9" target="MAZED.131" mask="NOBACK" />
+        <bis line="9223" indent="9" target="MAZED.132" mask="NOBACK" />
+        <bis line="9224" indent="9" target="MAZED.133" mask="NOBACK" />
+        <bis line="9225" indent="9" target="MAZED.134" mask="NOBACK" />
+        <bis line="9226" indent="9" target="MAZED.135" mask="NOBACK" />
+        <bis line="9227" indent="9" target="MAZED.136" mask="NOBACK" />
+        <bis line="9228" indent="9" target="MAZED.137" mask="NOBACK" />
+        <bis line="9229" indent="9" target="MAZED.138" mask="NOBACK" />
+        <bis line="9230" indent="9" target="MAZED.139" mask="NOBACK" />
+        <bis line="9231" indent="9" target="MAZED.140" mask="NOBACK" />
+        <bis line="9232" indent="9" target="SHELL" mask="NOBACK" />
+        <bis line="9233" indent="9" target="ARCH.COR.1" mask="NOBACK" />
+        <bis line="9234" indent="9" target="ARCH.COR.2" mask="NOBACK" />
+        <bis line="9235" indent="9" target="RESERVOIR.N" mask="NOBACK" />
+        <bis line="9236" indent="9" target="INCLINE" mask="NOBACK" />
+        <bis line="9237" indent="9" target="STALACT" mask="NOBACK" />
+        <bis line="9238" indent="9" target="SWOFCHASM" mask="NOBACK" />
+        <bis line="9239" indent="9" target="NEOFCHASM" mask="NOBACK" />
+        <bis line="9240" indent="9" target="WITTSEND" mask="NOBACK" />
+        <bis line="9241" indent="9" target="ALCOVE" mask="NOBACK" />
+        <bis line="9242" indent="9" target="PLOVER" mask="NOBACK" />
+        <bis line="9243" indent="9" target="DARK" mask="NOBACK" />
+        <bis line="9244" indent="9" target="NSCANYONWIDE" mask="NOBACK" />
+        <bis line="9245" indent="9" target="ICECAVE.1" mask="NOBACK" />
+        <bis line="9246" indent="9" target="ICECAVE.2" mask="NOBACK" />
+        <bis line="9247" indent="9" target="ICECAVE.3" mask="NOBACK" />
+        <bis line="9248" indent="9" target="ICECAVE.4" mask="NOBACK" />
+        <bis line="9249" indent="9" target="ICECAVE.5" mask="NOBACK" />
+        <bis line="9250" indent="9" target="ICECAVE.6" mask="NOBACK" />
+        <bis line="9251" indent="9" target="ICECAVE.7" mask="NOBACK" />
+        <bis line="9252" indent="9" target="ICECAVE.8" mask="NOBACK" />
+        <bis line="9253" indent="9" target="ICECAVE.9" mask="NOBACK" />
+        <bis line="9254" indent="9" target="ICECAVE.10" mask="NOBACK" />
+        <bis line="9255" indent="9" target="ICECAVE.11" mask="NOBACK" />
+        <bis line="9256" indent="9" target="ICECAVE.12" mask="NOBACK" />
+        <bis line="9257" indent="9" target="ICECAVE.13" mask="NOBACK" />
+        <bis line="9258" indent="9" target="ICECAVE.14" mask="NOBACK" />
+        <bis line="9259" indent="9" target="ICECAVE.15" mask="NOBACK" />
+        <bis line="9260" indent="9" target="ICECAVE.16" mask="NOBACK" />
+        <bis line="9261" indent="9" target="ICECAVE.17" mask="NOBACK" />
+        <bis line="9262" indent="9" target="ICECAVE.18" mask="NOBACK" />
+        <bis line="9263" indent="9" target="ICECAVE.19" mask="NOBACK" />
+        <bis line="9264" indent="9" target="ICECAVE.20" mask="NOBACK" />
+        <bis line="9265" indent="9" target="ICECAVE.21" mask="NOBACK" />
+        <bis line="9266" indent="9" target="SLIDE" mask="NOBACK" />
+        <bis line="9267" indent="9" target="ICE" mask="NOBACK" />
+        <bis line="9268" indent="9" target="CATACOMBS.1" mask="NOBACK" />
+        <bis line="9269" indent="9" target="CATACOMBS.2" mask="NOBACK" />
+        <bis line="9270" indent="9" target="CATACOMBS.3" mask="NOBACK" />
+        <bis line="9271" indent="9" target="CATACOMBS.4" mask="NOBACK" />
+        <bis line="9272" indent="9" target="CATACOMBS.5" mask="NOBACK" />
+        <bis line="9273" indent="9" target="CATACOMBS.6" mask="NOBACK" />
+        <bis line="9274" indent="9" target="CATACOMBS.7" mask="NOBACK" />
+        <bis line="9275" indent="9" target="CATACOMBS.8" mask="NOBACK" />
+        <bis line="9276" indent="9" target="CATACOMBS.9" mask="NOBACK" />
+        <bis line="9277" indent="9" target="CATACOMBS.10" mask="NOBACK" />
+        <bis line="9278" indent="9" target="CATACOMBS.11" mask="NOBACK" />
+        <bis line="9279" indent="9" target="CATACOMBS.12" mask="NOBACK" />
+        <bis line="9280" indent="9" target="CATACOMBS.13" mask="NOBACK" />
+        <bis line="9281" indent="9" target="CATACOMBS.14" mask="NOBACK" />
+        <bis line="9282" indent="9" target="CATACOMBS.15" mask="NOBACK" />
+        <bis line="9283" indent="9" target="CATACOMBS.16" mask="NOBACK" />
+        <bis line="9284" indent="9" target="CATACOMBS.17" mask="NOBACK" />
+        <bis line="9285" indent="9" target="CATACOMBS.18" mask="NOBACK" />
+        <bis line="9286" indent="9" target="CATACOMBS.19" mask="NOBACK" />
+        <bis line="9287" indent="9" target="FACES" mask="NOBACK" />
+        <bis line="9288" indent="9" target="PLAIN.1" mask="NOBACK" />
+        <bis line="9289" indent="9" target="PLAIN.2" mask="NOBACK" />
+        <bis line="9290" indent="9" target="BASQUE.1" mask="NOBACK" />
+        <bis line="9291" indent="9" target="CYLINDRICAL" mask="NOBACK" />
+        <bis line="9292" indent="9" target="PLATFORM" mask="NOBACK" />
+      </actions>
     </block>
     <block line="9293" name="{set in-maze bits}">
-      <code>
-        <instruction line="9294" indent="9" name="BIS" arguments="MAZEA.42,INMAZE" />
-        <instruction line="9295" indent="9" name="BIS" arguments="MAZEA.43,INMAZE" />
-        <instruction line="9296" indent="9" name="BIS" arguments="MAZEA.44,INMAZE" />
-        <instruction line="9297" indent="9" name="BIS" arguments="MAZEA.45,INMAZE" />
-        <instruction line="9298" indent="9" name="BIS" arguments="MAZEA.46,INMAZE" />
-        <instruction line="9299" indent="9" name="BIS" arguments="MAZEA.47,INMAZE" />
-        <instruction line="9300" indent="9" name="BIS" arguments="MAZEA.48,INMAZE" />
-        <instruction line="9301" indent="9" name="BIS" arguments="MAZEA.49,INMAZE" />
-        <instruction line="9302" indent="9" name="BIS" arguments="MAZEA.50,INMAZE" />
-        <instruction line="9303" indent="9" name="BIS" arguments="MAZEA.51,INMAZE" />
-        <instruction line="9304" indent="9" name="BIS" arguments="MAZEA.52,INMAZE" />
-        <instruction line="9305" indent="9" name="BIS" arguments="MAZEA.53,INMAZE" />
-        <instruction line="9306" indent="9" name="BIS" arguments="MAZEA.54,INMAZE" />
-        <instruction line="9307" indent="9" name="BIS" arguments="MAZEA.55,INMAZE" />
-        <instruction line="9308" indent="9" name="BIS" arguments="MAZEA.56,INMAZE" />
-        <instruction line="9309" indent="9" name="BIS" arguments="MAZEA.57.PIT,INMAZE" />
-        <instruction line="9310" indent="9" name="BIS" arguments="MAZEA.58,INMAZE" />
-        <instruction line="9311" indent="9" name="BIS" arguments="MAZEA.80,INMAZE" />
-        <instruction line="9312" indent="9" name="BIS" arguments="MAZEA.81,INMAZE" />
-        <instruction line="9313" indent="9" name="BIS" arguments="MAZEA.82,INMAZE" />
-        <instruction line="9314" indent="9" name="BIS" arguments="MAZEA.83,INMAZE" />
-        <instruction line="9315" indent="9" name="BIS" arguments="MAZEA.84,INMAZE" />
-        <instruction line="9316" indent="9" name="BIS" arguments="MAZEA.85,INMAZE" />
-        <instruction line="9317" indent="9" name="BIS" arguments="MAZEA.86,INMAZE" />
-        <instruction line="9318" indent="9" name="BIS" arguments="MAZEA.87,INMAZE" />
-        <instruction line="9319" indent="9" name="BIS" arguments="MAZED.107,INMAZE" />
-        <instruction line="9320" indent="9" name="BIS" arguments="MAZED.112,INMAZE" />
-        <instruction line="9321" indent="9" name="BIS" arguments="MAZEA.114,INMAZE" />
-        <instruction line="9322" indent="9" name="BIS" arguments="MAZED.131,INMAZE" />
-        <instruction line="9323" indent="9" name="BIS" arguments="MAZED.132,INMAZE" />
-        <instruction line="9324" indent="9" name="BIS" arguments="MAZED.133,INMAZE" />
-        <instruction line="9325" indent="9" name="BIS" arguments="MAZED.134,INMAZE" />
-        <instruction line="9326" indent="9" name="BIS" arguments="MAZED.135,INMAZE" />
-        <instruction line="9327" indent="9" name="BIS" arguments="MAZED.136,INMAZE" />
-        <instruction line="9328" indent="9" name="BIS" arguments="MAZED.137,INMAZE" />
-        <instruction line="9329" indent="9" name="BIS" arguments="MAZED.138,INMAZE" />
-        <instruction line="9330" indent="9" name="BIS" arguments="MAZED.139,INMAZE" />
-        <instruction line="9331" indent="9" name="BIS" arguments="MAZED.140,INMAZE" />
-        <instruction line="9332" indent="9" name="BIS" arguments="SLIDE,INMAZE" />
-        <instruction line="9333" indent="9" name="BIS" arguments="ICECAVE.1,INMAZE" />
-        <instruction line="9334" indent="9" name="BIS" arguments="ICECAVE.1A,INMAZE" />
-        <instruction line="9335" indent="9" name="BIS" arguments="ICECAVE.2,INMAZE" />
-        <instruction line="9336" indent="9" name="BIS" arguments="ICECAVE.2A,INMAZE" />
-        <instruction line="9337" indent="9" name="BIS" arguments="ICECAVE.3,INMAZE" />
-        <instruction line="9338" indent="9" name="BIS" arguments="ICECAVE.3A,INMAZE" />
-        <instruction line="9339" indent="9" name="BIS" arguments="ICECAVE.4,INMAZE" />
-        <instruction line="9340" indent="9" name="BIS" arguments="ICECAVE.5,INMAZE" />
-        <instruction line="9341" indent="9" name="BIS" arguments="ICECAVE.6,INMAZE" />
-        <instruction line="9342" indent="9" name="BIS" arguments="ICECAVE.7,INMAZE" />
-        <instruction line="9343" indent="9" name="BIS" arguments="ICECAVE.8,INMAZE" />
-        <instruction line="9344" indent="9" name="BIS" arguments="ICECAVE.9,INMAZE" />
-        <instruction line="9345" indent="9" name="BIS" arguments="ICECAVE.10,INMAZE" />
-        <instruction line="9346" indent="9" name="BIS" arguments="ICECAVE.11,INMAZE" />
-        <instruction line="9347" indent="9" name="BIS" arguments="ICECAVE.12,INMAZE" />
-        <instruction line="9348" indent="9" name="BIS" arguments="ICECAVE.12A,INMAZE" />
-        <instruction line="9349" indent="9" name="BIS" arguments="ICECAVE.13,INMAZE" />
-        <instruction line="9350" indent="9" name="BIS" arguments="ICECAVE.14,INMAZE" />
-        <instruction line="9351" indent="9" name="BIS" arguments="ICECAVE.15,INMAZE" />
-        <instruction line="9352" indent="9" name="BIS" arguments="ICECAVE.15A,INMAZE" />
-        <instruction line="9353" indent="9" name="BIS" arguments="ICECAVE.16,INMAZE" />
-        <instruction line="9354" indent="9" name="BIS" arguments="ICECAVE.17,INMAZE" />
-        <instruction line="9355" indent="9" name="BIS" arguments="ICECAVE.18,INMAZE" />
-        <instruction line="9356" indent="9" name="BIS" arguments="ICECAVE.19,INMAZE" />
-        <instruction line="9357" indent="9" name="BIS" arguments="ICECAVE.20,INMAZE" />
-        <instruction line="9358" indent="9" name="BIS" arguments="ICECAVE.21,INMAZE" />
-        <instruction line="9359" indent="9" name="BIS" arguments="ICECAVE.22,INMAZE" />
-        <instruction line="9360" indent="9" name="BIS" arguments="ICECAVE.23,INMAZE" />
-        <instruction line="9361" indent="9" name="BIS" arguments="ICECAVE.24,INMAZE" />
-        <instruction line="9362" indent="9" name="BIS" arguments="ICECAVE.25,INMAZE" />
-        <instruction line="9363" indent="9" name="BIS" arguments="ICECAVE.26,INMAZE" />
-        <instruction line="9364" indent="9" name="BIS" arguments="ICECAVE.27,INMAZE" />
-        <instruction line="9365" indent="9" name="BIS" arguments="ICECAVE.28,INMAZE" />
-        <instruction line="9366" indent="9" name="BIS" arguments="ICECAVE.28A,INMAZE" />
-        <instruction line="9367" indent="9" name="BIS" arguments="ICECAVE.29,INMAZE" />
-        <instruction line="9368" indent="9" name="BIS" arguments="ICECAVE.30,INMAZE" />
-      </code>
+      <actions>
+        <bis line="9294" indent="9" target="MAZEA.42" mask="INMAZE" />
+        <bis line="9295" indent="9" target="MAZEA.43" mask="INMAZE" />
+        <bis line="9296" indent="9" target="MAZEA.44" mask="INMAZE" />
+        <bis line="9297" indent="9" target="MAZEA.45" mask="INMAZE" />
+        <bis line="9298" indent="9" target="MAZEA.46" mask="INMAZE" />
+        <bis line="9299" indent="9" target="MAZEA.47" mask="INMAZE" />
+        <bis line="9300" indent="9" target="MAZEA.48" mask="INMAZE" />
+        <bis line="9301" indent="9" target="MAZEA.49" mask="INMAZE" />
+        <bis line="9302" indent="9" target="MAZEA.50" mask="INMAZE" />
+        <bis line="9303" indent="9" target="MAZEA.51" mask="INMAZE" />
+        <bis line="9304" indent="9" target="MAZEA.52" mask="INMAZE" />
+        <bis line="9305" indent="9" target="MAZEA.53" mask="INMAZE" />
+        <bis line="9306" indent="9" target="MAZEA.54" mask="INMAZE" />
+        <bis line="9307" indent="9" target="MAZEA.55" mask="INMAZE" />
+        <bis line="9308" indent="9" target="MAZEA.56" mask="INMAZE" />
+        <bis line="9309" indent="9" target="MAZEA.57.PIT" mask="INMAZE" />
+        <bis line="9310" indent="9" target="MAZEA.58" mask="INMAZE" />
+        <bis line="9311" indent="9" target="MAZEA.80" mask="INMAZE" />
+        <bis line="9312" indent="9" target="MAZEA.81" mask="INMAZE" />
+        <bis line="9313" indent="9" target="MAZEA.82" mask="INMAZE" />
+        <bis line="9314" indent="9" target="MAZEA.83" mask="INMAZE" />
+        <bis line="9315" indent="9" target="MAZEA.84" mask="INMAZE" />
+        <bis line="9316" indent="9" target="MAZEA.85" mask="INMAZE" />
+        <bis line="9317" indent="9" target="MAZEA.86" mask="INMAZE" />
+        <bis line="9318" indent="9" target="MAZEA.87" mask="INMAZE" />
+        <bis line="9319" indent="9" target="MAZED.107" mask="INMAZE" />
+        <bis line="9320" indent="9" target="MAZED.112" mask="INMAZE" />
+        <bis line="9321" indent="9" target="MAZEA.114" mask="INMAZE" />
+        <bis line="9322" indent="9" target="MAZED.131" mask="INMAZE" />
+        <bis line="9323" indent="9" target="MAZED.132" mask="INMAZE" />
+        <bis line="9324" indent="9" target="MAZED.133" mask="INMAZE" />
+        <bis line="9325" indent="9" target="MAZED.134" mask="INMAZE" />
+        <bis line="9326" indent="9" target="MAZED.135" mask="INMAZE" />
+        <bis line="9327" indent="9" target="MAZED.136" mask="INMAZE" />
+        <bis line="9328" indent="9" target="MAZED.137" mask="INMAZE" />
+        <bis line="9329" indent="9" target="MAZED.138" mask="INMAZE" />
+        <bis line="9330" indent="9" target="MAZED.139" mask="INMAZE" />
+        <bis line="9331" indent="9" target="MAZED.140" mask="INMAZE" />
+        <bis line="9332" indent="9" target="SLIDE" mask="INMAZE" />
+        <bis line="9333" indent="9" target="ICECAVE.1" mask="INMAZE" />
+        <bis line="9334" indent="9" target="ICECAVE.1A" mask="INMAZE" />
+        <bis line="9335" indent="9" target="ICECAVE.2" mask="INMAZE" />
+        <bis line="9336" indent="9" target="ICECAVE.2A" mask="INMAZE" />
+        <bis line="9337" indent="9" target="ICECAVE.3" mask="INMAZE" />
+        <bis line="9338" indent="9" target="ICECAVE.3A" mask="INMAZE" />
+        <bis line="9339" indent="9" target="ICECAVE.4" mask="INMAZE" />
+        <bis line="9340" indent="9" target="ICECAVE.5" mask="INMAZE" />
+        <bis line="9341" indent="9" target="ICECAVE.6" mask="INMAZE" />
+        <bis line="9342" indent="9" target="ICECAVE.7" mask="INMAZE" />
+        <bis line="9343" indent="9" target="ICECAVE.8" mask="INMAZE" />
+        <bis line="9344" indent="9" target="ICECAVE.9" mask="INMAZE" />
+        <bis line="9345" indent="9" target="ICECAVE.10" mask="INMAZE" />
+        <bis line="9346" indent="9" target="ICECAVE.11" mask="INMAZE" />
+        <bis line="9347" indent="9" target="ICECAVE.12" mask="INMAZE" />
+        <bis line="9348" indent="9" target="ICECAVE.12A" mask="INMAZE" />
+        <bis line="9349" indent="9" target="ICECAVE.13" mask="INMAZE" />
+        <bis line="9350" indent="9" target="ICECAVE.14" mask="INMAZE" />
+        <bis line="9351" indent="9" target="ICECAVE.15" mask="INMAZE" />
+        <bis line="9352" indent="9" target="ICECAVE.15A" mask="INMAZE" />
+        <bis line="9353" indent="9" target="ICECAVE.16" mask="INMAZE" />
+        <bis line="9354" indent="9" target="ICECAVE.17" mask="INMAZE" />
+        <bis line="9355" indent="9" target="ICECAVE.18" mask="INMAZE" />
+        <bis line="9356" indent="9" target="ICECAVE.19" mask="INMAZE" />
+        <bis line="9357" indent="9" target="ICECAVE.20" mask="INMAZE" />
+        <bis line="9358" indent="9" target="ICECAVE.21" mask="INMAZE" />
+        <bis line="9359" indent="9" target="ICECAVE.22" mask="INMAZE" />
+        <bis line="9360" indent="9" target="ICECAVE.23" mask="INMAZE" />
+        <bis line="9361" indent="9" target="ICECAVE.24" mask="INMAZE" />
+        <bis line="9362" indent="9" target="ICECAVE.25" mask="INMAZE" />
+        <bis line="9363" indent="9" target="ICECAVE.26" mask="INMAZE" />
+        <bis line="9364" indent="9" target="ICECAVE.27" mask="INMAZE" />
+        <bis line="9365" indent="9" target="ICECAVE.28" mask="INMAZE" />
+        <bis line="9366" indent="9" target="ICECAVE.28A" mask="INMAZE" />
+        <bis line="9367" indent="9" target="ICECAVE.29" mask="INMAZE" />
+        <bis line="9368" indent="9" target="ICECAVE.30" mask="INMAZE" />
+      </actions>
     </block>
     <block line="9369" name="{specify rooms with only 1 exit}">
-      <code>
-        <instruction line="9370" indent="9" name="BIS" arguments="GOLDROOM,ONE.EXIT" />
-        <instruction line="9371" indent="9" name="BIS" arguments="SOUTHSIDE,ONE.EXIT" />
-        <instruction line="9372" indent="9" name="BIS" arguments="SANDSTONE,ONE.EXIT" />
-        <instruction line="9373" indent="9" name="BIS" arguments="WINDOW,ONE.EXIT" />
-        <instruction line="9374" indent="9" name="BIS" arguments="WINDOW2,ONE.EXIT" />
-        <instruction line="9375" indent="9" name="BIS" arguments="MAZEA.46,ONE.EXIT" />
-        <instruction line="9376" indent="9" name="BIS" arguments="MAZEA.47,ONE.EXIT" />
-        <instruction line="9377" indent="9" name="BIS" arguments="MAZEA.48,ONE.EXIT" />
-        <instruction line="9378" indent="9" name="BIS" arguments="MAZEA.49,ONE.EXIT" />
-        <instruction line="9379" indent="9" name="BIS" arguments="MAZEA.54,ONE.EXIT" />
-        <instruction line="9380" indent="9" name="BIS" arguments="MAZEA.56,ONE.EXIT" />
-        <instruction line="9381" indent="9" name="BIS" arguments="MAZEA.58,ONE.EXIT" />
-        <instruction line="9382" indent="9" name="BIS" arguments="DEADEND1,ONE.EXIT" />
-        <instruction line="9383" indent="9" name="BIS" arguments="DEADEND2,ONE.EXIT" />
-        <instruction line="9384" indent="9" name="BIS" arguments="DEADEND3,ONE.EXIT" />
-        <instruction line="9385" indent="9" name="BIS" arguments="MAZEA.81,ONE.EXIT" />
-        <instruction line="9386" indent="9" name="BIS" arguments="MAZEA.82,ONE.EXIT" />
-        <instruction line="9387" indent="9" name="BIS" arguments="MAZEA.85,ONE.EXIT" />
-        <instruction line="9388" indent="9" name="BIS" arguments="MAZEA.86,ONE.EXIT" />
-        <instruction line="9389" indent="9" name="BIS" arguments="SOFT,ONE.EXIT" />
-        <instruction line="9390" indent="9" name="BIS" arguments="CULDESAC,ONE.EXIT" />
-        <instruction line="9391" indent="9" name="BIS" arguments="RESERVOIR,ONE.EXIT" />
-        <instruction line="9392" indent="9" name="BIS" arguments="BALCONY,ONE.EXIT" />
-        <instruction line="9393" indent="9" name="BIS" arguments="MAZED.140,ONE.EXIT" />
-        <instruction line="9394" indent="9" name="BIS" arguments="INSAFE,ONE.EXIT" />
-        <instruction line="9395" indent="9" name="BIS" arguments="TOOL,ONE.EXIT" />
-        <instruction line="9396" indent="9" name="BIS" arguments="CUBICLE,ONE.EXIT" />
-        <instruction line="9397" indent="9" name="BIS" arguments="SPHERICAL,ONE.EXIT" />
-        <instruction line="9398" indent="9" name="BIS" arguments="ICECAVE.1A,ONE.EXIT" />
-        <instruction line="9399" indent="9" name="BIS" arguments="ICECAVE.3A,ONE.EXIT" />
-        <instruction line="9400" indent="9" name="BIS" arguments="ICECAVE.7,ONE.EXIT" />
-        <instruction line="9401" indent="9" name="BIS" arguments="ICECAVE.8,ONE.EXIT" />
-        <instruction line="9402" indent="9" name="BIS" arguments="ICECAVE.13,ONE.EXIT" />
-        <instruction line="9403" indent="9" name="BIS" arguments="ICECAVE.14,ONE.EXIT" />
-        <instruction line="9404" indent="9" name="BIS" arguments="CRACK.4,ONE.EXIT" />
-        <instruction line="9405" indent="9" name="BIS" arguments="BEACH,ONE.EXIT" />
-      </code>
+      <actions>
+        <bis line="9370" indent="9" target="GOLDROOM" mask="ONE.EXIT" />
+        <bis line="9371" indent="9" target="SOUTHSIDE" mask="ONE.EXIT" />
+        <bis line="9372" indent="9" target="SANDSTONE" mask="ONE.EXIT" />
+        <bis line="9373" indent="9" target="WINDOW" mask="ONE.EXIT" />
+        <bis line="9374" indent="9" target="WINDOW2" mask="ONE.EXIT" />
+        <bis line="9375" indent="9" target="MAZEA.46" mask="ONE.EXIT" />
+        <bis line="9376" indent="9" target="MAZEA.47" mask="ONE.EXIT" />
+        <bis line="9377" indent="9" target="MAZEA.48" mask="ONE.EXIT" />
+        <bis line="9378" indent="9" target="MAZEA.49" mask="ONE.EXIT" />
+        <bis line="9379" indent="9" target="MAZEA.54" mask="ONE.EXIT" />
+        <bis line="9380" indent="9" target="MAZEA.56" mask="ONE.EXIT" />
+        <bis line="9381" indent="9" target="MAZEA.58" mask="ONE.EXIT" />
+        <bis line="9382" indent="9" target="DEADEND1" mask="ONE.EXIT" />
+        <bis line="9383" indent="9" target="DEADEND2" mask="ONE.EXIT" />
+        <bis line="9384" indent="9" target="DEADEND3" mask="ONE.EXIT" />
+        <bis line="9385" indent="9" target="MAZEA.81" mask="ONE.EXIT" />
+        <bis line="9386" indent="9" target="MAZEA.82" mask="ONE.EXIT" />
+        <bis line="9387" indent="9" target="MAZEA.85" mask="ONE.EXIT" />
+        <bis line="9388" indent="9" target="MAZEA.86" mask="ONE.EXIT" />
+        <bis line="9389" indent="9" target="SOFT" mask="ONE.EXIT" />
+        <bis line="9390" indent="9" target="CULDESAC" mask="ONE.EXIT" />
+        <bis line="9391" indent="9" target="RESERVOIR" mask="ONE.EXIT" />
+        <bis line="9392" indent="9" target="BALCONY" mask="ONE.EXIT" />
+        <bis line="9393" indent="9" target="MAZED.140" mask="ONE.EXIT" />
+        <bis line="9394" indent="9" target="INSAFE" mask="ONE.EXIT" />
+        <bis line="9395" indent="9" target="TOOL" mask="ONE.EXIT" />
+        <bis line="9396" indent="9" target="CUBICLE" mask="ONE.EXIT" />
+        <bis line="9397" indent="9" target="SPHERICAL" mask="ONE.EXIT" />
+        <bis line="9398" indent="9" target="ICECAVE.1A" mask="ONE.EXIT" />
+        <bis line="9399" indent="9" target="ICECAVE.3A" mask="ONE.EXIT" />
+        <bis line="9400" indent="9" target="ICECAVE.7" mask="ONE.EXIT" />
+        <bis line="9401" indent="9" target="ICECAVE.8" mask="ONE.EXIT" />
+        <bis line="9402" indent="9" target="ICECAVE.13" mask="ONE.EXIT" />
+        <bis line="9403" indent="9" target="ICECAVE.14" mask="ONE.EXIT" />
+        <bis line="9404" indent="9" target="CRACK.4" mask="ONE.EXIT" />
+        <bis line="9405" indent="9" target="BEACH" mask="ONE.EXIT" />
+      </actions>
     </block>
     <block line="9406" name="{specify openable objects}">
-      <code>
-        <instruction line="9407" indent="9" name="BIS" arguments="GRATE,OPENABLE" />
-        <instruction line="9408" indent="9" name="BIS" arguments="DOOR,OPENABLE" />
-        <instruction line="9409" indent="9" name="BIS" arguments="CLAM,OPENABLE" />
-        <instruction line="9410" indent="9" name="BIS" arguments="OYSTER,OPENABLE" />
-        <instruction line="9411" indent="9" name="BIS" arguments="FLASK,OPENABLE" />
-        <instruction line="9412" indent="9" name="BIS" arguments="CHAIN,OPENABLE" />
-        <instruction line="9413" indent="9" name="BIS" arguments="SAFE,OPENABLE" />
-        <instruction line="9414" indent="9" name="BIS" arguments="VIAL,OPENABLE" />
-      </code>
+      <actions>
+        <bis line="9407" indent="9" target="GRATE" mask="OPENABLE" />
+        <bis line="9408" indent="9" target="DOOR" mask="OPENABLE" />
+        <bis line="9409" indent="9" target="CLAM" mask="OPENABLE" />
+        <bis line="9410" indent="9" target="OYSTER" mask="OPENABLE" />
+        <bis line="9411" indent="9" target="FLASK" mask="OPENABLE" />
+        <bis line="9412" indent="9" target="CHAIN" mask="OPENABLE" />
+        <bis line="9413" indent="9" target="SAFE" mask="OPENABLE" />
+        <bis line="9414" indent="9" target="VIAL" mask="OPENABLE" />
+      </actions>
     </block>
     <block line="9415" name="{specify invisible objects}">
-      <code>
-        <instruction line="9416" indent="9" name="BIS" arguments="STEPS,INVISIBLE" />
-        <instruction line="9417" indent="9" name="BIS" arguments="FISSURE,INVISIBLE" />
-        <instruction line="9418" indent="9" name="BIS" arguments="MIRROR,INVISIBLE" />
-        <instruction line="9419" indent="9" name="BIS" arguments="STALACTITE,INVISIBLE" />
-        <instruction line="9420" indent="9" name="BIS" arguments="DRAWING,INVISIBLE" />
-        <instruction line="9421" indent="9" name="BIS" arguments="PIRATE,INVISIBLE" />
-        <instruction line="9422" indent="9" name="BIS" arguments="STATUE,INVISIBLE" />
-        <instruction line="9423" indent="9" name="BIS" arguments="VOLCANO,INVISIBLE" />
-        <instruction line="9424" indent="9" name="BIS" arguments="QUICKSAND,INVISIBLE" />
-        <instruction line="9425" indent="9" name="BIS" arguments="THRONE,INVISIBLE" />
-        <instruction line="9426" indent="9" name="BIS" arguments="CARPET,INVISIBLE" />
-        <instruction line="9427" indent="9" name="BIS" arguments="DWARF,INVISIBLE" />
-        <instruction line="9428" indent="9" name="BIS" arguments="KNIFE,INVISIBLE" />
-        <instruction line="9429" indent="9" name="BIS" arguments="FOG,INVISIBLE" />
-        <instruction line="9430" indent="9" name="BIS" arguments="PLANT2,INVISIBLE" />
-      </code>
+      <actions>
+        <bis line="9416" indent="9" target="STEPS" mask="INVISIBLE" />
+        <bis line="9417" indent="9" target="FISSURE" mask="INVISIBLE" />
+        <bis line="9418" indent="9" target="MIRROR" mask="INVISIBLE" />
+        <bis line="9419" indent="9" target="STALACTITE" mask="INVISIBLE" />
+        <bis line="9420" indent="9" target="DRAWING" mask="INVISIBLE" />
+        <bis line="9421" indent="9" target="PIRATE" mask="INVISIBLE" />
+        <bis line="9422" indent="9" target="STATUE" mask="INVISIBLE" />
+        <bis line="9423" indent="9" target="VOLCANO" mask="INVISIBLE" />
+        <bis line="9424" indent="9" target="QUICKSAND" mask="INVISIBLE" />
+        <bis line="9425" indent="9" target="THRONE" mask="INVISIBLE" />
+        <bis line="9426" indent="9" target="CARPET" mask="INVISIBLE" />
+        <bis line="9427" indent="9" target="DWARF" mask="INVISIBLE" />
+        <bis line="9428" indent="9" target="KNIFE" mask="INVISIBLE" />
+        <bis line="9429" indent="9" target="FOG" mask="INVISIBLE" />
+        <bis line="9430" indent="9" target="PLANT2" mask="INVISIBLE" />
+      </actions>
     </block>
     <block line="9431" name="{set hint-exists bits}">
-      <code>
-        <instruction line="9432" indent="9" name="BIS" arguments="MAZEA.42,HINTABLE" />
-        <instruction line="9433" indent="9" name="BIS" arguments="MAZEA.43,HINTABLE" />
-        <instruction line="9434" indent="9" name="BIS" arguments="MAZEA.44,HINTABLE" />
-        <instruction line="9435" indent="9" name="BIS" arguments="MAZEA.45,HINTABLE" />
-        <instruction line="9436" indent="9" name="BIS" arguments="MAZEA.46,HINTABLE" />
-        <instruction line="9437" indent="9" name="BIS" arguments="MAZEA.47,HINTABLE" />
-        <instruction line="9438" indent="9" name="BIS" arguments="MAZEA.48,HINTABLE" />
-        <instruction line="9439" indent="9" name="BIS" arguments="MAZEA.49,HINTABLE" />
-        <instruction line="9440" indent="9" name="BIS" arguments="MAZEA.50,HINTABLE" />
-        <instruction line="9441" indent="9" name="BIS" arguments="MAZEA.51,HINTABLE" />
-        <instruction line="9442" indent="9" name="BIS" arguments="MAZEA.52,HINTABLE" />
-        <instruction line="9443" indent="9" name="BIS" arguments="MAZEA.53,HINTABLE" />
-        <instruction line="9444" indent="9" name="BIS" arguments="MAZEA.54,HINTABLE" />
-        <instruction line="9445" indent="9" name="BIS" arguments="MAZEA.55,HINTABLE" />
-        <instruction line="9446" indent="9" name="BIS" arguments="MAZEA.56,HINTABLE" />
-        <instruction line="9447" indent="9" name="BIS" arguments="MAZEA.57.PIT,HINTABLE" />
-        <instruction line="9448" indent="9" name="BIS" arguments="MAZEA.58,HINTABLE" />
-        <instruction line="9449" indent="9" name="BIS" arguments="MAZEA.80,HINTABLE" />
-        <instruction line="9450" indent="9" name="BIS" arguments="MAZEA.81,HINTABLE" />
-        <instruction line="9451" indent="9" name="BIS" arguments="MAZEA.82,HINTABLE" />
-        <instruction line="9452" indent="9" name="BIS" arguments="MAZEA.83,HINTABLE" />
-        <instruction line="9453" indent="9" name="BIS" arguments="MAZEA.84,HINTABLE" />
-        <instruction line="9454" indent="9" name="BIS" arguments="MAZEA.85,HINTABLE" />
-        <instruction line="9455" indent="9" name="BIS" arguments="MAZEA.86,HINTABLE" />
-        <instruction line="9456" indent="9" name="BIS" arguments="MAZEA.87,HINTABLE" />
-        <instruction line="9457" indent="9" name="BIS" arguments="MAZED.107,HINTABLE" />
-        <instruction line="9458" indent="9" name="BIS" arguments="MAZED.112,HINTABLE" />
-        <instruction line="9459" indent="9" name="BIS" arguments="MAZEA.114,HINTABLE" />
-        <instruction line="9460" indent="9" name="BIS" arguments="MAZED.131,HINTABLE" />
-        <instruction line="9461" indent="9" name="BIS" arguments="MAZED.132,HINTABLE" />
-        <instruction line="9462" indent="9" name="BIS" arguments="MAZED.133,HINTABLE" />
-        <instruction line="9463" indent="9" name="BIS" arguments="MAZED.134,HINTABLE" />
-        <instruction line="9464" indent="9" name="BIS" arguments="MAZED.135,HINTABLE" />
-        <instruction line="9465" indent="9" name="BIS" arguments="MAZED.136,HINTABLE" />
-        <instruction line="9466" indent="9" name="BIS" arguments="MAZED.137,HINTABLE" />
-        <instruction line="9467" indent="9" name="BIS" arguments="MAZED.138,HINTABLE" />
-        <instruction line="9468" indent="9" name="BIS" arguments="MAZED.139,HINTABLE" />
-        <instruction line="9469" indent="9" name="BIS" arguments="MAZED.140,HINTABLE" />
-        <instruction line="9470" indent="9" name="BIS" arguments="BIRDCHAMBER,HINTABLE" />
-        <instruction line="9471" indent="9" name="BIS" arguments="DEPRESSION,HINTABLE" />
-        <instruction line="9472" indent="9" name="BIS" arguments="MTKING,HINTABLE" />
-        <instruction line="9473" indent="9" name="BIS" arguments="WITTSEND,HINTABLE" />
-        <instruction line="9474" indent="9" name="BIS" arguments="PLOVER,HINTABLE" />
-        <instruction line="9475" indent="9" name="BIS" arguments="ALCOVE,HINTABLE" />
-        <instruction line="9476" indent="9" name="BIS" arguments="DARK,HINTABLE" />
-        <instruction line="9477" indent="9" name="BIS" arguments="SLIDE,HINTABLE" />
-        <instruction line="9478" indent="9" name="BIS" arguments="ICECAVE.1,HINTABLE" />
-        <instruction line="9479" indent="9" name="BIS" arguments="ICECAVE.1A,HINTABLE" />
-        <instruction line="9480" indent="9" name="BIS" arguments="ICECAVE.2,HINTABLE" />
-        <instruction line="9481" indent="9" name="BIS" arguments="ICECAVE.2A,HINTABLE" />
-        <instruction line="9482" indent="9" name="BIS" arguments="ICECAVE.3,HINTABLE" />
-        <instruction line="9483" indent="9" name="BIS" arguments="ICECAVE.3A,HINTABLE" />
-        <instruction line="9484" indent="9" name="BIS" arguments="ICECAVE.4,HINTABLE" />
-        <instruction line="9485" indent="9" name="BIS" arguments="ICECAVE.5,HINTABLE" />
-        <instruction line="9486" indent="9" name="BIS" arguments="ICECAVE.6,HINTABLE" />
-        <instruction line="9487" indent="9" name="BIS" arguments="ICECAVE.7,HINTABLE" />
-        <instruction line="9488" indent="9" name="BIS" arguments="ICECAVE.8,HINTABLE" />
-        <instruction line="9489" indent="9" name="BIS" arguments="ICECAVE.9,HINTABLE" />
-        <instruction line="9490" indent="9" name="BIS" arguments="ICECAVE.10,HINTABLE" />
-        <instruction line="9491" indent="9" name="BIS" arguments="ICECAVE.11,HINTABLE" />
-        <instruction line="9492" indent="9" name="BIS" arguments="ICECAVE.12,HINTABLE" />
-        <instruction line="9493" indent="9" name="BIS" arguments="ICECAVE.12A,HINTABLE" />
-        <instruction line="9494" indent="9" name="BIS" arguments="ICECAVE.13,HINTABLE" />
-        <instruction line="9495" indent="9" name="BIS" arguments="ICECAVE.14,HINTABLE" />
-        <instruction line="9496" indent="9" name="BIS" arguments="ICECAVE.15,HINTABLE" />
-        <instruction line="9497" indent="9" name="BIS" arguments="ICECAVE.15A,HINTABLE" />
-        <instruction line="9498" indent="9" name="BIS" arguments="ICECAVE.16,HINTABLE" />
-        <instruction line="9499" indent="9" name="BIS" arguments="ICECAVE.17,HINTABLE" />
-        <instruction line="9500" indent="9" name="BIS" arguments="ICECAVE.18,HINTABLE" />
-        <instruction line="9501" indent="9" name="BIS" arguments="ICECAVE.19,HINTABLE" />
-        <instruction line="9502" indent="9" name="BIS" arguments="ICECAVE.20,HINTABLE" />
-        <instruction line="9503" indent="9" name="BIS" arguments="ICECAVE.21,HINTABLE" />
-        <instruction line="9504" indent="9" name="BIS" arguments="ICECAVE.22,HINTABLE" />
-        <instruction line="9505" indent="9" name="BIS" arguments="ICECAVE.23,HINTABLE" />
-        <instruction line="9506" indent="9" name="BIS" arguments="ICECAVE.24,HINTABLE" />
-        <instruction line="9507" indent="9" name="BIS" arguments="ICECAVE.25,HINTABLE" />
-        <instruction line="9508" indent="9" name="BIS" arguments="ICECAVE.26,HINTABLE" />
-        <instruction line="9509" indent="9" name="BIS" arguments="ICECAVE.27,HINTABLE" />
-        <instruction line="9510" indent="9" name="BIS" arguments="ICECAVE.28,HINTABLE" />
-        <instruction line="9511" indent="9" name="BIS" arguments="ICECAVE.28A,HINTABLE" />
-        <instruction line="9512" indent="9" name="BIS" arguments="ICECAVE.29,HINTABLE" />
-        <instruction line="9513" indent="9" name="BIS" arguments="ICECAVE.30,HINTABLE" />
-        <instruction line="9514" indent="9" name="BIS" arguments="PLAIN.2,HINTABLE" />
-      </code>
+      <actions>
+        <bis line="9432" indent="9" target="MAZEA.42" mask="HINTABLE" />
+        <bis line="9433" indent="9" target="MAZEA.43" mask="HINTABLE" />
+        <bis line="9434" indent="9" target="MAZEA.44" mask="HINTABLE" />
+        <bis line="9435" indent="9" target="MAZEA.45" mask="HINTABLE" />
+        <bis line="9436" indent="9" target="MAZEA.46" mask="HINTABLE" />
+        <bis line="9437" indent="9" target="MAZEA.47" mask="HINTABLE" />
+        <bis line="9438" indent="9" target="MAZEA.48" mask="HINTABLE" />
+        <bis line="9439" indent="9" target="MAZEA.49" mask="HINTABLE" />
+        <bis line="9440" indent="9" target="MAZEA.50" mask="HINTABLE" />
+        <bis line="9441" indent="9" target="MAZEA.51" mask="HINTABLE" />
+        <bis line="9442" indent="9" target="MAZEA.52" mask="HINTABLE" />
+        <bis line="9443" indent="9" target="MAZEA.53" mask="HINTABLE" />
+        <bis line="9444" indent="9" target="MAZEA.54" mask="HINTABLE" />
+        <bis line="9445" indent="9" target="MAZEA.55" mask="HINTABLE" />
+        <bis line="9446" indent="9" target="MAZEA.56" mask="HINTABLE" />
+        <bis line="9447" indent="9" target="MAZEA.57.PIT" mask="HINTABLE" />
+        <bis line="9448" indent="9" target="MAZEA.58" mask="HINTABLE" />
+        <bis line="9449" indent="9" target="MAZEA.80" mask="HINTABLE" />
+        <bis line="9450" indent="9" target="MAZEA.81" mask="HINTABLE" />
+        <bis line="9451" indent="9" target="MAZEA.82" mask="HINTABLE" />
+        <bis line="9452" indent="9" target="MAZEA.83" mask="HINTABLE" />
+        <bis line="9453" indent="9" target="MAZEA.84" mask="HINTABLE" />
+        <bis line="9454" indent="9" target="MAZEA.85" mask="HINTABLE" />
+        <bis line="9455" indent="9" target="MAZEA.86" mask="HINTABLE" />
+        <bis line="9456" indent="9" target="MAZEA.87" mask="HINTABLE" />
+        <bis line="9457" indent="9" target="MAZED.107" mask="HINTABLE" />
+        <bis line="9458" indent="9" target="MAZED.112" mask="HINTABLE" />
+        <bis line="9459" indent="9" target="MAZEA.114" mask="HINTABLE" />
+        <bis line="9460" indent="9" target="MAZED.131" mask="HINTABLE" />
+        <bis line="9461" indent="9" target="MAZED.132" mask="HINTABLE" />
+        <bis line="9462" indent="9" target="MAZED.133" mask="HINTABLE" />
+        <bis line="9463" indent="9" target="MAZED.134" mask="HINTABLE" />
+        <bis line="9464" indent="9" target="MAZED.135" mask="HINTABLE" />
+        <bis line="9465" indent="9" target="MAZED.136" mask="HINTABLE" />
+        <bis line="9466" indent="9" target="MAZED.137" mask="HINTABLE" />
+        <bis line="9467" indent="9" target="MAZED.138" mask="HINTABLE" />
+        <bis line="9468" indent="9" target="MAZED.139" mask="HINTABLE" />
+        <bis line="9469" indent="9" target="MAZED.140" mask="HINTABLE" />
+        <bis line="9470" indent="9" target="BIRDCHAMBER" mask="HINTABLE" />
+        <bis line="9471" indent="9" target="DEPRESSION" mask="HINTABLE" />
+        <bis line="9472" indent="9" target="MTKING" mask="HINTABLE" />
+        <bis line="9473" indent="9" target="WITTSEND" mask="HINTABLE" />
+        <bis line="9474" indent="9" target="PLOVER" mask="HINTABLE" />
+        <bis line="9475" indent="9" target="ALCOVE" mask="HINTABLE" />
+        <bis line="9476" indent="9" target="DARK" mask="HINTABLE" />
+        <bis line="9477" indent="9" target="SLIDE" mask="HINTABLE" />
+        <bis line="9478" indent="9" target="ICECAVE.1" mask="HINTABLE" />
+        <bis line="9479" indent="9" target="ICECAVE.1A" mask="HINTABLE" />
+        <bis line="9480" indent="9" target="ICECAVE.2" mask="HINTABLE" />
+        <bis line="9481" indent="9" target="ICECAVE.2A" mask="HINTABLE" />
+        <bis line="9482" indent="9" target="ICECAVE.3" mask="HINTABLE" />
+        <bis line="9483" indent="9" target="ICECAVE.3A" mask="HINTABLE" />
+        <bis line="9484" indent="9" target="ICECAVE.4" mask="HINTABLE" />
+        <bis line="9485" indent="9" target="ICECAVE.5" mask="HINTABLE" />
+        <bis line="9486" indent="9" target="ICECAVE.6" mask="HINTABLE" />
+        <bis line="9487" indent="9" target="ICECAVE.7" mask="HINTABLE" />
+        <bis line="9488" indent="9" target="ICECAVE.8" mask="HINTABLE" />
+        <bis line="9489" indent="9" target="ICECAVE.9" mask="HINTABLE" />
+        <bis line="9490" indent="9" target="ICECAVE.10" mask="HINTABLE" />
+        <bis line="9491" indent="9" target="ICECAVE.11" mask="HINTABLE" />
+        <bis line="9492" indent="9" target="ICECAVE.12" mask="HINTABLE" />
+        <bis line="9493" indent="9" target="ICECAVE.12A" mask="HINTABLE" />
+        <bis line="9494" indent="9" target="ICECAVE.13" mask="HINTABLE" />
+        <bis line="9495" indent="9" target="ICECAVE.14" mask="HINTABLE" />
+        <bis line="9496" indent="9" target="ICECAVE.15" mask="HINTABLE" />
+        <bis line="9497" indent="9" target="ICECAVE.15A" mask="HINTABLE" />
+        <bis line="9498" indent="9" target="ICECAVE.16" mask="HINTABLE" />
+        <bis line="9499" indent="9" target="ICECAVE.17" mask="HINTABLE" />
+        <bis line="9500" indent="9" target="ICECAVE.18" mask="HINTABLE" />
+        <bis line="9501" indent="9" target="ICECAVE.19" mask="HINTABLE" />
+        <bis line="9502" indent="9" target="ICECAVE.20" mask="HINTABLE" />
+        <bis line="9503" indent="9" target="ICECAVE.21" mask="HINTABLE" />
+        <bis line="9504" indent="9" target="ICECAVE.22" mask="HINTABLE" />
+        <bis line="9505" indent="9" target="ICECAVE.23" mask="HINTABLE" />
+        <bis line="9506" indent="9" target="ICECAVE.24" mask="HINTABLE" />
+        <bis line="9507" indent="9" target="ICECAVE.25" mask="HINTABLE" />
+        <bis line="9508" indent="9" target="ICECAVE.26" mask="HINTABLE" />
+        <bis line="9509" indent="9" target="ICECAVE.27" mask="HINTABLE" />
+        <bis line="9510" indent="9" target="ICECAVE.28" mask="HINTABLE" />
+        <bis line="9511" indent="9" target="ICECAVE.28A" mask="HINTABLE" />
+        <bis line="9512" indent="9" target="ICECAVE.29" mask="HINTABLE" />
+        <bis line="9513" indent="9" target="ICECAVE.30" mask="HINTABLE" />
+        <bis line="9514" indent="9" target="PLAIN.2" mask="HINTABLE" />
+      </actions>
     </block>
     <block line="9515" name="{Declare water-holes}">
-      <code>
-        <instruction line="9516" indent="9" name="BIS" arguments="BUILDING,H20HERE" />
-        <instruction line="9517" indent="9" name="BIS" arguments="ROAD,H20HERE" />
-        <instruction line="9518" indent="9" name="BIS" arguments="VALLEY,H20HERE" />
-        <instruction line="9519" indent="9" name="BIS" arguments="SLIT,H20HERE" />
-        <instruction line="9520" indent="9" name="BIS" arguments="STREAMPIT,H20HERE" />
-        <instruction line="9521" indent="9" name="BIS" arguments="CAVERN,H20HERE" />
-        <instruction line="9522" indent="9" name="BIS" arguments="RESERVOIR,H20HERE" />
-        <instruction line="9523" indent="9" name="BIS" arguments="RESERVOIR.N,H20HERE" />
-      </code>
+      <actions>
+        <bis line="9516" indent="9" target="BUILDING" mask="H20HERE" />
+        <bis line="9517" indent="9" target="ROAD" mask="H20HERE" />
+        <bis line="9518" indent="9" target="VALLEY" mask="H20HERE" />
+        <bis line="9519" indent="9" target="SLIT" mask="H20HERE" />
+        <bis line="9520" indent="9" target="STREAMPIT" mask="H20HERE" />
+        <bis line="9521" indent="9" target="CAVERN" mask="H20HERE" />
+        <bis line="9522" indent="9" target="RESERVOIR" mask="H20HERE" />
+        <bis line="9523" indent="9" target="RESERVOIR.N" mask="H20HERE" />
+      </actions>
     </block>
     <block line="9561" name="{Declare the treasures}">
-      <code>
-        <instruction line="9562" indent="9" name="BIS" arguments="GOLD,VALUED" />
-        <instruction line="9563" indent="9" name="BIS" arguments="DIAMONDS,VALUED" />
-        <instruction line="9564" indent="9" name="BIS" arguments="SILVER,VALUED" />
-        <instruction line="9565" indent="9" name="BIS" arguments="JEWELRY,VALUED" />
-        <instruction line="9566" indent="9" name="BIS" arguments="COINS,VALUED" />
-        <instruction line="9567" indent="9" name="BIS" arguments="CHEST,VALUED" />
-        <instruction line="9568" indent="9" name="BIS" arguments="EGGS,VALUED" />
-        <instruction line="9569" indent="9" name="BIS" arguments="TRIDENT,VALUED" />
-        <instruction line="9570" indent="9" name="BIS" arguments="VASE,VALUED" />
-        <instruction line="9571" indent="9" name="BIS" arguments="EMERALD,VALUED" />
-        <instruction line="9572" indent="9" name="BIS" arguments="PYRAMID,VALUED" />
-        <instruction line="9573" indent="9" name="BIS" arguments="PEARL,VALUED" />
-        <instruction line="9574" indent="9" name="BIS" arguments="RUG,VALUED" />
-        <instruction line="9575" indent="9" name="BIS" arguments="SPICES,VALUED" />
-        <instruction line="9576" indent="9" name="BIS" arguments="CHAIN,VALUED" />
-        <instruction line="9577" indent="9" name="BIS" arguments="CASKET,VALUED" />
-        <instruction line="9578" indent="9" name="BIS" arguments="SCULPTURE,VALUED" />
-        <instruction line="9579" indent="9" name="BIS" arguments="BRACELET,VALUED" />
-        <instruction line="9580" indent="9" name="BIS" arguments="RING,VALUED" />
-        <instruction line="9581" indent="9" name="BIS" arguments="SPYGLASS,VALUED" />
-        <instruction line="9582" indent="9" name="BIS" arguments="BAG,VALUED" />
-        <instruction line="9583" indent="9" name="BIS" arguments="HELMET,VALUED" />
-        <instruction line="9584" indent="9" name="BIS" arguments="CROWN,VALUED" />
-        <instruction line="9585" indent="9" name="BIS" arguments="SCEPTRE,VALUED" />
-        <instruction line="9586" indent="9" name="BIS" arguments="YACHT,VALUED" />
-        <instruction line="9587" indent="9" name="BIS" arguments="BEADS,VALUED" />
-      </code>
+      <actions>
+        <bis line="9562" indent="9" target="GOLD" mask="VALUED" />
+        <bis line="9563" indent="9" target="DIAMONDS" mask="VALUED" />
+        <bis line="9564" indent="9" target="SILVER" mask="VALUED" />
+        <bis line="9565" indent="9" target="JEWELRY" mask="VALUED" />
+        <bis line="9566" indent="9" target="COINS" mask="VALUED" />
+        <bis line="9567" indent="9" target="CHEST" mask="VALUED" />
+        <bis line="9568" indent="9" target="EGGS" mask="VALUED" />
+        <bis line="9569" indent="9" target="TRIDENT" mask="VALUED" />
+        <bis line="9570" indent="9" target="VASE" mask="VALUED" />
+        <bis line="9571" indent="9" target="EMERALD" mask="VALUED" />
+        <bis line="9572" indent="9" target="PYRAMID" mask="VALUED" />
+        <bis line="9573" indent="9" target="PEARL" mask="VALUED" />
+        <bis line="9574" indent="9" target="RUG" mask="VALUED" />
+        <bis line="9575" indent="9" target="SPICES" mask="VALUED" />
+        <bis line="9576" indent="9" target="CHAIN" mask="VALUED" />
+        <bis line="9577" indent="9" target="CASKET" mask="VALUED" />
+        <bis line="9578" indent="9" target="SCULPTURE" mask="VALUED" />
+        <bis line="9579" indent="9" target="BRACELET" mask="VALUED" />
+        <bis line="9580" indent="9" target="RING" mask="VALUED" />
+        <bis line="9581" indent="9" target="SPYGLASS" mask="VALUED" />
+        <bis line="9582" indent="9" target="BAG" mask="VALUED" />
+        <bis line="9583" indent="9" target="HELMET" mask="VALUED" />
+        <bis line="9584" indent="9" target="CROWN" mask="VALUED" />
+        <bis line="9585" indent="9" target="SCEPTRE" mask="VALUED" />
+        <bis line="9586" indent="9" target="YACHT" mask="VALUED" />
+        <bis line="9587" indent="9" target="BEADS" mask="VALUED" />
+      </actions>
     </block>
     <block line="9601" name="{declare mortal (killable) things}">
-      <code>
-        <instruction line="9602" indent="9" name="BIS" arguments="TROLL,MORTAL" />
-        <instruction line="9603" indent="9" name="BIS" arguments="DWARF,MORTAL" />
-        <instruction line="9604" indent="9" name="BIS" arguments="DRAGON,MORTAL" />
-        <instruction line="9605" indent="9" name="BIS" arguments="SNAKE,MORTAL" />
-        <instruction line="9606" indent="9" name="BIS" arguments="BLOB,MORTAL" />
-        <instruction line="9607" indent="9" name="BIS" arguments="BEAR,MORTAL" />
-        <instruction line="9608" indent="9" name="BIS" arguments="CLAM,MORTAL" />
-        <instruction line="9609" indent="9" name="BIS" arguments="OYSTER,MORTAL" />
-        <instruction line="9610" indent="9" name="BIS" arguments="OGRE,MORTAL" />
-        <instruction line="9611" indent="9" name="BIS" arguments="BIRD,MORTAL" />
-        <instruction line="9612" indent="9" name="BIS" arguments="DJINN,MORTAL" />
-        <instruction line="9613" indent="9" name="BIS" arguments="GOBLINS,MORTAL" />
-        <instruction line="9614" indent="9" name="BIS" arguments="BASILISK,MORTAL" />
-        <instruction line="9615" indent="9" name="BIS" arguments="GONG,MORTAL">
+      <actions>
+        <bis line="9602" indent="9" target="TROLL" mask="MORTAL" />
+        <bis line="9603" indent="9" target="DWARF" mask="MORTAL" />
+        <bis line="9604" indent="9" target="DRAGON" mask="MORTAL" />
+        <bis line="9605" indent="9" target="SNAKE" mask="MORTAL" />
+        <bis line="9606" indent="9" target="BLOB" mask="MORTAL" />
+        <bis line="9607" indent="9" target="BEAR" mask="MORTAL" />
+        <bis line="9608" indent="9" target="CLAM" mask="MORTAL" />
+        <bis line="9609" indent="9" target="OYSTER" mask="MORTAL" />
+        <bis line="9610" indent="9" target="OGRE" mask="MORTAL" />
+        <bis line="9611" indent="9" target="BIRD" mask="MORTAL" />
+        <bis line="9612" indent="9" target="DJINN" mask="MORTAL" />
+        <bis line="9613" indent="9" target="GOBLINS" mask="MORTAL" />
+        <bis line="9614" indent="9" target="BASILISK" mask="MORTAL" />
+        <bis line="9615" indent="9" target="GONG" mask="MORTAL">
           <comment>strange but true - you can HIT GONG</comment>
-        </instruction>
-        <instruction line="9619" indent="9" name="BIS" arguments="FOOD,EDIBLE" />
-        <instruction line="9620" indent="9" name="BIS" arguments="MUSHROOM,EDIBLE" />
-      </code>
+        </bis>
+        <bis line="9619" indent="9" target="FOOD" mask="EDIBLE" />
+        <bis line="9620" indent="9" target="MUSHROOM" mask="EDIBLE" />
+      </actions>
     </block>
     <block line="9621" name="{Move objects to their starting places}">
-      <code>
-        <instruction line="9622" indent="9" name="APPORT" arguments="KEYS,BUILDING" />
-        <instruction line="9623" indent="9" name="APPORT" arguments="LAMP,BUILDING" />
-        <instruction line="9624" indent="9" name="APPORT" arguments="GRATE,DEPRESSION" />
-        <instruction line="9625" indent="9" name="APPORT" arguments="CAGE,COBBLES" />
-        <instruction line="9626" indent="9" name="APPORT" arguments="ROD,DEBRIS" />
-        <instruction line="9627" indent="9" name="APPORT" arguments="STEPS,PIT" />
-        <instruction line="9628" indent="9" name="APPORT" arguments="BIRD,BIRDCHAMBER" />
-        <instruction line="9629" indent="9" name="APPORT" arguments="DOOR,IMMENSENSPASS" />
-        <instruction line="9630" indent="9" name="APPORT" arguments="PILLOW,SOFT" />
-        <instruction line="9631" indent="9" name="APPORT" arguments="SNAKE,MTKING" />
-        <instruction line="9632" indent="9" name="APPORT" arguments="FISSURE,EASTOFFISSUR" />
-        <instruction line="9633" indent="9" name="APPORT" arguments="TABLET,DARK" />
-        <instruction line="9634" indent="9" name="APPORT" arguments="CLAM,SHELL" />
-        <instruction line="9635" indent="9" name="APPORT" arguments="MAGAZINES,ANTEROOM" />
-        <instruction line="9636" indent="9" name="APPORT" arguments="FOOD,BUILDING" />
-        <instruction line="9637" indent="9" name="APPORT" arguments="BOTTLE,BUILDING" />
-        <instruction line="9638" indent="9" name="APPORT" arguments="PLANT,WESTPIT" />
-        <instruction line="9639" indent="9" name="APPORT" arguments="PLANT2,WEND2PIT" />
-        <instruction line="9640" indent="9" name="APPORT" arguments="STALACTITE,STALACT" />
-        <instruction line="9641" indent="9" name="APPORT" arguments="SHADOW,WINDOW" />
-        <instruction line="9642" indent="9" name="APPORT" arguments="DRAWING,ORIENTAL" />
-        <instruction line="9643" indent="9" name="APPORT" arguments="DRAGON,SECRETCYNNE1" />
-        <instruction line="9644" indent="9" name="APPORT" arguments="CHASM,SWOFCHASM" />
-        <instruction line="9645" indent="9" name="APPORT" arguments="TROLL,SWOFCHASM" />
-        <instruction line="9646" indent="9" name="APPORT" arguments="BEAR,BEARHERE" />
-        <instruction line="9647" indent="9" name="APPORT" arguments="VOLCANO,BREATHTAKER" />
-        <instruction line="9648" indent="9" name="APPORT" arguments="MACHINE,MAZED.140" />
-        <instruction line="9649" indent="9" name="APPORT" arguments="CARPET,SOFT" />
-        <instruction line="9650" indent="9" name="APPORT" arguments="GOLD,GOLDROOM" />
-        <instruction line="9651" indent="9" name="APPORT" arguments="DIAMONDS,WESTOFFISSUR" />
-        <instruction line="9652" indent="9" name="APPORT" arguments="SILVER,LOWNSPASSAGE" />
-        <instruction line="9653" indent="9" name="APPORT" arguments="JEWELRY,SOUTHSIDE" />
-        <instruction line="9654" indent="9" name="APPORT" arguments="COINS,WESTSIDE" />
-        <instruction line="9655" indent="9" name="APPORT" arguments="EGGS,GIANT" />
-        <instruction line="9656" indent="9" name="APPORT" arguments="TRIDENT,CAVERN" />
-        <instruction line="9657" indent="9" name="APPORT" arguments="VASE,ORIENTAL" />
-        <instruction line="9658" indent="9" name="APPORT" arguments="EMERALD,PLOVER" />
-        <instruction line="9659" indent="9" name="APPORT" arguments="PYRAMID,DARK" />
-        <instruction line="9660" indent="9" name="APPORT" arguments="SPICES,BOULDERS" />
-        <instruction line="9661" indent="9" name="APPORT" arguments="CHAIN,BEARHERE" />
-        <instruction line="9662" indent="9" name="APPORT" arguments="SPYGLASS,IN.JONAH" />
-        <instruction line="9663" indent="9" name="APPORT" arguments="BAG,BEACH" />
-        <instruction line="9664" indent="9" name="APPORT" arguments="DINGHY,BEACH" />
-        <instruction line="9665" indent="9" name="APPORT" arguments="HELMET,MORION" />
-        <instruction line="9666" indent="9" name="APPORT" arguments="VIAL,SPHERICAL" />
-        <instruction line="9667" indent="9" name="APPORT" arguments="MUSHROOM,CUBICLE" />
-        <instruction line="9668" indent="9" name="APPORT" arguments="SCULPTURE,ICECAVE.14" />
-        <instruction line="9669" indent="9" name="APPORT" arguments="CASKET,CRACK.4" />
-        <instruction line="9670" indent="9" name="APPORT" arguments="SAFE,VAULT" />
-        <instruction line="9671" indent="9" name="APPORT" arguments="QUICKSAND,ARCH.COR.1" />
-        <instruction line="9672" indent="9" name="APPORT" arguments="SLIME,CRACK.2" />
-        <instruction line="9673" indent="9" name="APPORT" arguments="SWORD,SANDSTONE" />
-        <instruction line="9674" indent="9" name="APPORT" arguments="OGRE,GLASSY" />
-        <instruction line="9675" indent="9" name="APPORT" arguments="THRONE,AUDIENCE.E" />
-        <instruction line="9676" indent="9" name="APPORT" arguments="SKELETON,AUDIENCE.E" />
-        <instruction line="9677" indent="9" name="APPORT" arguments="SCEPTRE,AUDIENCE.E" />
-        <instruction line="9678" indent="9" name="APPORT" arguments="CROWN,INSAFE" />
-        <instruction line="9679" indent="9" name="APPORT" arguments="STATUE,BY.FIGURE" />
-        <instruction line="9680" indent="9" name="APPORT" arguments="FOG,PLAIN.2" />
-        <instruction line="9681" indent="9" name="APPORT" arguments="YACHT,NONDESCRIPT" />
-        <instruction line="9682" indent="9" name="APPORT" arguments="BRACELET,TRANSLUCENT" />
-        <instruction line="9683" indent="9" name="APPORT" arguments="FLASK,ARABESQUE" />
-        <instruction line="9684" indent="9" name="APPORT" arguments="BASILISK,BASQUE.1" />
-        <instruction line="9685" indent="9" name="APPORT" arguments="PLATE,STORAGE" />
-        <instruction line="9686" indent="9" name="APPORT" arguments="BEADS,BALCONY" />
-        <instruction line="9687" indent="9" name="APPORT" arguments="GONG,RESERVOIR.N" />
-      </code>
+      <actions>
+        <apport line="9622" indent="9" object="KEYS" destination="BUILDING" />
+        <apport line="9623" indent="9" object="LAMP" destination="BUILDING" />
+        <apport line="9624" indent="9" object="GRATE" destination="DEPRESSION" />
+        <apport line="9625" indent="9" object="CAGE" destination="COBBLES" />
+        <apport line="9626" indent="9" object="ROD" destination="DEBRIS" />
+        <apport line="9627" indent="9" object="STEPS" destination="PIT" />
+        <apport line="9628" indent="9" object="BIRD" destination="BIRDCHAMBER" />
+        <apport line="9629" indent="9" object="DOOR" destination="IMMENSENSPASS" />
+        <apport line="9630" indent="9" object="PILLOW" destination="SOFT" />
+        <apport line="9631" indent="9" object="SNAKE" destination="MTKING" />
+        <apport line="9632" indent="9" object="FISSURE" destination="EASTOFFISSUR" />
+        <apport line="9633" indent="9" object="TABLET" destination="DARK" />
+        <apport line="9634" indent="9" object="CLAM" destination="SHELL" />
+        <apport line="9635" indent="9" object="MAGAZINES" destination="ANTEROOM" />
+        <apport line="9636" indent="9" object="FOOD" destination="BUILDING" />
+        <apport line="9637" indent="9" object="BOTTLE" destination="BUILDING" />
+        <apport line="9638" indent="9" object="PLANT" destination="WESTPIT" />
+        <apport line="9639" indent="9" object="PLANT2" destination="WEND2PIT" />
+        <apport line="9640" indent="9" object="STALACTITE" destination="STALACT" />
+        <apport line="9641" indent="9" object="SHADOW" destination="WINDOW" />
+        <apport line="9642" indent="9" object="DRAWING" destination="ORIENTAL" />
+        <apport line="9643" indent="9" object="DRAGON" destination="SECRETCYNNE1" />
+        <apport line="9644" indent="9" object="CHASM" destination="SWOFCHASM" />
+        <apport line="9645" indent="9" object="TROLL" destination="SWOFCHASM" />
+        <apport line="9646" indent="9" object="BEAR" destination="BEARHERE" />
+        <apport line="9647" indent="9" object="VOLCANO" destination="BREATHTAKER" />
+        <apport line="9648" indent="9" object="MACHINE" destination="MAZED.140" />
+        <apport line="9649" indent="9" object="CARPET" destination="SOFT" />
+        <apport line="9650" indent="9" object="GOLD" destination="GOLDROOM" />
+        <apport line="9651" indent="9" object="DIAMONDS" destination="WESTOFFISSUR" />
+        <apport line="9652" indent="9" object="SILVER" destination="LOWNSPASSAGE" />
+        <apport line="9653" indent="9" object="JEWELRY" destination="SOUTHSIDE" />
+        <apport line="9654" indent="9" object="COINS" destination="WESTSIDE" />
+        <apport line="9655" indent="9" object="EGGS" destination="GIANT" />
+        <apport line="9656" indent="9" object="TRIDENT" destination="CAVERN" />
+        <apport line="9657" indent="9" object="VASE" destination="ORIENTAL" />
+        <apport line="9658" indent="9" object="EMERALD" destination="PLOVER" />
+        <apport line="9659" indent="9" object="PYRAMID" destination="DARK" />
+        <apport line="9660" indent="9" object="SPICES" destination="BOULDERS" />
+        <apport line="9661" indent="9" object="CHAIN" destination="BEARHERE" />
+        <apport line="9662" indent="9" object="SPYGLASS" destination="IN.JONAH" />
+        <apport line="9663" indent="9" object="BAG" destination="BEACH" />
+        <apport line="9664" indent="9" object="DINGHY" destination="BEACH" />
+        <apport line="9665" indent="9" object="HELMET" destination="MORION" />
+        <apport line="9666" indent="9" object="VIAL" destination="SPHERICAL" />
+        <apport line="9667" indent="9" object="MUSHROOM" destination="CUBICLE" />
+        <apport line="9668" indent="9" object="SCULPTURE" destination="ICECAVE.14" />
+        <apport line="9669" indent="9" object="CASKET" destination="CRACK.4" />
+        <apport line="9670" indent="9" object="SAFE" destination="VAULT" />
+        <apport line="9671" indent="9" object="QUICKSAND" destination="ARCH.COR.1" />
+        <apport line="9672" indent="9" object="SLIME" destination="CRACK.2" />
+        <apport line="9673" indent="9" object="SWORD" destination="SANDSTONE" />
+        <apport line="9674" indent="9" object="OGRE" destination="GLASSY" />
+        <apport line="9675" indent="9" object="THRONE" destination="AUDIENCE.E" />
+        <apport line="9676" indent="9" object="SKELETON" destination="AUDIENCE.E" />
+        <apport line="9677" indent="9" object="SCEPTRE" destination="AUDIENCE.E" />
+        <apport line="9678" indent="9" object="CROWN" destination="INSAFE" />
+        <apport line="9679" indent="9" object="STATUE" destination="BY.FIGURE" />
+        <apport line="9680" indent="9" object="FOG" destination="PLAIN.2" />
+        <apport line="9681" indent="9" object="YACHT" destination="NONDESCRIPT" />
+        <apport line="9682" indent="9" object="BRACELET" destination="TRANSLUCENT" />
+        <apport line="9683" indent="9" object="FLASK" destination="ARABESQUE" />
+        <apport line="9684" indent="9" object="BASILISK" destination="BASQUE.1" />
+        <apport line="9685" indent="9" object="PLATE" destination="STORAGE" />
+        <apport line="9686" indent="9" object="BEADS" destination="BALCONY" />
+        <apport line="9687" indent="9" object="GONG" destination="RESERVOIR.N" />
+      </actions>
     </block>
     <block line="9688" name="{Declare schizoid objects}">
-      <code>
-        <instruction line="9689" indent="9" name="BIS" arguments="GRATE,SCHIZOID" />
-        <instruction line="9690" indent="9" name="BIS" arguments="STEPS,SCHIZOID" />
-        <instruction line="9691" indent="9" name="BIS" arguments="FISSURE,SCHIZOID" />
-        <instruction line="9692" indent="9" name="BIS" arguments="PLANT2,SCHIZOID" />
-        <instruction line="9693" indent="9" name="BIS" arguments="SHADOW,SCHIZOID" />
-        <instruction line="9694" indent="9" name="BIS" arguments="DRAGON,SCHIZOID" />
-        <instruction line="9695" indent="9" name="BIS" arguments="CHASM,SCHIZOID" />
-        <instruction line="9696" indent="9" name="BIS" arguments="TROLL,SCHIZOID" />
-        <instruction line="9697" indent="9" name="BIS" arguments="TROLL2,SCHIZOID" />
-        <instruction line="9698" indent="9" name="BIS" arguments="QUICKSAND,SCHIZOID" />
-        <instruction line="9699" indent="9" name="BIS" arguments="SAFE,SCHIZOID" />
-        <instruction line="9700" indent="9" name="BIS" arguments="FOG,SCHIZOID">
+      <actions>
+        <bis line="9689" indent="9" target="GRATE" mask="SCHIZOID" />
+        <bis line="9690" indent="9" target="STEPS" mask="SCHIZOID" />
+        <bis line="9691" indent="9" target="FISSURE" mask="SCHIZOID" />
+        <bis line="9692" indent="9" target="PLANT2" mask="SCHIZOID" />
+        <bis line="9693" indent="9" target="SHADOW" mask="SCHIZOID" />
+        <bis line="9694" indent="9" target="DRAGON" mask="SCHIZOID" />
+        <bis line="9695" indent="9" target="CHASM" mask="SCHIZOID" />
+        <bis line="9696" indent="9" target="TROLL" mask="SCHIZOID" />
+        <bis line="9697" indent="9" target="TROLL2" mask="SCHIZOID" />
+        <bis line="9698" indent="9" target="QUICKSAND" mask="SCHIZOID" />
+        <bis line="9699" indent="9" target="SAFE" mask="SCHIZOID" />
+        <bis line="9700" indent="9" target="FOG" mask="SCHIZOID">
           <comment>weird case - see PHOG routine</comment>
-        </instruction>
-        <instruction line="9701" indent="9" name="BIS" arguments="GORGE,SCHIZOID" />
-        <instruction line="9702" indent="9" name="BIS" arguments="BASILISK,SCHIZOID" />
-      </code>
+        </bis>
+        <bis line="9701" indent="9" target="GORGE" mask="SCHIZOID" />
+        <bis line="9702" indent="9" target="BASILISK" mask="SCHIZOID" />
+      </actions>
     </block>
     <block line="9703" name="{Wake up user and greet him.}">
-      <code>
-        <instruction line="9704" indent="9" name="SET" arguments="BACKLASH,35">
+      <actions>
+        <set line="9704" indent="9" target="BACKLASH" value="35">
           <comment>normal "dwarves not vengeful"</comment>
-        </instruction>
-        <instruction line="9705" indent="9" name="SET" arguments="FLEETFOOT,25">
+        </set>
+        <set line="9705" indent="9" target="FLEETFOOT" value="25">
           <comment>not running but didn't just attack</comment>
-        </instruction>
-        <instruction line="9706" indent="9" name="GOTO" arguments="ROAD" />
-        <instruction line="9707" indent="9" name="LDA" arguments="OK,OK!" />
-        <instruction line="9708" indent="9" name="RANDOM" arguments="CLOCK,10" />
-        <instruction line="9709" indent="9" name="ADD" arguments="CLOCK,15" />
-        <instruction line="9710" indent="9" name="SET" arguments="LAMPLIFE,300" />
-        <instruction line="9711" indent="9" name="RANDOM" arguments="DWARFCOUNT,5" />
-        <instruction line="9712" indent="9" name="ADD" arguments="DWARFCOUNT,4" />
-        <instruction line="9713" indent="9" name="CHANCE" arguments="5" />
-        <instruction line="9714" indent="12" name="RANDOM" arguments="CAMEO.TIME,400" />
-        <instruction line="9715" indent="12" name="ADD" arguments="CAMEO.TIME,100" />
-        <instruction line="9716" indent="9" name="ELSE" />
-        <instruction line="9717" indent="12" name="SET" arguments="CAMEO.TIME,0" />
-        <instruction line="9718" indent="9" name="FIN" />
-        <instruction line="9719" indent="9" name="SET" arguments="CHAIN,1" />
-        <instruction line="9720" indent="9" name="SET" arguments="FOG,8" />
-        <instruction line="9721" indent="9" name="SET" arguments="FLASK,1" />
-        <instruction line="9722" indent="9" name="SET" arguments="INVCT,0" />
-        <instruction line="9723" indent="9" name="SET" arguments="STRENGTH,7" />
-        <instruction line="9724" indent="9" name="SAY" arguments="LOGON" />
-        <instruction line="9725" indent="9" name="EXECUTIVE" arguments="5,I">
+        </set>
+        <go-to-place line="9706" indent="9" destination="ROAD" />
+        <lda line="9707" indent="9" target="OK" raw-value="OK!" />
+        <random line="9708" indent="9" target="CLOCK" maximum="10" />
+        <add line="9709" indent="9" target="CLOCK" value="15" />
+        <set line="9710" indent="9" target="LAMPLIFE" value="300" />
+        <random line="9711" indent="9" target="DWARFCOUNT" maximum="5" />
+        <add line="9712" indent="9" target="DWARFCOUNT" value="4" />
+        <chance line="9713" indent="9" percent="5" fin-line="9718" fin-indent="9">
+          <then>
+            <random line="9714" indent="12" target="CAMEO.TIME" maximum="400" />
+            <add line="9715" indent="12" target="CAMEO.TIME" value="100" />
+          </then>
+          <else line="9716" indent="9">
+            <set line="9717" indent="12" target="CAMEO.TIME" value="0" />
+          </else>
+        </chance>
+        <set line="9719" indent="9" target="CHAIN" value="1" />
+        <set line="9720" indent="9" target="FOG" value="8" />
+        <set line="9721" indent="9" target="FLASK" value="1" />
+        <set line="9722" indent="9" target="INVCT" value="0" />
+        <set line="9723" indent="9" target="STRENGTH" value="7" />
+        <say line="9724" indent="9" key="LOGON" />
+        <execute line="9725" indent="9" operation="5" target="I" source-opcode="EXECUTIVE">
           <comment>get prime-time flag</comment>
-        </instruction>
-        <instruction line="9726" indent="9" name="IFGT" arguments="I,0" />
-        <instruction line="9727" indent="12" name="LDA" arguments="J,CAVE.NOT.OPEN-1" />
-        <instruction line="9728" indent="12" name="ADD" arguments="J,I" />
-        <instruction line="9729" indent="12" name="SAY" arguments="J" />
-        <instruction line="9730" indent="12" name="IFEQ" arguments="I,1" />
-        <instruction line="9731" indent="15" name="EXECUTIVE" arguments="6,J" />
-        <instruction line="9732" indent="12" name="FIN" />
-        <instruction line="9733" indent="12" name="EXECUTIVE" arguments="9,J">
-          <comment>exit if demo games not allowed</comment>
-        </instruction>
-        <instruction line="9734" indent="12" name="SAY" arguments="BLANK" />
-        <instruction line="9735" indent="12" name="SAY" arguments="CAN.DEMO" />
-        <instruction line="9736" indent="12" name="QUERY" arguments="WANT.DEMO" />
-        <instruction line="9737" indent="15" name="SAY" arguments="BLANK" />
-        <instruction line="9738" indent="15" name="SAY" arguments="OK!" />
-        <instruction line="9739" indent="15" name="SAY" arguments="BLANK" />
-        <instruction line="9740" indent="15" name="BIS" arguments="ADMIN,DEMO" />
-        <instruction line="9741" indent="12" name="ELSE" />
-        <instruction line="9742" indent="15" name="SAY" arguments="TA.TA" />
-        <instruction line="9743" indent="15" name="STOP" />
-        <instruction line="9744" indent="12" name="FIN" />
-        <instruction line="9745" indent="9" name="FIN" />
-        <instruction line="9746" indent="9" name="QUERY" arguments="HITHERE" />
-        <instruction line="9747" indent="12" name="SAY" arguments="INTRO" />
-        <instruction line="9748" indent="9" name="FIN" />
-        <instruction line="9749" indent="9" name="SAY" arguments="BLANK" />
-      </code>
+        </execute>
+        <if-gt line="9726" indent="9" left="I" right="0" fin-line="9745" fin-indent="9">
+          <then>
+            <lda line="9727" indent="12" target="J" raw-value="CAVE.NOT.OPEN-1" />
+            <add line="9728" indent="12" target="J" value="I" />
+            <say line="9729" indent="12" key="J" />
+            <if-eq line="9730" indent="12" left="I" right="1" fin-line="9732" fin-indent="12">
+              <then>
+                <execute line="9731" indent="15" operation="6" target="J" source-opcode="EXECUTIVE" />
+              </then>
+            </if-eq>
+            <execute line="9733" indent="12" operation="9" target="J" source-opcode="EXECUTIVE">
+              <comment>exit if demo games not allowed</comment>
+            </execute>
+            <say line="9734" indent="12" key="BLANK" />
+            <say line="9735" indent="12" key="CAN.DEMO" />
+            <query line="9736" indent="12" prompt="WANT.DEMO" fin-line="9744" fin-indent="12">
+              <then>
+                <say line="9737" indent="15" key="BLANK" />
+                <say line="9738" indent="15" key="OK!" />
+                <say line="9739" indent="15" key="BLANK" />
+                <bis line="9740" indent="15" target="ADMIN" mask="DEMO" />
+              </then>
+              <else line="9741" indent="12">
+                <say line="9742" indent="15" key="TA.TA" />
+                <stop-program line="9743" indent="15" />
+              </else>
+            </query>
+          </then>
+        </if-gt>
+        <query line="9746" indent="9" prompt="HITHERE" fin-line="9748" fin-indent="9">
+          <then>
+            <say line="9747" indent="12" key="INTRO" />
+          </then>
+        </query>
+        <say line="9749" indent="9" key="BLANK" />
+      </actions>
     </block>
     <block line="9750" name="INITIAL">
-      <code>
-        <instruction line="9751" indent="9" name="QUIT" />
-      </code>
+      <actions>
+        <return line="9751" indent="9" />
+      </actions>
     </block>
   </initial>
   <labels>
