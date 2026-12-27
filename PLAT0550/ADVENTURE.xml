@@ -9858,12 +9858,13 @@
         <move line="5164" indent="9" verb="OUT" destination="ROAD" />
         <move line="5165" indent="9" verb="OUTDOORS" destination="ROAD" />
         <move line="5166" indent="9" verb="WEST" destination="ROAD" />
-        <if-lt line="5167" indent="9" arguments="CLOSURE,2">
+        <if-lt line="5167" indent="9" arguments="CLOSURE,2" fin-line="5170" fin-indent="9">
           <comment>is the cave open?</comment>
+          <then>
+            <smove line="5168" indent="12" verb="XYZZY" destination="DEBRIS" message="FOOF" />
+            <smove line="5169" indent="12" verb="PLUGH" destination="Y2" message="FOOF" />
+          </then>
         </if-lt>
-        <smove line="5168" indent="12" verb="XYZZY" destination="DEBRIS" message="FOOF" />
-        <smove line="5169" indent="12" verb="PLUGH" destination="Y2" message="FOOF" />
-        <fin line="5170" indent="9" />
       </actions>
     </actionAtPlace>
     <actionAtPlace place="BUILDING" line="5171">
@@ -9884,11 +9885,14 @@
         <move line="5182" indent="9" verb="UP" destination="FOREST" />
         <move line="5183" indent="9" verb="DEPRESSION" destination="DEPRESSION" />
         <any-of line="5184" indent="9" arguments="SOUTH,DOWN,DOWNSTREAM" />
-        <if-lt line="5185" indent="9" arguments="CLOSURE,2" />
-        <goto line="5186" indent="12" arguments="SLIT" />
-        <else line="5187" indent="9" />
-        <goto line="5188" indent="12" arguments="FAKE.SLIT" />
-        <fin line="5189" indent="9" />
+        <if-lt line="5185" indent="9" arguments="CLOSURE,2" fin-line="5189" fin-indent="9">
+          <then>
+            <goto line="5186" indent="12" arguments="SLIT" />
+          </then>
+          <else line="5187" indent="9">
+            <goto line="5188" indent="12" arguments="FAKE.SLIT" />
+          </else>
+        </if-lt>
         <quit line="5190" indent="9" />
       </actions>
     </actionAtPlace>
@@ -9984,33 +9988,42 @@
         <move line="5252" indent="9" verb="SOUTH" destination="FOREST2" />
         <move line="5253" indent="9" verb="BUILDING" destination="ROAD" />
         <any-of line="5254" indent="9" arguments="UPSTREAM,GULLY,NORTH,SLIT" />
-        <if-lt line="5255" indent="9" arguments="CLOSURE,2" />
-        <goto line="5256" indent="12" arguments="SLIT" />
-        <else line="5257" indent="9" />
-        <goto line="5258" indent="12" arguments="FAKE.SLIT" />
-        <fin line="5259" indent="9" />
+        <if-lt line="5255" indent="9" arguments="CLOSURE,2" fin-line="5259" fin-indent="9">
+          <then>
+            <goto line="5256" indent="12" arguments="SLIT" />
+          </then>
+          <else line="5257" indent="9">
+            <goto line="5258" indent="12" arguments="FAKE.SLIT" />
+          </else>
+        </if-lt>
         <quit line="5260" indent="9" />
       </actions>
     </actionAtPlace>
     <actionAtPlace place="DEPRESSION" line="5261">
       <actions>
         <any-of line="5262" indent="9" arguments="IN,DOWN,ENTER" />
-        <if-eq line="5263" indent="9" arguments="GRATE,1" />
-        <goto line="5264" indent="13" arguments="INCAVE" />
-        <else line="5265" indent="9" />
-        <say line="5266" indent="13" arguments="CANTPASSLOCK" />
-        <fin line="5267" indent="9" />
+        <if-eq line="5263" indent="9" arguments="GRATE,1" fin-line="5267" fin-indent="9">
+          <then>
+            <goto line="5264" indent="13" arguments="INCAVE" />
+          </then>
+          <else line="5265" indent="9">
+            <say line="5266" indent="13" arguments="CANTPASSLOCK" />
+          </else>
+        </if-eq>
         <quit line="5268" indent="9" />
       </actions>
     </actionAtPlace>
     <actionAtPlace place="INCAVE" line="5269">
       <actions>
         <any-of line="5270" indent="9" arguments="UP,OUT,LEAVE,SURFACE" />
-        <if-eq line="5271" indent="9" arguments="GRATE,1" />
-        <goto line="5272" indent="13" arguments="DEPRESSION" />
-        <else line="5273" indent="9" />
-        <say line="5274" indent="13" arguments="CANTPASSLOCK" />
-        <fin line="5275" indent="9" />
+        <if-eq line="5271" indent="9" arguments="GRATE,1" fin-line="5275" fin-indent="9">
+          <then>
+            <goto line="5272" indent="13" arguments="DEPRESSION" />
+          </then>
+          <else line="5273" indent="9">
+            <say line="5274" indent="13" arguments="CANTPASSLOCK" />
+          </else>
+        </if-eq>
         <quit line="5276" indent="9" />
       </actions>
     </actionAtPlace>
@@ -10051,11 +10064,14 @@
         <move line="5304" indent="9" verb="UP" destination="CANYON" />
         <move line="5305" indent="9" verb="WEST" destination="CANYON" />
         <move line="5306" indent="9" verb="PIT" destination="PIT" />
-        <if-eq line="5307" indent="9" arguments="GRATE,1" />
-        <move line="5308" indent="12" verb="DEPRESSION" destination="DEPRESSION" />
-        <else line="5309" indent="9" />
-        <smove line="5310" indent="12" verb="DEPRESSION" destination="INCAVE" message="CANTPASSLOCK" />
-        <fin line="5311" indent="9" />
+        <if-eq line="5307" indent="9" arguments="GRATE,1" fin-line="5311" fin-indent="9">
+          <then>
+            <move line="5308" indent="12" verb="DEPRESSION" destination="DEPRESSION" />
+          </then>
+          <else line="5309" indent="9">
+            <smove line="5310" indent="12" verb="DEPRESSION" destination="INCAVE" message="CANTPASSLOCK" />
+          </else>
+        </if-eq>
       </actions>
     </actionAtPlace>
     <actionAtPlace place="DEBRIS" line="5312">
@@ -10083,11 +10099,14 @@
         <move line="5330" indent="9" verb="UP" destination="BIRDCHAMBER" />
         <move line="5331" indent="9" verb="WEST" destination="BIRDCHAMBER" />
         <move line="5332" indent="9" verb="PIT" destination="PIT" />
-        <if-eq line="5333" indent="9" arguments="GRATE,1" />
-        <move line="5334" indent="12" verb="DEPRESSION" destination="DEPRESSION" />
-        <else line="5335" indent="9" />
-        <smove line="5336" indent="12" verb="DEPRESSION" destination="INCAVE" message="CANTPASSLOCK" />
-        <fin line="5337" indent="9" />
+        <if-eq line="5333" indent="9" arguments="GRATE,1" fin-line="5337" fin-indent="9">
+          <then>
+            <move line="5334" indent="12" verb="DEPRESSION" destination="DEPRESSION" />
+          </then>
+          <else line="5335" indent="9">
+            <smove line="5336" indent="12" verb="DEPRESSION" destination="INCAVE" message="CANTPASSLOCK" />
+          </else>
+        </if-eq>
       </actions>
     </actionAtPlace>
     <actionAtPlace place="BIRDCHAMBER" line="5338">
@@ -10099,11 +10118,14 @@
         <move line="5343" indent="9" verb="PASSAGE" destination="PIT" />
         <move line="5344" indent="9" verb="PIT" destination="PIT" />
         <move line="5345" indent="9" verb="WEST" destination="PIT" />
-        <if-eq line="5346" indent="9" arguments="GRATE,1" />
-        <move line="5347" indent="12" verb="DEPRESSION" destination="DEPRESSION" />
-        <else line="5348" indent="9" />
-        <smove line="5349" indent="12" verb="DEPRESSION" destination="INCAVE" message="CANTPASSLOCK" />
-        <fin line="5350" indent="9" />
+        <if-eq line="5346" indent="9" arguments="GRATE,1" fin-line="5350" fin-indent="9">
+          <then>
+            <move line="5347" indent="12" verb="DEPRESSION" destination="DEPRESSION" />
+          </then>
+          <else line="5348" indent="9">
+            <smove line="5349" indent="12" verb="DEPRESSION" destination="INCAVE" message="CANTPASSLOCK" />
+          </else>
+        </if-eq>
       </actions>
     </actionAtPlace>
     <actionAtPlace place="PIT" line="5351">
@@ -10113,23 +10135,29 @@
         <move line="5354" indent="9" verb="PASSAGE" destination="BIRDCHAMBER" />
         <move line="5355" indent="9" verb="EAST" destination="BIRDCHAMBER" />
         <move line="5356" indent="9" verb="DOWN" destination="MISTS" />
-        <if-eq line="5357" indent="9" arguments="GRATE,1" />
-        <move line="5358" indent="12" verb="DEPRESSION" destination="DEPRESSION" />
-        <else line="5359" indent="9" />
-        <smove line="5360" indent="12" verb="DEPRESSION" destination="INCAVE" message="CANTPASSLOCK" />
-        <fin line="5361" indent="9" />
+        <if-eq line="5357" indent="9" arguments="GRATE,1" fin-line="5361" fin-indent="9">
+          <then>
+            <move line="5358" indent="12" verb="DEPRESSION" destination="DEPRESSION" />
+          </then>
+          <else line="5359" indent="9">
+            <smove line="5360" indent="12" verb="DEPRESSION" destination="INCAVE" message="CANTPASSLOCK" />
+          </else>
+        </if-eq>
       </actions>
     </actionAtPlace>
     <actionAtPlace place="PIT" line="5362">
       <actions>
         <any-of line="5363" indent="9" arguments="DOWN,STEPS,PIT" />
-        <if-have line="5364" indent="9" arguments="GOLD" />
-        <say line="5365" indent="13" arguments="BROKENECK" />
-        <goto line="5366" indent="15" arguments="MISTS" />
-        <call line="5367" indent="13" arguments="CORONER" />
-        <else line="5368" indent="9" />
-        <goto line="5369" indent="13" arguments="MISTS" />
-        <fin line="5370" indent="9" />
+        <if-have line="5364" indent="9" arguments="GOLD" fin-line="5370" fin-indent="9">
+          <then>
+            <say line="5365" indent="13" arguments="BROKENECK" />
+            <goto line="5366" indent="15" arguments="MISTS" />
+            <call line="5367" indent="13" arguments="CORONER" />
+          </then>
+          <else line="5368" indent="9">
+            <goto line="5369" indent="13" arguments="MISTS" />
+          </else>
+        </if-have>
         <quit line="5371" indent="9" />
       </actions>
     </actionAtPlace>
@@ -10165,11 +10193,14 @@
     <actionAtPlace place="MISTS" line="5392">
       <actions>
         <any-of line="5393" indent="9" arguments="UP,PIT,STEPS,DOME,PASSAGE,ENTER" />
-        <if-have line="5394" indent="9" arguments="GOLD" />
-        <say line="5395" indent="13" arguments="UNCLIMBABLE" />
-        <else line="5396" indent="9" />
-        <goto line="5397" indent="13" arguments="PIT" />
-        <fin line="5398" indent="9" />
+        <if-have line="5394" indent="9" arguments="GOLD" fin-line="5398" fin-indent="9">
+          <then>
+            <say line="5395" indent="13" arguments="UNCLIMBABLE" />
+          </then>
+          <else line="5396" indent="9">
+            <goto line="5397" indent="13" arguments="PIT" />
+          </else>
+        </if-have>
         <quit line="5399" indent="9" />
       </actions>
     </actionAtPlace>
@@ -10182,23 +10213,29 @@
     <actionAtPlace place="EASTOFFISSURE" line="5403">
       <actions>
         <any-of line="5404" indent="9" arguments="FORWARD,OVER,WEST" />
-        <if-eq line="5405" indent="9" arguments="FISSURE,0" />
-        <say line="5406" indent="12" arguments="NOWAYACROSS" />
-        <else line="5407" indent="9" />
-        <goto line="5408" indent="13" arguments="WESTOFFISSURE" />
-        <fin line="5409" indent="9" />
+        <if-eq line="5405" indent="9" arguments="FISSURE,0" fin-line="5409" fin-indent="9">
+          <then>
+            <say line="5406" indent="12" arguments="NOWAYACROSS" />
+          </then>
+          <else line="5407" indent="9">
+            <goto line="5408" indent="13" arguments="WESTOFFISSURE" />
+          </else>
+        </if-eq>
         <quit line="5410" indent="9" />
       </actions>
     </actionAtPlace>
     <actionAtPlace place="EASTOFFISSURE" line="5411">
       <actions>
         <keyword line="5412" indent="9" arguments="JUMP" />
-        <if-eq line="5413" indent="9" arguments="FISSURE,1" />
-        <say line="5414" indent="13" arguments="TRYTHEBRIDGE" />
-        <else line="5415" indent="9" />
-        <goto line="5416" indent="12" arguments="CAVERN" />
-        <call line="5417" indent="12" arguments="SPLATTER" />
-        <fin line="5418" indent="9" />
+        <if-eq line="5413" indent="9" arguments="FISSURE,1" fin-line="5418" fin-indent="9">
+          <then>
+            <say line="5414" indent="13" arguments="TRYTHEBRIDGE" />
+          </then>
+          <else line="5415" indent="9">
+            <goto line="5416" indent="12" arguments="CAVERN" />
+            <call line="5417" indent="12" arguments="SPLATTER" />
+          </else>
+        </if-eq>
         <quit line="5419" indent="9" />
       </actions>
     </actionAtPlace>
@@ -10280,13 +10317,16 @@
         <if-eq line="5471" indent="9" arguments="PLANT,0" />
         <say line="5472" indent="12" arguments="NOCLIMBUP" />
         <else line="5473" indent="9" />
-        <if-eq line="5474" indent="12" arguments="PLANT,2" />
-        <say line="5475" indent="15" arguments="SHORTPLANT" />
-        <goto line="5476" indent="15" arguments="WEND2PIT" />
-        <else line="5477" indent="12" />
-        <say line="5478" indent="15" arguments="LONGPLANT" />
-        <goto line="5479" indent="15" arguments="NARROWCORRIDOR" />
-        <fin line="5480" indent="12" />
+        <if-eq line="5474" indent="12" arguments="PLANT,2" fin-line="5480" fin-indent="12">
+          <then>
+            <say line="5475" indent="15" arguments="SHORTPLANT" />
+            <goto line="5476" indent="15" arguments="WEND2PIT" />
+          </then>
+          <else line="5477" indent="12">
+            <say line="5478" indent="15" arguments="LONGPLANT" />
+            <goto line="5479" indent="15" arguments="NARROWCORRIDOR" />
+          </else>
+        </if-eq>
         <fin line="5481" indent="9" />
         <quit line="5482" indent="9" />
       </actions>
@@ -10306,23 +10346,29 @@
     <actionAtPlace place="WESTOFFISSURE" line="5489">
       <actions>
         <any-of line="5490" indent="9" arguments="FORWARD,OVER,EAST" />
-        <if-eq line="5491" indent="9" arguments="FISSURE,0" />
-        <say line="5492" indent="13" arguments="NOWAYACROSS" />
-        <else line="5493" indent="9" />
-        <goto line="5494" indent="13" arguments="EASTOFFISSURE" />
-        <fin line="5495" indent="9" />
+        <if-eq line="5491" indent="9" arguments="FISSURE,0" fin-line="5495" fin-indent="9">
+          <then>
+            <say line="5492" indent="13" arguments="NOWAYACROSS" />
+          </then>
+          <else line="5493" indent="9">
+            <goto line="5494" indent="13" arguments="EASTOFFISSURE" />
+          </else>
+        </if-eq>
         <quit line="5496" indent="9" />
       </actions>
     </actionAtPlace>
     <actionAtPlace place="WESTOFFISSURE" line="5497">
       <actions>
         <keyword line="5498" indent="9" arguments="JUMP" />
-        <if-eq line="5499" indent="9" arguments="FISSURE,1" />
-        <say line="5500" indent="13" arguments="TRYTHEBRIDGE" />
-        <else line="5501" indent="9" />
-        <goto line="5502" indent="12" arguments="CAVERN" />
-        <call line="5503" indent="13" arguments="SPLATTER" />
-        <fin line="5504" indent="9" />
+        <if-eq line="5499" indent="9" arguments="FISSURE,1" fin-line="5504" fin-indent="9">
+          <then>
+            <say line="5500" indent="13" arguments="TRYTHEBRIDGE" />
+          </then>
+          <else line="5501" indent="9">
+            <goto line="5502" indent="12" arguments="CAVERN" />
+            <call line="5503" indent="13" arguments="SPLATTER" />
+          </else>
+        </if-eq>
         <quit line="5505" indent="9" />
       </actions>
     </actionAtPlace>
@@ -10375,9 +10421,11 @@
         <if-eq line="5536" indent="9" arguments="STATUS,2" />
         <and line="5537" indent="12" />
         <not line="5538" indent="12" />
-        <if-key line="5539" indent="9" arguments="SAY" />
-        <proceed line="5540" indent="12" />
-        <fin line="5541" indent="9" />
+        <if-key line="5539" indent="9" arguments="SAY" fin-line="5541" fin-indent="9">
+          <then>
+            <proceed line="5540" indent="12" />
+          </then>
+        </if-key>
         <if-gt line="5542" indent="9" arguments="CLOSURE,1" />
         <or line="5543" indent="12" />
         <bit line="5544" indent="9" arguments="ADMIN,NOMAGIC" />
@@ -10385,11 +10433,14 @@
         <bis line="5546" indent="12" arguments="ADMIN,PANICED" />
         <quit line="5547" indent="12" />
         <else line="5548" indent="9" />
-        <if-key line="5549" indent="12" arguments="PLUGH" />
-        <goto line="5550" indent="15" arguments="BUILDING" />
-        <else line="5551" indent="12" />
-        <goto line="5552" indent="15" arguments="PLOVER" />
-        <fin line="5553" indent="12" />
+        <if-key line="5549" indent="12" arguments="PLUGH" fin-line="5553" fin-indent="12">
+          <then>
+            <goto line="5550" indent="15" arguments="BUILDING" />
+          </then>
+          <else line="5551" indent="12">
+            <goto line="5552" indent="15" arguments="PLOVER" />
+          </else>
+        </if-key>
         <say line="5554" indent="12" arguments="FOOF" />
         <quit line="5555" indent="12" />
         <fin line="5556" indent="9" />
@@ -10773,13 +10824,15 @@
     <actionAtPlace place="SECRETEW.TITE" line="5800">
       <actions>
         <keyword line="5801" indent="9" arguments="WEST" />
-        <if-eq line="5802" indent="9" arguments="DRAGON,0">
+        <if-eq line="5802" indent="9" arguments="DRAGON,0" fin-line="5806" fin-indent="9">
           <comment>If it's alive...</comment>
+          <then>
+            <goto line="5803" indent="13" arguments="SECRETCYNNE2" />
+          </then>
+          <else line="5804" indent="9">
+            <goto line="5805" indent="13" arguments="SECRETCYNNE1" />
+          </else>
         </if-eq>
-        <goto line="5803" indent="13" arguments="SECRETCYNNE2" />
-        <else line="5804" indent="9" />
-        <goto line="5805" indent="13" arguments="SECRETCYNNE1" />
-        <fin line="5806" indent="9" />
         <quit line="5807" indent="9" />
       </actions>
     </actionAtPlace>
@@ -10902,11 +10955,14 @@
     <actionAtPlace place="IMMENSENSPASS" line="5873">
       <actions>
         <any-of line="5874" indent="9" arguments="NORTH,ENTER,CAVERN" />
-        <if-eq line="5875" indent="9" arguments="DOOR,0" />
-        <say line="5876" indent="13" arguments="DOORNEEDSOIL" />
-        <else line="5877" indent="9" />
-        <goto line="5878" indent="13" arguments="CAVERN" />
-        <fin line="5879" indent="9" />
+        <if-eq line="5875" indent="9" arguments="DOOR,0" fin-line="5879" fin-indent="9">
+          <then>
+            <say line="5876" indent="13" arguments="DOORNEEDSOIL" />
+          </then>
+          <else line="5877" indent="9">
+            <goto line="5878" indent="13" arguments="CAVERN" />
+          </else>
+        </if-eq>
         <quit line="5880" indent="9" />
       </actions>
     </actionAtPlace>
@@ -10931,25 +10987,33 @@
         <if-have line="5893" indent="15" arguments="I" />
         <and line="5894" indent="18" />
         <not line="5895" indent="18" />
-        <if-eq line="5896" indent="15" arguments="I,J" />
-        <apport line="5897" indent="18" arguments="I,YLEM" />
-        <add line="5898" indent="18" arguments="K,1" />
-        <fin line="5899" indent="15" />
+        <if-eq line="5896" indent="15" arguments="I,J" fin-line="5899" fin-indent="15">
+          <then>
+            <apport line="5897" indent="18" arguments="I,YLEM" />
+            <add line="5898" indent="18" arguments="K,1" />
+          </then>
+        </if-eq>
         <eoi line="5900" indent="12" />
         <if-have line="5901" indent="12" arguments="LAMP" />
         <set line="5902" indent="15" arguments="INVCT,1" />
-        <if-eq line="5903" indent="15" arguments="K,0" />
-        <say line="5904" indent="18" arguments="FLOW.DOWN" />
-        <else line="5905" indent="15" />
-        <say line="5906" indent="18" arguments="FLOW.RIP" />
-        <fin line="5907" indent="15" />
+        <if-eq line="5903" indent="15" arguments="K,0" fin-line="5907" fin-indent="15">
+          <then>
+            <say line="5904" indent="18" arguments="FLOW.DOWN" />
+          </then>
+          <else line="5905" indent="15">
+            <say line="5906" indent="18" arguments="FLOW.RIP" />
+          </else>
+        </if-eq>
         <else line="5908" indent="12" />
         <set line="5909" indent="15" arguments="INVCT,0" />
-        <if-eq line="5910" indent="15" arguments="K,0" />
-        <say line="5911" indent="18" arguments="FLOW.DARK" />
-        <else line="5912" indent="15" />
-        <say line="5913" indent="18" arguments="FLOW.D.RIP" />
-        <fin line="5914" indent="15" />
+        <if-eq line="5910" indent="15" arguments="K,0" fin-line="5914" fin-indent="15">
+          <then>
+            <say line="5911" indent="18" arguments="FLOW.DARK" />
+          </then>
+          <else line="5912" indent="15">
+            <say line="5913" indent="18" arguments="FLOW.D.RIP" />
+          </else>
+        </if-eq>
         <fin line="5915" indent="12" />
         <goto line="5916" indent="12" arguments="RESERVOIR.N" />
         <say line="5917" indent="12" arguments="WHIRL.LAND" />
@@ -10998,11 +11062,14 @@
         <goto line="5945" indent="12" arguments="PLOVER" />
         <else line="5946" indent="9" />
         <if-eq line="5947" indent="12" arguments="INVCT,1" />
-        <if-have line="5948" indent="15" arguments="EMERALD" />
-        <goto line="5949" indent="18" arguments="PLOVER" />
-        <else line="5950" indent="15" />
-        <say line="5951" indent="18" arguments="WONT..FIT" />
-        <fin line="5952" indent="15" />
+        <if-have line="5948" indent="15" arguments="EMERALD" fin-line="5952" fin-indent="15">
+          <then>
+            <goto line="5949" indent="18" arguments="PLOVER" />
+          </then>
+          <else line="5950" indent="15">
+            <say line="5951" indent="18" arguments="WONT..FIT" />
+          </else>
+        </if-have>
         <else line="5953" indent="12" />
         <say line="5954" indent="15" arguments="WONT..FIT" />
         <fin line="5955" indent="12" />
@@ -11025,9 +11092,11 @@
         <if-eq line="5964" indent="9" arguments="STATUS,1" />
         <or line="5965" indent="12" />
         <if-key line="5966" indent="9" arguments="SAY" />
-        <if-have line="5967" indent="12" arguments="EMERALD" />
-        <drop line="5968" indent="15" arguments="EMERALD" />
-        <fin line="5969" indent="12" />
+        <if-have line="5967" indent="12" arguments="EMERALD" fin-line="5969" fin-indent="12">
+          <then>
+            <drop line="5968" indent="15" arguments="EMERALD" />
+          </then>
+        </if-have>
         <say line="5970" indent="12" arguments="FOOF" />
         <goto line="5971" indent="12" arguments="Y2" />
         <quit line="5972" indent="12" />
@@ -11041,11 +11110,14 @@
         <goto line="5977" indent="12" arguments="ALCOVE" />
         <else line="5978" indent="9" />
         <if-eq line="5979" indent="12" arguments="INVCT,1" />
-        <if-have line="5980" indent="15" arguments="EMERALD" />
-        <goto line="5981" indent="18" arguments="ALCOVE" />
-        <else line="5982" indent="15" />
-        <say line="5983" indent="18" arguments="WONT..FIT" />
-        <fin line="5984" indent="15" />
+        <if-have line="5980" indent="15" arguments="EMERALD" fin-line="5984" fin-indent="15">
+          <then>
+            <goto line="5981" indent="18" arguments="ALCOVE" />
+          </then>
+          <else line="5982" indent="15">
+            <say line="5983" indent="18" arguments="WONT..FIT" />
+          </else>
+        </if-have>
         <else line="5985" indent="12" />
         <say line="5986" indent="15" arguments="WONT..FIT" />
         <fin line="5987" indent="12" />
@@ -11227,13 +11299,16 @@
         <move line="6103" indent="9" verb="WARM" destination="WARM" />
         <move line="6104" indent="9" verb="BALCONY" destination="BALCONY" />
         <any-of line="6105" indent="9" arguments="SOUTH,CROSS" />
-        <if-near line="6106" indent="9" arguments="TURTLE" />
-        <say line="6107" indent="12" arguments="TURTLE.BACK" />
-        <apport line="6108" indent="12" arguments="TURTLE,LIMBO" />
-        <goto line="6109" indent="12" arguments="RESERVOIR" />
-        <else line="6110" indent="9" />
-        <say line="6111" indent="12" arguments="CANT.SWIM" />
-        <fin line="6112" indent="9" />
+        <if-near line="6106" indent="9" arguments="TURTLE" fin-line="6112" fin-indent="9">
+          <then>
+            <say line="6107" indent="12" arguments="TURTLE.BACK" />
+            <apport line="6108" indent="12" arguments="TURTLE,LIMBO" />
+            <goto line="6109" indent="12" arguments="RESERVOIR" />
+          </then>
+          <else line="6110" indent="9">
+            <say line="6111" indent="12" arguments="CANT.SWIM" />
+          </else>
+        </if-near>
         <quit line="6113" indent="9" />
       </actions>
     </actionAtPlace>
@@ -11279,12 +11354,15 @@
         <if-key line="6140" indent="12" arguments="AXE" />
         <or line="6141" indent="15" />
         <if-key line="6142" indent="12" arguments="SWORD" />
-        <if-have line="6143" indent="15" arguments="ARG2" />
-        <name line="6144" indent="18" arguments="EL.CHEAPO,ARG2" />
-        <drop line="6145" indent="18" arguments="ARG2" />
-        <else line="6146" indent="15" />
-        <proceed line="6147" indent="18" />
-        <fin line="6148" indent="15" />
+        <if-have line="6143" indent="15" arguments="ARG2" fin-line="6148" fin-indent="15">
+          <then>
+            <name line="6144" indent="18" arguments="EL.CHEAPO,ARG2" />
+            <drop line="6145" indent="18" arguments="ARG2" />
+          </then>
+          <else line="6146" indent="15">
+            <proceed line="6147" indent="18" />
+          </else>
+        </if-have>
         <else line="6149" indent="12" />
         <bit line="6150" indent="15" arguments="ARG2,OBJECT" />
         <bit line="6151" indent="18" arguments="ARG2,VALUED" />
@@ -11337,9 +11415,11 @@
         <apport line="6191" indent="18" arguments="TROLL,SWOFCHASM" />
         <apport line="6192" indent="18" arguments="TROLL2,LIMBO" />
         <else line="6193" indent="15" />
-        <if-eq line="6194" indent="18" arguments="TROLL,1" />
-        <set line="6195" indent="21" arguments="TROLL,2" />
-        <fin line="6196" indent="18" />
+        <if-eq line="6194" indent="18" arguments="TROLL,1" fin-line="6196" fin-indent="18">
+          <then>
+            <set line="6195" indent="21" arguments="TROLL,2" />
+          </then>
+        </if-eq>
         <goto line="6197" indent="18" arguments="NEOFCHASM" />
         <fin line="6198" indent="15" />
         <fin line="6199" indent="12" />
@@ -11350,12 +11430,15 @@
     <actionAtPlace place="SWOFCHASM" line="6202">
       <actions>
         <keyword line="6203" indent="9" arguments="JUMP" />
-        <if-eq line="6204" indent="9" arguments="CHASM,0" />
-        <say line="6205" indent="12" arguments="TRYTHEBRIDGE" />
-        <else line="6206" indent="9" />
-        <goto line="6207" indent="12" arguments="YLEM" />
-        <call line="6208" indent="12" arguments="SPLATTER" />
-        <fin line="6209" indent="9" />
+        <if-eq line="6204" indent="9" arguments="CHASM,0" fin-line="6209" fin-indent="9">
+          <then>
+            <say line="6205" indent="12" arguments="TRYTHEBRIDGE" />
+          </then>
+          <else line="6206" indent="9">
+            <goto line="6207" indent="12" arguments="YLEM" />
+            <call line="6208" indent="12" arguments="SPLATTER" />
+          </else>
+        </if-eq>
         <quit line="6210" indent="9" />
       </actions>
     </actionAtPlace>
@@ -11371,10 +11454,12 @@
     <actionAtPlace place="SECRETCYNNE1" line="6217">
       <actions>
         <keyword line="6218" indent="9" arguments="RUG" />
-        <if-eq line="6219" indent="9" arguments="DRAGON,0" />
-        <say line="6220" indent="12" arguments="DRAGON.RUG" />
-        <quit line="6221" indent="12" />
-        <fin line="6222" indent="9" />
+        <if-eq line="6219" indent="9" arguments="DRAGON,0" fin-line="6222" fin-indent="9">
+          <then>
+            <say line="6220" indent="12" arguments="DRAGON.RUG" />
+            <quit line="6221" indent="12" />
+          </then>
+        </if-eq>
       </actions>
     </actionAtPlace>
     <actionAtPlace place="SECRETCYNNE1" line="6223">
@@ -11386,21 +11471,26 @@
     <actionAtPlace place="SECRETCYNNE1" line="6226">
       <actions>
         <any-of line="6227" indent="9" arguments="FORWARD,EAST" />
-        <if-eq line="6228" indent="9" arguments="DRAGON,0" />
-        <say line="6229" indent="13" arguments="PAST.DRAGON" />
-        <else line="6230" indent="9" />
-        <goto line="6231" indent="13" arguments="SECRETEW.TITE" />
-        <fin line="6232" indent="9" />
+        <if-eq line="6228" indent="9" arguments="DRAGON,0" fin-line="6232" fin-indent="9">
+          <then>
+            <say line="6229" indent="13" arguments="PAST.DRAGON" />
+          </then>
+          <else line="6230" indent="9">
+            <goto line="6231" indent="13" arguments="SECRETEW.TITE" />
+          </else>
+        </if-eq>
         <quit line="6233" indent="9" />
       </actions>
     </actionAtPlace>
     <actionAtPlace place="SECRETCYNNE2" line="6234">
       <actions>
         <keyword line="6235" indent="9" arguments="RUG" />
-        <if-eq line="6236" indent="9" arguments="DRAGON,0" />
-        <say line="6237" indent="12" arguments="DRAGON.RUG" />
-        <quit line="6238" indent="12" />
-        <fin line="6239" indent="9" />
+        <if-eq line="6236" indent="9" arguments="DRAGON,0" fin-line="6239" fin-indent="9">
+          <then>
+            <say line="6237" indent="12" arguments="DRAGON.RUG" />
+            <quit line="6238" indent="12" />
+          </then>
+        </if-eq>
       </actions>
     </actionAtPlace>
     <actionAtPlace place="SECRETCYNNE2" line="6240">
@@ -11412,11 +11502,14 @@
     <actionAtPlace place="SECRETCYNNE2" line="6243">
       <actions>
         <any-of line="6244" indent="9" arguments="FORWARD,NORTH" />
-        <if-eq line="6245" indent="9" arguments="DRAGON,0" />
-        <say line="6246" indent="13" arguments="PAST.DRAGON" />
-        <else line="6247" indent="9" />
-        <goto line="6248" indent="13" arguments="SECRETNSCYN" />
-        <fin line="6249" indent="9" />
+        <if-eq line="6245" indent="9" arguments="DRAGON,0" fin-line="6249" fin-indent="9">
+          <then>
+            <say line="6246" indent="13" arguments="PAST.DRAGON" />
+          </then>
+          <else line="6247" indent="9">
+            <goto line="6248" indent="13" arguments="SECRETNSCYN" />
+          </else>
+        </if-eq>
         <quit line="6250" indent="9" />
       </actions>
     </actionAtPlace>
@@ -11444,12 +11537,15 @@
         <if-key line="6268" indent="12" arguments="AXE" />
         <or line="6269" indent="15" />
         <if-key line="6270" indent="12" arguments="SWORD" />
-        <if-have line="6271" indent="15" arguments="ARG2" />
-        <name line="6272" indent="18" arguments="EL.CHEAPO,ARG2" />
-        <drop line="6273" indent="18" arguments="ARG2" />
-        <else line="6274" indent="15" />
-        <proceed line="6275" indent="18" />
-        <fin line="6276" indent="15" />
+        <if-have line="6271" indent="15" arguments="ARG2" fin-line="6276" fin-indent="15">
+          <then>
+            <name line="6272" indent="18" arguments="EL.CHEAPO,ARG2" />
+            <drop line="6273" indent="18" arguments="ARG2" />
+          </then>
+          <else line="6274" indent="15">
+            <proceed line="6275" indent="18" />
+          </else>
+        </if-have>
         <else line="6277" indent="12" />
         <bit line="6278" indent="15" arguments="ARG2,OBJECT" />
         <bit line="6279" indent="18" arguments="ARG2,VALUED" />
@@ -11502,9 +11598,11 @@
         <apport line="6319" indent="18" arguments="TROLL,SWOFCHASM" />
         <apport line="6320" indent="18" arguments="TROLL2,LIMBO" />
         <else line="6321" indent="15" />
-        <if-eq line="6322" indent="18" arguments="TROLL,1" />
-        <set line="6323" indent="21" arguments="TROLL,2" />
-        <fin line="6324" indent="18" />
+        <if-eq line="6322" indent="18" arguments="TROLL,1" fin-line="6324" fin-indent="18">
+          <then>
+            <set line="6323" indent="21" arguments="TROLL,2" />
+          </then>
+        </if-eq>
         <if-have line="6325" indent="18" arguments="BEAR" />
         <say line="6326" indent="21" arguments="BEAR..BRIDGE" />
         <set line="6327" indent="21" arguments="CHASM,1" />
@@ -11519,14 +11617,17 @@
         <bit line="6334" indent="21" arguments="TROLL,SPECIAL1">
           <comment>already stole eggs back?</comment>
         </bit>
-        <if-near line="6335" indent="24" arguments="BEAR" />
-        <get line="6336" indent="27" arguments="BEAR" />
-        <set line="6337" indent="27" arguments="CHASM,1" />
-        <say line="6338" indent="27" arguments="REVENGE" />
-        <else line="6339" indent="24" />
-        <set line="6340" indent="27" arguments="CHASM,2" />
-        <say line="6341" indent="27" arguments="REVENGE.1" />
-        <fin line="6342" indent="24" />
+        <if-near line="6335" indent="24" arguments="BEAR" fin-line="6342" fin-indent="24">
+          <then>
+            <get line="6336" indent="27" arguments="BEAR" />
+            <set line="6337" indent="27" arguments="CHASM,1" />
+            <say line="6338" indent="27" arguments="REVENGE" />
+          </then>
+          <else line="6339" indent="24">
+            <set line="6340" indent="27" arguments="CHASM,2" />
+            <say line="6341" indent="27" arguments="REVENGE.1" />
+          </else>
+        </if-near>
         <apport line="6343" indent="24" arguments="TROLL2,LIMBO" />
         <goto line="6344" indent="24" arguments="YLEM" />
         <call line="6345" indent="24" arguments="CORONER" />
@@ -11543,12 +11644,15 @@
     <actionAtPlace place="NEOFCHASM" line="6354">
       <actions>
         <keyword line="6355" indent="9" arguments="JUMP" />
-        <if-eq line="6356" indent="9" arguments="CHASM,0" />
-        <say line="6357" indent="12" arguments="TRYTHEBRIDGE" />
-        <else line="6358" indent="9" />
-        <goto line="6359" indent="12" arguments="YLEM" />
-        <call line="6360" indent="12" arguments="SPLATTER" />
-        <fin line="6361" indent="9" />
+        <if-eq line="6356" indent="9" arguments="CHASM,0" fin-line="6361" fin-indent="9">
+          <then>
+            <say line="6357" indent="12" arguments="TRYTHEBRIDGE" />
+          </then>
+          <else line="6358" indent="9">
+            <goto line="6359" indent="12" arguments="YLEM" />
+            <call line="6360" indent="12" arguments="SPLATTER" />
+          </else>
+        </if-eq>
         <quit line="6362" indent="9" />
       </actions>
     </actionAtPlace>
@@ -11630,11 +11734,14 @@
         <fin line="6417" indent="15" />
         <goto line="6418" indent="15" arguments="FACES" />
         <else line="6419" indent="12" />
-        <if-have line="6420" indent="15" arguments="BEAR" />
-        <say line="6421" indent="18" arguments="BURN.BOTH" />
-        <else line="6422" indent="15" />
-        <say line="6423" indent="18" arguments="FUMES.BURN" />
-        <fin line="6424" indent="15" />
+        <if-have line="6420" indent="15" arguments="BEAR" fin-line="6424" fin-indent="15">
+          <then>
+            <say line="6421" indent="18" arguments="BURN.BOTH" />
+          </then>
+          <else line="6422" indent="15">
+            <say line="6423" indent="18" arguments="FUMES.BURN" />
+          </else>
+        </if-have>
         <goto line="6425" indent="15" arguments="YLEM" />
         <call line="6426" indent="15" arguments="CORONER" />
         <fin line="6427" indent="12" />
@@ -11680,12 +11787,15 @@
         <near line="6455" indent="9" arguments="AXE" />
         <if-have line="6456" indent="9" arguments="AXE" />
         <or line="6457" indent="12" />
-        <if-eq line="6458" indent="9" arguments="AXE,0" />
-        <proceed line="6459" indent="12" />
-        <else line="6460" indent="9" />
-        <name line="6461" indent="12" arguments="CANTGETAXE,ARG2" />
-        <quit line="6462" indent="12" />
-        <fin line="6463" indent="9" />
+        <if-eq line="6458" indent="9" arguments="AXE,0" fin-line="6463" fin-indent="9">
+          <then>
+            <proceed line="6459" indent="12" />
+          </then>
+          <else line="6460" indent="9">
+            <name line="6461" indent="12" arguments="CANTGETAXE,ARG2" />
+            <quit line="6462" indent="12" />
+          </else>
+        </if-eq>
       </actions>
     </actionAtPlace>
     <actionAtPlace place="BEARHERE" line="6464">
@@ -11862,23 +11972,29 @@
     <actionAtPlace place="VAULT" line="6588">
       <actions>
         <any-of line="6589" indent="9" arguments="UP,OUT,NORTH" />
-        <if-eq line="6590" indent="9" arguments="SAFE,1" />
-        <say line="6591" indent="12" arguments="SAFE.BLOCKS" />
-        <else line="6592" indent="9" />
-        <goto line="6593" indent="12" arguments="MTKING" />
-        <fin line="6594" indent="9" />
+        <if-eq line="6590" indent="9" arguments="SAFE,1" fin-line="6594" fin-indent="9">
+          <then>
+            <say line="6591" indent="12" arguments="SAFE.BLOCKS" />
+          </then>
+          <else line="6592" indent="9">
+            <goto line="6593" indent="12" arguments="MTKING" />
+          </else>
+        </if-eq>
         <quit line="6595" indent="9" />
       </actions>
     </actionAtPlace>
     <actionAtPlace place="VAULT" line="6596">
       <actions>
         <keyword line="6597" indent="9" arguments="IN" />
-        <if-eq line="6598" indent="9" arguments="SAFE,1" />
-        <set line="6599" indent="12" arguments="SAFEEXIT,HERE" />
-        <goto line="6600" indent="12" arguments="INSAFE" />
-        <else line="6601" indent="9" />
-        <say line="6602" indent="12" arguments="CANTENTERSAFE" />
-        <fin line="6603" indent="9" />
+        <if-eq line="6598" indent="9" arguments="SAFE,1" fin-line="6603" fin-indent="9">
+          <then>
+            <set line="6599" indent="12" arguments="SAFEEXIT,HERE" />
+            <goto line="6600" indent="12" arguments="INSAFE" />
+          </then>
+          <else line="6601" indent="9">
+            <say line="6602" indent="12" arguments="CANTENTERSAFE" />
+          </else>
+        </if-eq>
         <quit line="6604" indent="9" />
       </actions>
     </actionAtPlace>
@@ -11904,11 +12020,14 @@
         <if-key line="6614" indent="12" arguments="CLOSE" />
         <say line="6615" indent="15" arguments="NO.HANDLE" />
         <else line="6616" indent="12" />
-        <if-key line="6617" indent="15" arguments="OPEN" />
-        <name line="6618" indent="18" arguments="ALREADY.OPEN,ARG2" />
-        <else line="6619" indent="15" />
-        <say line="6620" indent="18" arguments="HAH!" />
-        <fin line="6621" indent="15" />
+        <if-key line="6617" indent="15" arguments="OPEN" fin-line="6621" fin-indent="15">
+          <then>
+            <name line="6618" indent="18" arguments="ALREADY.OPEN,ARG2" />
+          </then>
+          <else line="6619" indent="15">
+            <say line="6620" indent="18" arguments="HAH!" />
+          </else>
+        </if-key>
         <fin line="6622" indent="12" />
         <fin line="6623" indent="9" />
         <quit line="6624" indent="9" />
@@ -11969,11 +12088,14 @@
     <actionAtPlace place="GLASSY" line="6653">
       <actions>
         <any-of line="6654" indent="9" arguments="NORTH,LAIR" />
-        <if-near line="6655" indent="9" arguments="OGRE" />
-        <say line="6656" indent="12" arguments="OGRE.BLOCKS" />
-        <else line="6657" indent="9" />
-        <goto line="6658" indent="12" arguments="LAIR" />
-        <fin line="6659" indent="9" />
+        <if-near line="6655" indent="9" arguments="OGRE" fin-line="6659" fin-indent="9">
+          <then>
+            <say line="6656" indent="12" arguments="OGRE.BLOCKS" />
+          </then>
+          <else line="6657" indent="9">
+            <goto line="6658" indent="12" arguments="LAIR" />
+          </else>
+        </if-near>
         <quit line="6660" indent="9" />
       </actions>
     </actionAtPlace>
@@ -12278,12 +12400,15 @@
     <actionAtPlace place="CRACK.2" line="6815">
       <actions>
         <keyword line="6816" indent="9" arguments="SOUTH" />
-        <if-near line="6817" indent="9" arguments="SLIME" />
-        <say line="6818" indent="12" arguments="SLIMED" />
-        <call line="6819" indent="12" arguments="CORONER" />
-        <else line="6820" indent="9" />
-        <goto line="6821" indent="12" arguments="CRACK.3" />
-        <fin line="6822" indent="9" />
+        <if-near line="6817" indent="9" arguments="SLIME" fin-line="6822" fin-indent="9">
+          <then>
+            <say line="6818" indent="12" arguments="SLIMED" />
+            <call line="6819" indent="12" arguments="CORONER" />
+          </then>
+          <else line="6820" indent="9">
+            <goto line="6821" indent="12" arguments="CRACK.3" />
+          </else>
+        </if-near>
         <quit line="6823" indent="9" />
       </actions>
     </actionAtPlace>
@@ -12415,14 +12540,17 @@
         <say line="6906" indent="12" arguments="NO.ARCH" />
         <else line="6907" indent="9" />
         <if-have line="6908" indent="12" arguments="RING" />
-        <if-have line="6909" indent="15" arguments="SCEPTRE" />
-        <say line="6910" indent="18" arguments="GHOST.BANG" />
-        <goto line="6911" indent="18" arguments="YLEM" />
-        <set line="6912" indent="18" arguments="GORGE,0" />
-        <call line="6913" indent="18" arguments="CORONER" />
-        <else line="6914" indent="15" />
-        <goto line="6915" indent="18" arguments="BREATHTAKER" />
-        <fin line="6916" indent="15" />
+        <if-have line="6909" indent="15" arguments="SCEPTRE" fin-line="6916" fin-indent="15">
+          <then>
+            <say line="6910" indent="18" arguments="GHOST.BANG" />
+            <goto line="6911" indent="18" arguments="YLEM" />
+            <set line="6912" indent="18" arguments="GORGE,0" />
+            <call line="6913" indent="18" arguments="CORONER" />
+          </then>
+          <else line="6914" indent="15">
+            <goto line="6915" indent="18" arguments="BREATHTAKER" />
+          </else>
+        </if-have>
         <else line="6917" indent="12" />
         <say line="6918" indent="15" arguments="FUMES.BURN" />
         <goto line="6919" indent="15" arguments="YLEM" />
@@ -12434,23 +12562,27 @@
     </actionAtPlace>
     <actionAtPlace place="BY.FIGURE" line="6924">
       <actions>
-        <if-eq line="6925" indent="9" arguments="STATUE,1" />
-        <move line="6926" indent="12" verb="NORTHWEST" destination="PLAIN.1" />
-        <move line="6927" indent="12" verb="NORTH" destination="BASQUE.1" />
-        <move line="6928" indent="12" verb="NORTHEAST" destination="BANSHEE.1" />
-        <fin line="6929" indent="9" />
+        <if-eq line="6925" indent="9" arguments="STATUE,1" fin-line="6929" fin-indent="9">
+          <then>
+            <move line="6926" indent="12" verb="NORTHWEST" destination="PLAIN.1" />
+            <move line="6927" indent="12" verb="NORTH" destination="BASQUE.1" />
+            <move line="6928" indent="12" verb="NORTHEAST" destination="BANSHEE.1" />
+          </then>
+        </if-eq>
         <move line="6930" indent="9" verb="SOUTH" destination="FACES" />
       </actions>
     </actionAtPlace>
     <actionAtPlace place="PLAIN.1" line="6931">
       <actions>
         <move line="6932" indent="9" verb="SOUTH" destination="BY.FIGURE" />
-        <if-key line="6933" indent="9" arguments="NORTH" />
-        <set line="6934" indent="12" arguments="FOG,0" />
-        <apport line="6935" indent="12" arguments="FOG,PLAIN.2" />
-        <goto line="6936" indent="12" arguments="PLAIN.2" />
-        <quit line="6937" indent="12" />
-        <fin line="6938" indent="9" />
+        <if-key line="6933" indent="9" arguments="NORTH" fin-line="6938" fin-indent="9">
+          <then>
+            <set line="6934" indent="12" arguments="FOG,0" />
+            <apport line="6935" indent="12" arguments="FOG,PLAIN.2" />
+            <goto line="6936" indent="12" arguments="PLAIN.2" />
+            <quit line="6937" indent="12" />
+          </then>
+        </if-key>
       </actions>
     </actionAtPlace>
     <actionAtPlace place="PLAIN.2" line="6939">
@@ -12479,28 +12611,32 @@
         <or line="6957" indent="12" />
         <if-eq line="6958" indent="9" arguments="I,ARG1" />
         <and line="6959" indent="12" />
-        <if-near line="6960" indent="9" arguments="GLOW">
+        <if-near line="6960" indent="9" arguments="GLOW" fin-line="6965" fin-indent="9">
           <comment>by luck? or did he know for sure?</comment>
+          <then>
+            <goto line="6961" indent="12" arguments="PLAIN.3" />
+            <set line="6962" indent="12" arguments="FOG,8">
+              <comment>so it's not obvious</comment>
+            </set>
+          </then>
+          <else line="6963" indent="9">
+            <goto line="6964" indent="12" arguments="PLAIN.2">
+              <comment>bad moves - stumble back here!</comment>
+            </goto>
+          </else>
         </if-near>
-        <goto line="6961" indent="12" arguments="PLAIN.3" />
-        <set line="6962" indent="12" arguments="FOG,8">
-          <comment>so it's not obvious</comment>
-        </set>
-        <else line="6963" indent="9" />
-        <goto line="6964" indent="12" arguments="PLAIN.2">
-          <comment>bad moves - stumble back here!</comment>
-        </goto>
-        <fin line="6965" indent="9" />
         <quit line="6966" indent="9" />
       </actions>
     </actionAtPlace>
     <actionAtPlace place="PLAIN.3" line="6967">
       <actions>
-        <if-key line="6968" indent="9" arguments="DOWN" />
-        <goto line="6969" indent="12" arguments="NONDESCRIPT" />
-        <apport line="6970" indent="12" arguments="FOG,PLAIN.1" />
-        <quit line="6971" indent="12" />
-        <fin line="6972" indent="9" />
+        <if-key line="6968" indent="9" arguments="DOWN" fin-line="6972" fin-indent="9">
+          <then>
+            <goto line="6969" indent="12" arguments="NONDESCRIPT" />
+            <apport line="6970" indent="12" arguments="FOG,PLAIN.1" />
+            <quit line="6971" indent="12" />
+          </then>
+        </if-key>
       </actions>
     </actionAtPlace>
     <actionAtPlace place="PLAIN.3" line="6973">
@@ -12533,12 +12669,14 @@
         <keyword line="6988" indent="9" arguments="FLASK" />
         <any-of line="6989" indent="9" arguments="DROP,THROW" />
         <have line="6990" indent="9" arguments="FLASK" />
-        <if-eq line="6991" indent="9" arguments="FLASK,1" />
-        <drop line="6992" indent="12" arguments="FLASK" />
-        <say line="6993" indent="12" arguments="SET.FLASK.DOWN" />
-        <set line="6994" indent="12" arguments="FLASK,0" />
-        <quit line="6995" indent="12" />
-        <fin line="6996" indent="9" />
+        <if-eq line="6991" indent="9" arguments="FLASK,1" fin-line="6996" fin-indent="9">
+          <then>
+            <drop line="6992" indent="12" arguments="FLASK" />
+            <say line="6993" indent="12" arguments="SET.FLASK.DOWN" />
+            <set line="6994" indent="12" arguments="FLASK,0" />
+            <quit line="6995" indent="12" />
+          </then>
+        </if-eq>
       </actions>
     </actionAtPlace>
     <actionAtPlace place="PENTAGRAM" line="6997">
@@ -12587,9 +12725,11 @@
         <if-key line="7027" indent="9" arguments="NORTH" />
         <goto line="7028" indent="12" arguments="BASQUE.2" />
         <add line="7029" indent="12" arguments="BASILISK,1" />
-        <if-eq line="7030" indent="12" arguments="BASILISK,1" />
-        <say line="7031" indent="15" arguments="BAS.GRUMBLE" />
-        <fin line="7032" indent="12" />
+        <if-eq line="7030" indent="12" arguments="BASILISK,1" fin-line="7032" fin-indent="12">
+          <then>
+            <say line="7031" indent="15" arguments="BAS.GRUMBLE" />
+          </then>
+        </if-eq>
         <quit line="7033" indent="12" />
         <fin line="7034" indent="9" />
       </actions>
@@ -12600,13 +12740,16 @@
         <if-key line="7037" indent="9" arguments="SOUTH" />
         <sub line="7038" indent="12" arguments="BASILISK,1" />
         <if-eq line="7039" indent="12" arguments="BASILISK,0" />
-        <if-have line="7040" indent="15" arguments="PLATE" />
-        <say line="7041" indent="18" arguments="PETRIFY.SELF" />
-        <set line="7042" indent="18" arguments="BASILISK,2" />
-        <else line="7043" indent="15" />
-        <say line="7044" indent="18" arguments="PETRIFY.ME" />
-        <call line="7045" indent="18" arguments="CORONER" />
-        <fin line="7046" indent="15" />
+        <if-have line="7040" indent="15" arguments="PLATE" fin-line="7046" fin-indent="15">
+          <then>
+            <say line="7041" indent="18" arguments="PETRIFY.SELF" />
+            <set line="7042" indent="18" arguments="BASILISK,2" />
+          </then>
+          <else line="7043" indent="15">
+            <say line="7044" indent="18" arguments="PETRIFY.ME" />
+            <call line="7045" indent="18" arguments="CORONER" />
+          </else>
+        </if-have>
         <fin line="7047" indent="12" />
         <goto line="7048" indent="12" arguments="BASQUE.1" />
         <quit line="7049" indent="12" />
@@ -12625,23 +12768,29 @@
     <actionAtPlace place="PEELGRUNT" line="7057">
       <actions>
         <any-of line="7058" indent="9" arguments="SOUTH,OUT,FORK" />
-        <if-eq line="7059" indent="9" arguments="SAFE,1" />
-        <say line="7060" indent="12" arguments="SAFE.BLOCKS" />
-        <else line="7061" indent="9" />
-        <goto line="7062" indent="12" arguments="BASQUE.FORK" />
-        <fin line="7063" indent="9" />
+        <if-eq line="7059" indent="9" arguments="SAFE,1" fin-line="7063" fin-indent="9">
+          <then>
+            <say line="7060" indent="12" arguments="SAFE.BLOCKS" />
+          </then>
+          <else line="7061" indent="9">
+            <goto line="7062" indent="12" arguments="BASQUE.FORK" />
+          </else>
+        </if-eq>
         <quit line="7064" indent="9" />
       </actions>
     </actionAtPlace>
     <actionAtPlace place="PEELGRUNT" line="7065">
       <actions>
         <keyword line="7066" indent="9" arguments="IN" />
-        <if-eq line="7067" indent="9" arguments="SAFE,1" />
-        <set line="7068" indent="12" arguments="SAFEEXIT,HERE" />
-        <goto line="7069" indent="12" arguments="INSAFE" />
-        <else line="7070" indent="9" />
-        <say line="7071" indent="12" arguments="CANTENTERSAFE" />
-        <fin line="7072" indent="9" />
+        <if-eq line="7067" indent="9" arguments="SAFE,1" fin-line="7072" fin-indent="9">
+          <then>
+            <set line="7068" indent="12" arguments="SAFEEXIT,HERE" />
+            <goto line="7069" indent="12" arguments="INSAFE" />
+          </then>
+          <else line="7070" indent="9">
+            <say line="7071" indent="12" arguments="CANTENTERSAFE" />
+          </else>
+        </if-eq>
         <quit line="7073" indent="9" />
       </actions>
     </actionAtPlace>
@@ -12915,31 +13064,35 @@
         <if-key line="7241" indent="9" arguments="SAY" />
         <set line="7242" indent="12" arguments="I,ARG2" />
         <else line="7243" indent="9" />
-        <if-eq line="7244" indent="12" arguments="STATUS,1">
+        <if-eq line="7244" indent="12" arguments="STATUS,1" fin-line="7248" fin-indent="12">
           <comment>only 1 magic word?</comment>
+          <then>
+            <set line="7245" indent="15" arguments="I,ARG1">
+              <comment>use it</comment>
+            </set>
+            <else line="7246" indent="14">
+              <comment>otherwise</comment>
+            </else>
+            <set line="7247" indent="15" arguments="I,0">
+              <comment>nothing happens</comment>
+            </set>
+          </then>
         </if-eq>
-        <set line="7245" indent="15" arguments="I,ARG1">
-          <comment>use it</comment>
-        </set>
-        <else line="7246" indent="14">
-          <comment>otherwise</comment>
-        </else>
-        <set line="7247" indent="15" arguments="I,0">
-          <comment>nothing happens</comment>
-        </set>
-        <fin line="7248" indent="12" />
         <fin line="7249" indent="9" />
         <lda line="7250" indent="9" arguments="J,ZORTON" />
         <sub line="7251" indent="9" arguments="I,J" />
         <if-eq line="7252" indent="9" arguments="I,ESCAPE" />
-        <if-key line="7253" indent="12" arguments="BLERBI" />
-        <set line="7254" indent="15" arguments="CLOSURE,4" />
-        <say line="7255" indent="15" arguments="FOOF" />
-        <goto line="7256" indent="15" arguments="ROAD" />
-        <else line="7257" indent="12" />
-        <say line="7258" indent="15" arguments="OK!" />
-        <add line="7259" indent="15" arguments="ESCAPE,1" />
-        <fin line="7260" indent="12" />
+        <if-key line="7253" indent="12" arguments="BLERBI" fin-line="7260" fin-indent="12">
+          <then>
+            <set line="7254" indent="15" arguments="CLOSURE,4" />
+            <say line="7255" indent="15" arguments="FOOF" />
+            <goto line="7256" indent="15" arguments="ROAD" />
+          </then>
+          <else line="7257" indent="12">
+            <say line="7258" indent="15" arguments="OK!" />
+            <add line="7259" indent="15" arguments="ESCAPE,1" />
+          </else>
+        </if-key>
         <else line="7261" indent="9" />
         <set line="7262" indent="12" arguments="ESCAPE,0" />
         <say line="7263" indent="12" arguments="NOTHING" />
