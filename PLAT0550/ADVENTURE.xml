@@ -10313,31 +10313,35 @@
           <then>
             <any-of line="5430" indent="9" words="NW,SE,NE,DOWN">
               <then>
-                <if-near line="5431" indent="9" object="SNAKE" />
-                <say line="5432" indent="13" key="SNAKEBLOCKS" />
-                <return line="5433" indent="13" />
-                <else line="5434" indent="9" />
-                <move line="5435" indent="13" verb="NORTH" destination="LOWNSPASSAGE" />
-                <move line="5436" indent="13" verb="LEFT" destination="LOWNSPASSAGE" />
-                <move line="5437" indent="13" verb="SOUTH" destination="SOUTHSIDE" />
-                <move line="5438" indent="13" verb="RIGHT" destination="SOUTHSIDE" />
-                <move line="5439" indent="13" verb="WEST" destination="WESTSIDE" />
-                <move line="5440" indent="13" verb="FORWARD" destination="WESTSIDE" />
-                <move line="5441" indent="13" verb="DOWN" destination="VAULT" />
-                <move line="5442" indent="13" verb="NORTHEAST" destination="MORION" />
-                <move line="5443" indent="13" verb="NORTHWEST" destination="CORRID.3" />
-                <move line="5444" indent="13" verb="SOUTHEAST" destination="CORRID.1" />
-                <move line="5445" indent="13" verb="SECRET" destination="SECRETEW.TITE" />
-                <chance line="5446" indent="13" fin-line="5450" fin-indent="13" percent="35">
-                  <comment>Assumes "SW" typed here</comment>
+                <if-near line="5431" indent="9" object="SNAKE">
                   <then>
-                    <move line="5447" indent="18" verb="SW" destination="SECRETEW.TITE" />
+                    <say line="5432" indent="13" key="SNAKEBLOCKS" />
+                    <return line="5433" indent="13" />
                   </then>
-                  <else line="5448" indent="13">
-                    <say line="5449" indent="18" key="YOUDIDNTMOVE" />
+                  <else line="5434" indent="9">
+                    <move line="5435" indent="13" verb="NORTH" destination="LOWNSPASSAGE" />
+                    <move line="5436" indent="13" verb="LEFT" destination="LOWNSPASSAGE" />
+                    <move line="5437" indent="13" verb="SOUTH" destination="SOUTHSIDE" />
+                    <move line="5438" indent="13" verb="RIGHT" destination="SOUTHSIDE" />
+                    <move line="5439" indent="13" verb="WEST" destination="WESTSIDE" />
+                    <move line="5440" indent="13" verb="FORWARD" destination="WESTSIDE" />
+                    <move line="5441" indent="13" verb="DOWN" destination="VAULT" />
+                    <move line="5442" indent="13" verb="NORTHEAST" destination="MORION" />
+                    <move line="5443" indent="13" verb="NORTHWEST" destination="CORRID.3" />
+                    <move line="5444" indent="13" verb="SOUTHEAST" destination="CORRID.1" />
+                    <move line="5445" indent="13" verb="SECRET" destination="SECRETEW.TITE" />
+                    <chance line="5446" indent="13" fin-line="5450" fin-indent="13" percent="35">
+                      <comment>Assumes "SW" typed here</comment>
+                      <then>
+                        <move line="5447" indent="18" verb="SW" destination="SECRETEW.TITE" />
+                      </then>
+                      <else line="5448" indent="13">
+                        <say line="5449" indent="18" key="YOUDIDNTMOVE" />
+                      </else>
+                    </chance>
+                    <return line="5451" indent="13" />
                   </else>
-                </chance>
-                <return line="5451" indent="13" />
+                </if-near>
               </then>
             </any-of>
           </then>
@@ -10502,14 +10506,17 @@
       <actions>
         <any-of line="5535" indent="9" words="PLUGH,PLOVER">
           <then>
-            <if-eq line="5536" indent="9" left="STATUS" right="2" />
-            <and line="5537" indent="12" />
-            <not line="5538" indent="12" />
-            <if-key line="5539" indent="9" fin-line="5541" fin-indent="9" word="SAY">
+            <if fin-line="5541" fin-indent="9">
+              <condition>
+                <if-eq line="5536" indent="9" left="STATUS" right="2" />
+                <and line="5537" indent="12" />
+                <not line="5538" indent="12" />
+                <if-key line="5539" indent="9" word="SAY" />
+              </condition>
               <then>
                 <next-record line="5540" indent="12" />
               </then>
-            </if-key>
+            </if>
             <if fin-line="5556" fin-indent="9">
               <condition>
                 <if-gt line="5542" indent="9" left="CLOSURE" right="1" />
@@ -10810,21 +10817,27 @@
       <actions>
         <any-of line="5718" indent="9" words="NORTH,SOUTH,UP,DOWN">
           <then>
-            <chance line="5719" indent="9" percent="65" />
-            <say line="5720" indent="13" key="CRAWL..CAVEIN" />
-            <return line="5721" indent="13" />
-            <else line="5722" indent="9" />
-            <move line="5723" indent="12" verb="DOWN" destination="ANTEROOM" />
-            <chance line="5724" indent="13" percent="75" />
-            <move line="5725" indent="18" verb="NORTH" destination="LOW" />
-            <move line="5726" indent="18" verb="UP" destination="DUSTY" />
-            <move line="5727" indent="18" verb="SOUTH" destination="SLAB" />
-            <else line="5728" indent="13" />
-            <move line="5729" indent="18" verb="NORTH" destination="SECRETJUNCTION" />
-            <move line="5730" indent="18" verb="UP" destination="SECRETNSCPAS" />
-            <move line="5731" indent="18" verb="SOUTH" destination="TALLEWCNYN" />
-            <fin line="5732" indent="12" />
-            <fin line="5733" indent="9" />
+            <chance line="5719" indent="9" percent="65" fin-line="5733" fin-indent="9">
+              <then>
+                <say line="5720" indent="13" key="CRAWL..CAVEIN" />
+                <return line="5721" indent="13" />
+              </then>
+              <else line="5722" indent="9">
+                <move line="5723" indent="12" verb="DOWN" destination="ANTEROOM" />
+                <chance line="5724" indent="13" percent="75" fin-line="5732" fin-indent="12">
+                  <then>
+                    <move line="5725" indent="18" verb="NORTH" destination="LOW" />
+                    <move line="5726" indent="18" verb="UP" destination="DUSTY" />
+                    <move line="5727" indent="18" verb="SOUTH" destination="SLAB" />
+                  </then>
+                  <else line="5728" indent="13">
+                    <move line="5729" indent="18" verb="NORTH" destination="SECRETJUNCTION" />
+                    <move line="5730" indent="18" verb="UP" destination="SECRETNSCPAS" />
+                    <move line="5731" indent="18" verb="SOUTH" destination="TALLEWCNYN" />
+                  </else>
+                </chance>
+              </else>
+            </chance>
           </then>
         </any-of>
       </actions>
@@ -10867,7 +10880,7 @@
               </else>
             </chance>
             <return line="5757" indent="12" />
-            <fin line="5758" indent="9" />
+            <fin line="5758" indent="9" unreachable="true" />
           </then>
         </any-of>
       </actions>
@@ -11105,51 +11118,57 @@
         <any-of line="5888" indent="9" words="DOWN,JUMP">
           <comment>jumping into whirlpool</comment>
           <then>
-            <query line="5889" indent="9" prompt="WHIRLPOOL?" />
-            <lda line="5890" indent="12" target="J" raw-value="LAMP" />
-            <set line="5891" indent="12" target="K" value="0" />
-            <for-each-object line="5892" indent="12" variable="I" source-opcode="ITOBJ" eoi-line="5900" eoi-indent="12">
-              <body>
-                <if-have line="5893" indent="15" object="I" />
-                <and line="5894" indent="18" />
-                <not line="5895" indent="18" />
-                <if-eq line="5896" indent="15" fin-line="5899" fin-indent="15" left="I" right="J">
-                  <then>
-                    <apport line="5897" indent="18" object="I" destination="YLEM" />
-                    <add line="5898" indent="18" target="K" value="1" />
-                  </then>
-                </if-eq>
-              </body>
-            </for-each-object>
-            <if-have line="5901" indent="12" object="LAMP" fin-line="5915" fin-indent="12">
+            <query line="5889" indent="9" prompt="WHIRLPOOL?" fin-line="5920" fin-indent="9">
               <then>
-                <set line="5902" indent="15" target="INVCT" value="1" />
-                <if-eq line="5903" indent="15" fin-line="5907" fin-indent="15" left="K" right="0">
+                <lda line="5890" indent="12" target="J" raw-value="LAMP" />
+                <set line="5891" indent="12" target="K" value="0" />
+                <for-each-object line="5892" indent="12" variable="I" source-opcode="ITOBJ" eoi-line="5900" eoi-indent="12">
+                  <body>
+                    <if fin-line="5899" fin-indent="15">
+                      <condition>
+                        <if-have line="5893" indent="15" object="I" />
+                        <and line="5894" indent="18" />
+                        <not line="5895" indent="18" />
+                        <if-eq line="5896" indent="15" left="I" right="J" />
+                      </condition>
+                      <then>
+                        <apport line="5897" indent="18" object="I" destination="YLEM" />
+                        <add line="5898" indent="18" target="K" value="1" />
+                      </then>
+                    </if>
+                  </body>
+                </for-each-object>
+                <if-have line="5901" indent="12" object="LAMP" fin-line="5915" fin-indent="12">
                   <then>
-                    <say line="5904" indent="18" key="FLOW.DOWN" />
+                    <set line="5902" indent="15" target="INVCT" value="1" />
+                    <if-eq line="5903" indent="15" fin-line="5907" fin-indent="15" left="K" right="0">
+                      <then>
+                        <say line="5904" indent="18" key="FLOW.DOWN" />
+                      </then>
+                      <else line="5905" indent="15">
+                        <say line="5906" indent="18" key="FLOW.RIP" />
+                      </else>
+                    </if-eq>
                   </then>
-                  <else line="5905" indent="15">
-                    <say line="5906" indent="18" key="FLOW.RIP" />
+                  <else line="5908" indent="12">
+                    <set line="5909" indent="15" target="INVCT" value="0" />
+                    <if-eq line="5910" indent="15" fin-line="5914" fin-indent="15" left="K" right="0">
+                      <then>
+                        <say line="5911" indent="18" key="FLOW.DARK" />
+                      </then>
+                      <else line="5912" indent="15">
+                        <say line="5913" indent="18" key="FLOW.D.RIP" />
+                      </else>
+                    </if-eq>
                   </else>
-                </if-eq>
+                </if-have>
+                <go-to-place line="5916" indent="12" destination="RESERVOIR.N" />
+                <say line="5917" indent="12" key="WHIRL.LAND" />
               </then>
-              <else line="5908" indent="12">
-                <set line="5909" indent="15" target="INVCT" value="0" />
-                <if-eq line="5910" indent="15" fin-line="5914" fin-indent="15" left="K" right="0">
-                  <then>
-                    <say line="5911" indent="18" key="FLOW.DARK" />
-                  </then>
-                  <else line="5912" indent="15">
-                    <say line="5913" indent="18" key="FLOW.D.RIP" />
-                  </else>
-                </if-eq>
+              <else line="5918" indent="9">
+                <say line="5919" indent="12" key="OK" />
               </else>
-            </if-have>
-            <go-to-place line="5916" indent="12" destination="RESERVOIR.N" />
-            <say line="5917" indent="12" key="WHIRL.LAND" />
-            <else line="5918" indent="9" />
-            <say line="5919" indent="12" key="OK" />
-            <fin line="5920" indent="9" />
+            </query>
             <return line="5921" indent="9" />
           </then>
         </any-of>
@@ -11321,13 +11340,21 @@
       <actions>
         <any-of line="6008" indent="9" words="SOUTH,COMPLEX">
           <then>
-            <if-have line="6009" indent="9" object="CLAM" />
-            <say line="6010" indent="13" key="CLAM.2.BIG" />
-            <else line="6011" indent="9" />
-            <if-have line="6012" indent="13" object="OYSTER" />
-            <say line="6013" indent="18" key="OYSTER.2.BIG" />
-            <else line="6014" indent="13" />
-            <go-to-place line="6015" indent="18" destination="COMPLEX" />
+            <if-have line="6009" indent="9" object="CLAM">
+              <then>
+                <say line="6010" indent="13" key="CLAM.2.BIG" />
+              </then>
+              <else line="6011" indent="9">
+                <if-have line="6012" indent="13" object="OYSTER">
+                  <then>
+                    <say line="6013" indent="18" key="OYSTER.2.BIG" />
+                  </then>
+                  <else line="6014" indent="13">
+                    <go-to-place line="6015" indent="18" destination="COMPLEX" />
+                  </else>
+                </if-have>
+              </else>
+            </if-have>
             <reset-condition-skip line="6016" indent="9" />
             <return line="6017" indent="9" />
           </then>
@@ -11439,13 +11466,21 @@
       <actions>
         <any-of line="6072" indent="9" words="DOWN,JUMP,CLIMB">
           <then>
-            <chance line="6073" indent="9" percent="40" />
-            <go-to-place line="6074" indent="13" destination="MAZEA.50" />
-            <else line="6075" indent="9" />
-            <chance line="6076" indent="13" percent="50" />
-            <go-to-place line="6077" indent="18" destination="MAZEA.53" />
-            <else line="6078" indent="13" />
-            <go-to-place line="6079" indent="18" destination="MAZEA.45" />
+            <chance line="6073" indent="9" percent="40">
+              <then>
+                <go-to-place line="6074" indent="13" destination="MAZEA.50" />
+              </then>
+              <else line="6075" indent="9">
+                <chance line="6076" indent="13" percent="50">
+                  <then>
+                    <go-to-place line="6077" indent="18" destination="MAZEA.53" />
+                  </then>
+                  <else line="6078" indent="13">
+                    <go-to-place line="6079" indent="18" destination="MAZEA.45" />
+                  </else>
+                </chance>
+              </else>
+            </chance>
             <reset-condition-skip line="6080" indent="9" />
             <return line="6081" indent="9" />
           </then>
@@ -12116,9 +12151,12 @@
           <then>
             <near line="6455" indent="9" object="AXE">
               <then>
-                <if-have line="6456" indent="9" object="AXE" />
-                <or line="6457" indent="12" />
-                <if-eq line="6458" indent="9" fin-line="6463" fin-indent="9" left="AXE" right="0">
+                <if fin-line="6463" fin-indent="9">
+                  <condition>
+                    <if-have line="6456" indent="9" object="AXE" />
+                    <or line="6457" indent="12" />
+                    <if-eq line="6458" indent="9" left="AXE" right="0" />
+                  </condition>
                   <then>
                     <next-record line="6459" indent="12" />
                   </then>
@@ -12126,7 +12164,7 @@
                     <name line="6461" indent="12" text-key="CANTGETAXE" value="ARG2" />
                     <return line="6462" indent="12" />
                   </else>
-                </if-eq>
+                </if>
               </then>
             </near>
           </then>
@@ -13025,14 +13063,18 @@
                 </for-each-object>
                 <lda line="6952" indent="9" target="I" raw-value="EAST" />
                 <add line="6953" indent="9" target="I" value="GLOW" />
-                <if-eq line="6954" indent="9" left="I" right="ARG2" />
-                <and line="6955" indent="12" />
-                <if-eq line="6956" indent="9" left="STATUS" right="2" />
-                <or line="6957" indent="12" />
-                <if-eq line="6958" indent="9" left="I" right="ARG1" />
-                <and line="6959" indent="12" />
-                <if-near line="6960" indent="9" fin-line="6965" fin-indent="9" object="GLOW">
-                  <comment>by luck? or did he know for sure?</comment>
+                <if fin-line="6965" fin-indent="9">
+                  <condition>
+                    <if-eq line="6954" indent="9" left="I" right="ARG2" />
+                    <and line="6955" indent="12" />
+                    <if-eq line="6956" indent="9" left="STATUS" right="2" />
+                    <or line="6957" indent="12" />
+                    <if-eq line="6958" indent="9" left="I" right="ARG1" />
+                    <and line="6959" indent="12" />
+                    <if-near line="6960" indent="9" object="GLOW">
+                      <comment>by luck? or did he know for sure?</comment>
+                    </if-near>
+                  </condition>
                   <then>
                     <go-to-place line="6961" indent="12" destination="PLAIN.3" />
                     <set line="6962" indent="12" target="FOG" value="8">
@@ -13044,7 +13086,7 @@
                       <comment>bad moves - stumble back here!</comment>
                     </go-to-place>
                   </else>
-                </if-near>
+                </if>
                 <return line="6966" indent="9" />
               </then>
             </any-of>
