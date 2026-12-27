@@ -11264,279 +11264,417 @@
   </labels>
   <repeat>
     <block line="9752" name="REPEAT">
-      <code>
-        <instruction line="9753" indent="9" name="RANDOM" arguments="I,100">
+      <actions>
+        <random line="9753" indent="9" target="I" maximum="100">
           <comment>kick the random number generator</comment>
-        </instruction>
-        <instruction line="9754" indent="9" name="BIT" arguments="ADMIN,TICKER" />
-        <instruction line="9755" indent="12" name="CALL" arguments="TICK" />
-        <instruction line="9756" indent="9" name="FIN" />
-        <instruction line="9757" indent="9" name="BIT" arguments="STATUS,MOVED" />
-        <instruction line="9758" indent="9" name="ELSE" />
-        <instruction line="9759" indent="12" name="IFNEAR" arguments="DWARF" />
-        <instruction line="9760" indent="15" name="AND" />
-        <instruction line="9761" indent="12" name="CHANCE" arguments="BACKLASH">
-          <comment>Is dwarf particularly vengeful?</comment>
-        </instruction>
-        <instruction line="9762" indent="15" name="CALL" arguments="DWARF.ATTACK" />
-        <instruction line="9763" indent="12" name="FIN" />
-        <instruction line="9764" indent="12" name="PROCEED" />
-        <instruction line="9765" indent="9" name="FIN" />
-        <instruction line="9766" indent="9" name="BIT" arguments="THERE,ONE.EXIT" />
-        <instruction line="9767" indent="12" name="AND" />
-        <instruction line="9768" indent="9" name="IFLOC" arguments="DWARF,THERE" />
-        <instruction line="9769" indent="12" name="AND" />
-        <instruction line="9770" indent="12" name="NOT" />
-        <instruction line="9771" indent="9" name="BIT" arguments="ADMIN,OLORIN">
-          <comment>don't block wizards</comment>
-        </instruction>
-        <instruction line="9772" indent="12" name="GOTO" arguments="THERE" />
-        <instruction line="9773" indent="12" name="BIC" arguments="STATUS,MOVED" />
-        <instruction line="9774" indent="12" name="SAY" arguments="DWARFBLOCK" />
-        <instruction line="9775" indent="12" name="PROCEED" />
-        <instruction line="9776" indent="9" name="FIN" />
-        <instruction line="9777" indent="9" name="IFNEAR" arguments="FOG">
+        </random>
+        <bit line="9754" indent="9" target="ADMIN" mask="TICKER" fin-line="9756" fin-indent="9">
+          <then>
+            <call line="9755" indent="12" label="TICK" />
+          </then>
+        </bit>
+        <bit line="9757" indent="9" target="STATUS" mask="MOVED" fin-line="9765" fin-indent="9">
+          <then />
+          <else line="9758" indent="9">
+            <if fin-line="9763" fin-indent="12">
+              <condition>
+                <if-near line="9759" indent="12" object="DWARF" />
+                <and line="9760" indent="15" />
+                <chance line="9761" indent="12" percent="BACKLASH">
+                  <comment>Is dwarf particularly vengeful?</comment>
+                </chance>
+              </condition>
+              <then>
+                <call line="9762" indent="15" label="DWARF.ATTACK" />
+              </then>
+            </if>
+            <next-record line="9764" indent="12" />
+          </else>
+        </bit>
+        <if fin-line="9776" fin-indent="9">
+          <condition>
+            <bit line="9766" indent="9" target="THERE" mask="ONE.EXIT" />
+            <and line="9767" indent="12" />
+            <if-object-at line="9768" indent="9" object="DWARF" place="THERE" />
+            <and line="9769" indent="12" />
+            <not line="9770" indent="12" />
+            <bit line="9771" indent="9" target="ADMIN" mask="OLORIN">
+              <comment>don't block wizards</comment>
+            </bit>
+          </condition>
+          <then>
+            <go-to-place line="9772" indent="12" destination="THERE" />
+            <bic line="9773" indent="12" target="STATUS" mask="MOVED" />
+            <say line="9774" indent="12" key="DWARFBLOCK" />
+            <next-record line="9775" indent="12" />
+          </then>
+        </if>
+        <if-near line="9777" indent="9" object="FOG" fin-line="9779" fin-indent="9">
           <comment>must be done before clearing MOVED flag</comment>
-        </instruction>
-        <instruction line="9778" indent="12" name="CALL" arguments="PHOG" />
-        <instruction line="9779" indent="9" name="FIN" />
-        <instruction line="9780" indent="9" name="BIC" arguments="STATUS,MOVED" />
-        <instruction line="9781" indent="9" name="RANDOM" arguments="FOOF,FOOF.LAST-FOOF.FIRST+1" />
-        <instruction line="9782" indent="9" name="LDA" arguments="I,FOOF.FIRST" />
-        <instruction line="9783" indent="9" name="ADD" arguments="FOOF,I" />
-        <instruction line="9784" indent="9" name="CHANCE" arguments="5" />
-        <instruction line="9785" indent="12" name="LDA" arguments="FOOF,FOOF.ODD" />
-        <instruction line="9786" indent="9" name="FIN" />
-        <instruction line="9787" indent="9" name="ADD" arguments="MOVES,1" />
-        <instruction line="9788" indent="9" name="BIT" arguments="ADMIN,DEMO" />
-        <instruction line="9789" indent="12" name="SET" arguments="I,MAX.DEMO" />
-        <instruction line="9790" indent="9" name="ELSE" />
-        <instruction line="9791" indent="12" name="SET" arguments="I,MAX.GAME" />
-        <instruction line="9792" indent="9" name="FIN" />
-        <instruction line="9793" indent="9" name="IFEQ" arguments="MOVES,I" />
-        <instruction line="9794" indent="12" name="SAY" arguments="WIZARD.ENDS" />
-        <instruction line="9795" indent="12" name="CALL" arguments="FINIS" />
-        <instruction line="9796" indent="9" name="FIN" />
-        <instruction line="9797" indent="9" name="IFNEAR" arguments="LAMP" />
-        <instruction line="9798" indent="12" name="IFEQ" arguments="LAMP,1" />
-        <instruction line="9799" indent="15" name="SUB" arguments="LAMPLIFE,1" />
-        <instruction line="9800" indent="15" name="IFEQ" arguments="LAMPLIFE,40" />
-        <instruction line="9801" indent="18" name="OR" />
-        <instruction line="9802" indent="15" name="IFEQ" arguments="LAMPLIFE,0" />
-        <instruction line="9803" indent="18" name="CALL" arguments="LAMPREY" />
-        <instruction line="9804" indent="15" name="FIN" />
-        <instruction line="9805" indent="12" name="FIN" />
-        <instruction line="9806" indent="9" name="FIN" />
-        <instruction line="9807" indent="9" name="IFLOC" arguments="GOBLINS,LIMBO">
+          <then>
+            <call line="9778" indent="12" label="PHOG" />
+          </then>
+        </if-near>
+        <bic line="9780" indent="9" target="STATUS" mask="MOVED" />
+        <random line="9781" indent="9" target="FOOF" maximum="FOOF.LAST-FOOF.FIRST+1" />
+        <lda line="9782" indent="9" target="I" raw-value="FOOF.FIRST" />
+        <add line="9783" indent="9" target="FOOF" value="I" />
+        <chance line="9784" indent="9" percent="5" fin-line="9786" fin-indent="9">
+          <then>
+            <lda line="9785" indent="12" target="FOOF" raw-value="FOOF.ODD" />
+          </then>
+        </chance>
+        <add line="9787" indent="9" target="MOVES" value="1" />
+        <bit line="9788" indent="9" target="ADMIN" mask="DEMO" fin-line="9792" fin-indent="9">
+          <then>
+            <set line="9789" indent="12" target="I" value="MAX.DEMO" />
+          </then>
+          <else line="9790" indent="9">
+            <set line="9791" indent="12" target="I" value="MAX.GAME" />
+          </else>
+        </bit>
+        <if-eq line="9793" indent="9" left="MOVES" right="I" fin-line="9796" fin-indent="9">
+          <then>
+            <say line="9794" indent="12" key="WIZARD.ENDS" />
+            <call line="9795" indent="12" label="FINIS" />
+          </then>
+        </if-eq>
+        <if-near line="9797" indent="9" object="LAMP" fin-line="9806" fin-indent="9">
+          <then>
+            <if-eq line="9798" indent="12" left="LAMP" right="1" fin-line="9805" fin-indent="12">
+              <then>
+                <sub line="9799" indent="15" target="LAMPLIFE" value="1" />
+                <if fin-line="9804" fin-indent="15">
+                  <condition>
+                    <if-eq line="9800" indent="15" left="LAMPLIFE" right="40" />
+                    <or line="9801" indent="18" />
+                    <if-eq line="9802" indent="15" left="LAMPLIFE" right="0" />
+                  </condition>
+                  <then>
+                    <call line="9803" indent="18" label="LAMPREY" />
+                  </then>
+                </if>
+              </then>
+            </if-eq>
+          </then>
+        </if-near>
+        <if-object-at line="9807" indent="9" object="GOBLINS" place="LIMBO" fin-line="9814" fin-indent="9">
           <comment>resting place</comment>
-        </instruction>
-        <instruction line="9808" indent="9" name="ELSE" />
-        <instruction line="9809" indent="12" name="APPORT" arguments="GOBLINS,HERE" />
-        <instruction line="9810" indent="12" name="IFGT" arguments="GOBLINS,-1" />
-        <instruction line="9811" indent="15" name="SAY" arguments="GOBLIN.CHASE" />
-        <instruction line="9812" indent="12" name="FIN" />
-        <instruction line="9813" indent="12" name="ADD" arguments="GOBLINS,1" />
-        <instruction line="9814" indent="9" name="FIN" />
-        <instruction line="9815" indent="9" name="BIT" arguments="HERE,BEENHERE" />
-        <instruction line="9816" indent="12" name="AND" />
-        <instruction line="9817" indent="9" name="BIT" arguments="STATUS,QUICKIE" />
-        <instruction line="9818" indent="12" name="OR" />
-        <instruction line="9819" indent="9" name="BIT" arguments="STATUS,FASTMODE" />
-        <instruction line="9820" indent="12" name="SET" arguments="J,0">
-          <comment>list objects immediately after place description</comment>
-        </instruction>
-        <instruction line="9821" indent="9" name="ELSE" />
-        <instruction line="9822" indent="12" name="SET" arguments="J,1">
-          <comment>stick blank line after place description</comment>
-        </instruction>
-        <instruction line="9823" indent="9" name="FIN" />
-        <instruction line="9824" indent="9" name="IFNEAR" arguments="LAMP" />
-        <instruction line="9825" indent="12" name="AND" />
-        <instruction line="9826" indent="9" name="IFEQ" arguments="LAMP,1" />
-        <instruction line="9827" indent="12" name="OR" />
-        <instruction line="9828" indent="9" name="BIT" arguments="HERE,LIT" />
-        <instruction line="9829" indent="12" name="SAY" arguments="HERE" />
-        <instruction line="9830" indent="12" name="BIT" arguments="HERE,DAMP" />
-        <instruction line="9831" indent="15" name="SAY" arguments="GROUND.IS.DAMP" />
-        <instruction line="9832" indent="12" name="FIN" />
-        <instruction line="9833" indent="12" name="BIT" arguments="HERE,BEENHERE" />
-        <instruction line="9834" indent="15" name="SET" arguments="K,2" />
-        <instruction line="9835" indent="13" name="ELSE" />
-        <instruction line="9836" indent="15" name="SET" arguments="K,3" />
-        <instruction line="9837" indent="12" name="FIN" />
-        <instruction line="9838" indent="12" name="BIS" arguments="HERE,BEENHERE" />
-        <instruction line="9839" indent="12" name="IFLOC" arguments="DWARF,LIMBO" />
-        <instruction line="9840" indent="13" name="ELSE" />
-        <instruction line="9841" indent="15" name="BIT" arguments="HERE,NOTINCAVE" />
-        <instruction line="9842" indent="18" name="OR" />
-        <instruction line="9843" indent="15" name="BIT" arguments="HERE,NODWARF" />
-        <instruction line="9844" indent="16" name="ELSE" />
-        <instruction line="9845" indent="18" name="APPORT" arguments="DWARF,HERE" />
-        <instruction line="9846" indent="15" name="FIN" />
-        <instruction line="9847" indent="12" name="FIN" />
-        <instruction line="9848" indent="12" name="ITLIST" arguments="I" />
-        <instruction line="9849" indent="15" name="IFNEAR" arguments="I" />
-        <instruction line="9850" indent="18" name="AND" />
-        <instruction line="9851" indent="18" name="NOT" />
-        <instruction line="9852" indent="15" name="IFHAVE" arguments="I" />
-        <instruction line="9853" indent="18" name="BIS" arguments="I,SEEN" />
-        <instruction line="9854" indent="18" name="IFEQ" arguments="J,1" />
-        <instruction line="9855" indent="19" name="AND" />
-        <instruction line="9856" indent="19" name="NOT" />
-        <instruction line="9857" indent="18" name="BIT" arguments="I,INVISIBLE" />
-        <instruction line="9858" indent="21" name="SET" arguments="J,0" />
-        <instruction line="9859" indent="21" name="SAY" arguments="BLANK" />
-        <instruction line="9860" indent="18" name="FIN" />
-        <instruction line="9861" indent="18" name="SAY" arguments="I" />
-        <instruction line="9862" indent="15" name="FIN" />
-        <instruction line="9863" indent="12" name="EOI" />
-        <instruction line="9864" indent="12" name="IFHAVE" arguments="BEAR" />
-        <instruction line="9865" indent="15" name="SAY" arguments="I.C.A.BEAR" />
-        <instruction line="9866" indent="12" name="FIN" />
-        <instruction line="9867" indent="9" name="ELSE" />
-        <instruction line="9868" indent="12" name="BIT" arguments="THERE,LIT" />
-        <instruction line="9869" indent="15" name="OR" />
-        <instruction line="9870" indent="12" name="CHANCE" arguments="75" />
-        <instruction line="9871" indent="15" name="OR" />
-        <instruction line="9872" indent="12" name="BIT" arguments="ADMIN,RANOUT">
-          <comment>don't fall if lamp just died</comment>
-        </instruction>
-        <instruction line="9873" indent="15" name="SAY" arguments="ITISNOWDARK" />
-        <instruction line="9874" indent="12" name="ELSE" />
-        <instruction line="9875" indent="15" name="SAY" arguments="CRUNCH" />
-        <instruction line="9876" indent="15" name="CALL" arguments="CORONER" />
-        <instruction line="9877" indent="12" name="FIN" />
-        <instruction line="9878" indent="9" name="FIN" />
-        <instruction line="9879" indent="9" name="BIC" arguments="ADMIN,RANOUT">
+          <then />
+          <else line="9808" indent="9">
+            <apport line="9809" indent="12" object="GOBLINS" destination="HERE" />
+            <if-gt line="9810" indent="12" left="GOBLINS" right="-1" fin-line="9812" fin-indent="12">
+              <then>
+                <say line="9811" indent="15" key="GOBLIN.CHASE" />
+              </then>
+            </if-gt>
+            <add line="9813" indent="12" target="GOBLINS" value="1" />
+          </else>
+        </if-object-at>
+        <if fin-line="9823" fin-indent="9">
+          <condition>
+            <bit line="9815" indent="9" target="HERE" mask="BEENHERE" />
+            <and line="9816" indent="12" />
+            <bit line="9817" indent="9" target="STATUS" mask="QUICKIE" />
+            <or line="9818" indent="12" />
+            <bit line="9819" indent="9" target="STATUS" mask="FASTMODE" />
+          </condition>
+          <then>
+            <set line="9820" indent="12" target="J" value="0">
+              <comment>list objects immediately after place description</comment>
+            </set>
+          </then>
+          <else line="9821" indent="9">
+            <set line="9822" indent="12" target="J" value="1">
+              <comment>stick blank line after place description</comment>
+            </set>
+          </else>
+        </if>
+        <if fin-line="9878" fin-indent="9">
+          <condition>
+            <if-near line="9824" indent="9" object="LAMP" />
+            <and line="9825" indent="12" />
+            <if-eq line="9826" indent="9" left="LAMP" right="1" />
+            <or line="9827" indent="12" />
+            <bit line="9828" indent="9" target="HERE" mask="LIT" />
+          </condition>
+          <then>
+            <say line="9829" indent="12" key="HERE" />
+            <bit line="9830" indent="12" target="HERE" mask="DAMP" fin-line="9832" fin-indent="12">
+              <then>
+                <say line="9831" indent="15" key="GROUND.IS.DAMP" />
+              </then>
+            </bit>
+            <bit line="9833" indent="12" target="HERE" mask="BEENHERE" fin-line="9837" fin-indent="12">
+              <then>
+                <set line="9834" indent="15" target="K" value="2" />
+              </then>
+              <else line="9835" indent="13">
+                <set line="9836" indent="15" target="K" value="3" />
+              </else>
+            </bit>
+            <bis line="9838" indent="12" target="HERE" mask="BEENHERE" />
+            <if-object-at line="9839" indent="12" object="DWARF" place="LIMBO" fin-line="9847" fin-indent="12">
+              <then />
+              <else line="9840" indent="13">
+                <if fin-line="9846" fin-indent="15">
+                  <condition>
+                    <bit line="9841" indent="15" target="HERE" mask="NOTINCAVE" />
+                    <or line="9842" indent="18" />
+                    <bit line="9843" indent="15" target="HERE" mask="NODWARF" />
+                  </condition>
+                  <then />
+                  <else line="9844" indent="16">
+                    <apport line="9845" indent="18" object="DWARF" destination="HERE" />
+                  </else>
+                </if>
+              </else>
+            </if-object-at>
+            <for-each-object line="9848" indent="12" variable="I" source-opcode="ITLIST" eoi-line="9863" eoi-indent="12">
+              <body>
+                <if fin-line="9862" fin-indent="15">
+                  <condition>
+                    <if-near line="9849" indent="15" object="I" />
+                    <and line="9850" indent="18" />
+                    <not line="9851" indent="18" />
+                    <if-have line="9852" indent="15" object="I" />
+                  </condition>
+                  <then>
+                    <bis line="9853" indent="18" target="I" mask="SEEN" />
+                    <if fin-line="9860" fin-indent="18">
+                      <condition>
+                        <if-eq line="9854" indent="18" left="J" right="1" />
+                        <and line="9855" indent="19" />
+                        <not line="9856" indent="19" />
+                        <bit line="9857" indent="18" target="I" mask="INVISIBLE" />
+                      </condition>
+                      <then>
+                        <set line="9858" indent="21" target="J" value="0" />
+                        <say line="9859" indent="21" key="BLANK" />
+                      </then>
+                    </if>
+                    <say line="9861" indent="18" key="I" />
+                  </then>
+                </if>
+              </body>
+            </for-each-object>
+            <if-have line="9864" indent="12" object="BEAR" fin-line="9866" fin-indent="12">
+              <then>
+                <say line="9865" indent="15" key="I.C.A.BEAR" />
+              </then>
+            </if-have>
+          </then>
+          <else line="9867" indent="9">
+            <if fin-line="9877" fin-indent="12">
+              <condition>
+                <bit line="9868" indent="12" target="THERE" mask="LIT" />
+                <or line="9869" indent="15" />
+                <chance line="9870" indent="12" percent="75" />
+                <or line="9871" indent="15" />
+                <bit line="9872" indent="12" target="ADMIN" mask="RANOUT">
+                  <comment>don't fall if lamp just died</comment>
+                </bit>
+              </condition>
+              <then>
+                <say line="9873" indent="15" key="ITISNOWDARK" />
+              </then>
+              <else line="9874" indent="12">
+                <say line="9875" indent="15" key="CRUNCH" />
+                <call line="9876" indent="15" label="CORONER" />
+              </else>
+            </if>
+          </else>
+        </if>
+        <bic line="9879" indent="9" target="ADMIN" mask="RANOUT">
           <comment>clear "lamp just died"</comment>
-        </instruction>
-        <instruction line="9880" indent="9" name="IFAT" arguments="Y2" />
-        <instruction line="9881" indent="12" name="CHANCE" arguments="35" />
-        <instruction line="9882" indent="15" name="SAY" arguments="SAYSPLUGH" />
-        <instruction line="9883" indent="12" name="FIN" />
-        <instruction line="9884" indent="9" name="FIN" />
-        <instruction line="9885" indent="9" name="IFNEAR" arguments="GOBLINS" />
-        <instruction line="9886" indent="12" name="ADD" arguments="GOBLINS,1" />
-        <instruction line="9887" indent="12" name="IFGT" arguments="GOBLINS,6">
-          <comment>highest existing state</comment>
-        </instruction>
-        <instruction line="9888" indent="15" name="CALL" arguments="CORONER" />
-        <instruction line="9889" indent="12" name="FIN" />
-        <instruction line="9890" indent="9" name="FIN" />
-        <instruction line="9891" indent="9" name="BIT" arguments="HERE,NOTINCAVE" />
-        <instruction line="9892" indent="9" name="ELSE" />
-        <instruction line="9893" indent="12" name="SUB" arguments="CLOCK,K">
-          <comment>count clock down 2 or 3 ticks</comment>
-        </instruction>
-        <instruction line="9894" indent="12" name="IFLT" arguments="CLOCK,1" />
-        <instruction line="9895" indent="15" name="CALL" arguments="CLOCK4" />
-        <instruction line="9896" indent="12" name="FIN" />
-        <instruction line="9897" indent="9" name="FIN" />
-        <instruction line="9898" indent="9" name="IFNEAR" arguments="DWARF" />
-        <instruction line="9899" indent="12" name="SET" arguments="FLEETFOOT,50">
-          <comment>added 1 to DWARF in the CLOCK4 routine</comment>
-        </instruction>
-        <instruction line="9900" indent="12" name="CALL" arguments="DWARF.ATTACK" />
-        <instruction line="9901" indent="9" name="FIN" />
-        <instruction line="9902" indent="9" name="IFLOC" arguments="LAMP,YLEM" />
-        <instruction line="9903" indent="12" name="AND" />
-        <instruction line="9904" indent="9" name="IFAT" arguments="ROAD" />
-        <instruction line="9905" indent="12" name="AND" />
-        <instruction line="9906" indent="9" name="IFLT" arguments="CLOSURE,4">
-          <comment>lamp vanishes during end-game</comment>
-        </instruction>
-        <instruction line="9907" indent="12" name="SAY" arguments="LAMP.DEAD!" />
-        <instruction line="9908" indent="12" name="SET" arguments="QUITTING,1" />
-        <instruction line="9909" indent="12" name="CALL" arguments="FINIS" />
-        <instruction line="9910" indent="9" name="FIN" />
-      </code>
+        </bic>
+        <if-at line="9880" indent="9" place="Y2" fin-line="9884" fin-indent="9">
+          <then>
+            <chance line="9881" indent="12" percent="35" fin-line="9883" fin-indent="12">
+              <then>
+                <say line="9882" indent="15" key="SAYSPLUGH" />
+              </then>
+            </chance>
+          </then>
+        </if-at>
+        <if-near line="9885" indent="9" object="GOBLINS" fin-line="9890" fin-indent="9">
+          <then>
+            <add line="9886" indent="12" target="GOBLINS" value="1" />
+            <if-gt line="9887" indent="12" left="GOBLINS" right="6" fin-line="9889" fin-indent="12">
+              <comment>highest existing state</comment>
+              <then>
+                <call line="9888" indent="15" label="CORONER" />
+              </then>
+            </if-gt>
+          </then>
+        </if-near>
+        <bit line="9891" indent="9" target="HERE" mask="NOTINCAVE" fin-line="9897" fin-indent="9">
+          <then />
+          <else line="9892" indent="9">
+            <sub line="9893" indent="12" target="CLOCK" value="K">
+              <comment>count clock down 2 or 3 ticks</comment>
+            </sub>
+            <if-lt line="9894" indent="12" left="CLOCK" right="1" fin-line="9896" fin-indent="12">
+              <then>
+                <call line="9895" indent="15" label="CLOCK4" />
+              </then>
+            </if-lt>
+          </else>
+        </bit>
+        <if-near line="9898" indent="9" object="DWARF" fin-line="9901" fin-indent="9">
+          <then>
+            <set line="9899" indent="12" target="FLEETFOOT" value="50">
+              <comment>added 1 to DWARF in the CLOCK4 routine</comment>
+            </set>
+            <call line="9900" indent="12" label="DWARF.ATTACK" />
+          </then>
+        </if-near>
+        <if fin-line="9910" fin-indent="9">
+          <condition>
+            <if-object-at line="9902" indent="9" object="LAMP" place="YLEM" />
+            <and line="9903" indent="12" />
+            <if-at line="9904" indent="9" place="ROAD" />
+            <and line="9905" indent="12" />
+            <if-lt line="9906" indent="9" left="CLOSURE" right="4">
+              <comment>lamp vanishes during end-game</comment>
+            </if-lt>
+          </condition>
+          <then>
+            <say line="9907" indent="12" key="LAMP.DEAD!" />
+            <set line="9908" indent="12" target="QUITTING" value="1" />
+            <call line="9909" indent="12" label="FINIS" />
+          </then>
+        </if>
+      </actions>
     </block>
     <block line="9911" name="REPEAT">
-      <code>
-        <instruction line="9912" indent="9" name="BIT" arguments="HERE,HINTABLE" />
-        <instruction line="9913" indent="12" name="ADD" arguments="HINT.TIME,1" />
-        <instruction line="9914" indent="12" name="IFGT" arguments="HINT.TIME,30" />
-        <instruction line="9915" indent="15" name="AND" />
-        <instruction line="9916" indent="15" name="NOT" />
-        <instruction line="9917" indent="12" name="BIT" arguments="HERE,INMAZE" />
-        <instruction line="9918" indent="15" name="OR" />
-        <instruction line="9919" indent="12" name="IFGT" arguments="HINT.TIME,50" />
-        <instruction line="9920" indent="15" name="CALL" arguments="HINT.LOGIC" />
-        <instruction line="9921" indent="12" name="FIN" />
-        <instruction line="9922" indent="9" name="ELSE" />
-        <instruction line="9923" indent="12" name="SET" arguments="HINT.TIME,0" />
-        <instruction line="9924" indent="9" name="FIN" />
-        <instruction line="9925" indent="9" name="IFEQ" arguments="BLOB,16" />
-        <instruction line="9926" indent="12" name="APPORT" arguments="BLOB,HERE" />
-        <instruction line="9927" indent="9" name="FIN" />
-        <instruction line="9928" indent="9" name="BIT" arguments="STATUS,JUGGLED">
+      <actions>
+        <bit line="9912" indent="9" target="HERE" mask="HINTABLE" fin-line="9924" fin-indent="9">
+          <then>
+            <add line="9913" indent="12" target="HINT.TIME" value="1" />
+            <if fin-line="9921" fin-indent="12">
+              <condition>
+                <if-gt line="9914" indent="12" left="HINT.TIME" right="30" />
+                <and line="9915" indent="15" />
+                <not line="9916" indent="15" />
+                <bit line="9917" indent="12" target="HERE" mask="INMAZE" />
+                <or line="9918" indent="15" />
+                <if-gt line="9919" indent="12" left="HINT.TIME" right="50" />
+              </condition>
+              <then>
+                <call line="9920" indent="15" label="HINT.LOGIC" />
+              </then>
+            </if>
+          </then>
+          <else line="9922" indent="9">
+            <set line="9923" indent="12" target="HINT.TIME" value="0" />
+          </else>
+        </bit>
+        <if-eq line="9925" indent="9" left="BLOB" right="16" fin-line="9927" fin-indent="9">
+          <then>
+            <apport line="9926" indent="12" object="BLOB" destination="HERE" />
+          </then>
+        </if-eq>
+        <bit line="9928" indent="9" target="STATUS" mask="JUGGLED" fin-line="9939" fin-indent="9">
           <comment>did we pick up/drop/move anything?</comment>
-        </instruction>
-        <instruction line="9929" indent="12" name="BIC" arguments="STATUS,JUGGLED" />
-        <instruction line="9930" indent="12" name="SET" arguments="INVCT,0" />
-        <instruction line="9931" indent="12" name="ITLIST" arguments="I" />
-        <instruction line="9932" indent="15" name="IFHAVE" arguments="I" />
-        <instruction line="9933" indent="18" name="AND" />
-        <instruction line="9934" indent="18" name="NOT" />
-        <instruction line="9935" indent="15" name="BIT" arguments="I,FREEBIE" />
-        <instruction line="9936" indent="18" name="ADD" arguments="INVCT,1" />
-        <instruction line="9937" indent="15" name="FIN" />
-        <instruction line="9938" indent="12" name="EOI" />
-        <instruction line="9939" indent="9" name="FIN" />
-        <instruction line="9940" indent="9" name="SET" arguments="FLEETFOOT,25">
+          <then>
+            <bic line="9929" indent="12" target="STATUS" mask="JUGGLED" />
+            <set line="9930" indent="12" target="INVCT" value="0" />
+            <for-each-object line="9931" indent="12" variable="I" source-opcode="ITLIST" eoi-line="9938" eoi-indent="12">
+              <body>
+                <if fin-line="9937" fin-indent="15">
+                  <condition>
+                    <if-have line="9932" indent="15" object="I" />
+                    <and line="9933" indent="18" />
+                    <not line="9934" indent="18" />
+                    <bit line="9935" indent="15" target="I" mask="FREEBIE" />
+                  </condition>
+                  <then>
+                    <add line="9936" indent="18" target="INVCT" value="1" />
+                  </then>
+                </if>
+              </body>
+            </for-each-object>
+          </then>
+        </bit>
+        <set line="9940" indent="9" target="FLEETFOOT" value="25">
           <comment>not running, didn't just attack</comment>
-        </instruction>
-        <instruction line="9941" indent="9" name="SET" arguments="BACKLASH,35">
+        </set>
+        <set line="9941" indent="9" target="BACKLASH" value="35">
           <comment>dwarves not vengeful</comment>
-        </instruction>
-        <instruction line="9942" indent="9" name="INPUT" />
-        <instruction line="9943" indent="9" name="SUB" arguments="FOOBAR,1" />
-        <instruction line="9944" indent="9" name="ADD" arguments="TURNS,1" />
-        <instruction line="9945" indent="9" name="IFEQ" arguments="STATUS,0" />
-        <instruction line="9946" indent="12" name="QUIT" />
-        <instruction line="9947" indent="9" name="FIN" />
-        <instruction line="9948" indent="9" name="IFEQ" arguments="ARG1,BADWORD" />
-        <instruction line="9949" indent="12" name="SAY" arguments="WHAT?" />
-        <instruction line="9950" indent="12" name="QUIT" />
-        <instruction line="9951" indent="9" name="FIN" />
-        <instruction line="9952" indent="9" name="IFKEY" arguments="SAY" />
-        <instruction line="9953" indent="12" name="CALL" arguments="PRESAY" />
-        <instruction line="9954" indent="9" name="FIN" />
-        <instruction line="9955" indent="9" name="IFGT" arguments="STATUS,1" />
-        <instruction line="9956" indent="12" name="IFEQ" arguments="ARG2,BADWORD" />
-        <instruction line="9957" indent="15" name="LDA" arguments="I,RESTORE">
-          <comment>last special command</comment>
-        </instruction>
-        <instruction line="9958" indent="15" name="IFGT" arguments="ARG1,I" />
-        <instruction line="9959" indent="18" name="NAME" arguments="NOCOMPRENDE,ARG2" />
-        <instruction line="9960" indent="18" name="QUIT" />
-        <instruction line="9961" indent="15" name="FIN" />
-        <instruction line="9962" indent="12" name="FIN" />
-        <instruction line="9963" indent="9" name="FIN" />
-        <instruction line="9964" indent="9" name="CALL" arguments="HERE" />
-        <instruction line="9965" indent="9" name="BIT" arguments="ARG1,PLACE" />
-        <instruction line="9966" indent="12" name="IFAT" arguments="ARG1" />
-        <instruction line="9967" indent="15" name="SAY" arguments="YOU.ARE.THERE" />
-        <instruction line="9968" indent="12" name="ELSE" />
-        <instruction line="9969" indent="15" name="SAY" arguments="NO.CAN.GO" />
-        <instruction line="9970" indent="12" name="FIN" />
-        <instruction line="9971" indent="9" name="ELSE" />
-        <instruction line="9972" indent="12" name="CALL" arguments="ARG1" />
-        <instruction line="9973" indent="12" name="BIT" arguments="ARG1,OBJECT" />
-        <instruction line="9974" indent="15" name="IFNEAR" arguments="ARG1" />
-        <instruction line="9975" indent="18" name="NAME" arguments="WHAT.DO,ARG1" />
-        <instruction line="9976" indent="18" name="BIS" arguments="STATUS,PLS.CLARIFY">
-          <comment>request clarification</comment>
-        </instruction>
-        <instruction line="9977" indent="15" name="ELSE" />
-        <instruction line="9978" indent="18" name="NAME" arguments="IDONTSEE,ARG1" />
-        <instruction line="9979" indent="15" name="FIN" />
-        <instruction line="9980" indent="12" name="ELSE" />
-        <instruction line="9981" indent="15" name="CALL" arguments="BAILOUT" />
-        <instruction line="9982" indent="12" name="FIN" />
-        <instruction line="9983" indent="9" name="FIN" />
-        <instruction line="9984" indent="9" name="QUIT" />
-      </code>
+        </set>
+        <input line="9942" indent="9" />
+        <sub line="9943" indent="9" target="FOOBAR" value="1" />
+        <add line="9944" indent="9" target="TURNS" value="1" />
+        <if-eq line="9945" indent="9" left="STATUS" right="0" fin-line="9947" fin-indent="9">
+          <then>
+            <return line="9946" indent="12" />
+          </then>
+        </if-eq>
+        <if-eq line="9948" indent="9" left="ARG1" right="BADWORD" fin-line="9951" fin-indent="9">
+          <then>
+            <say line="9949" indent="12" key="WHAT?" />
+            <return line="9950" indent="12" />
+          </then>
+        </if-eq>
+        <if-key line="9952" indent="9" word="SAY" fin-line="9954" fin-indent="9">
+          <then>
+            <call line="9953" indent="12" label="PRESAY" />
+          </then>
+        </if-key>
+        <if-gt line="9955" indent="9" left="STATUS" right="1" fin-line="9963" fin-indent="9">
+          <then>
+            <if-eq line="9956" indent="12" left="ARG2" right="BADWORD" fin-line="9962" fin-indent="12">
+              <then>
+                <lda line="9957" indent="15" target="I" raw-value="RESTORE">
+                  <comment>last special command</comment>
+                </lda>
+                <if-gt line="9958" indent="15" left="ARG1" right="I" fin-line="9961" fin-indent="15">
+                  <then>
+                    <name line="9959" indent="18" text-key="NOCOMPRENDE" value="ARG2" />
+                    <return line="9960" indent="18" />
+                  </then>
+                </if-gt>
+              </then>
+            </if-eq>
+          </then>
+        </if-gt>
+        <call line="9964" indent="9" label="HERE" />
+        <bit line="9965" indent="9" target="ARG1" mask="PLACE" fin-line="9983" fin-indent="9">
+          <then>
+            <if-at line="9966" indent="12" place="ARG1" fin-line="9970" fin-indent="12">
+              <then>
+                <say line="9967" indent="15" key="YOU.ARE.THERE" />
+              </then>
+              <else line="9968" indent="12">
+                <say line="9969" indent="15" key="NO.CAN.GO" />
+              </else>
+            </if-at>
+          </then>
+          <else line="9971" indent="9">
+            <call line="9972" indent="12" label="ARG1" />
+            <bit line="9973" indent="12" target="ARG1" mask="OBJECT" fin-line="9982" fin-indent="12">
+              <then>
+                <if-near line="9974" indent="15" object="ARG1" fin-line="9979" fin-indent="15">
+                  <then>
+                    <name line="9975" indent="18" text-key="WHAT.DO" value="ARG1" />
+                    <bis line="9976" indent="18" target="STATUS" mask="PLS.CLARIFY">
+                      <comment>request clarification</comment>
+                    </bis>
+                  </then>
+                  <else line="9977" indent="15">
+                    <name line="9978" indent="18" text-key="IDONTSEE" value="ARG1" />
+                  </else>
+                </if-near>
+              </then>
+              <else line="9980" indent="12">
+                <call line="9981" indent="15" label="BAILOUT" />
+              </else>
+            </bit>
+          </else>
+        </bit>
+        <return line="9984" indent="9" />
+      </actions>
     </block>
   </repeat>
   <at>
