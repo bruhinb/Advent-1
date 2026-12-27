@@ -9915,11 +9915,14 @@
       <actions>
         <any-of line="5198" indent="9" arguments="FOREST,FORWARD,NORTH">
           <then>
-            <chance line="5199" indent="9" arguments="50" />
-            <goto line="5200" indent="13" arguments="FOREST" />
-            <else line="5201" indent="9" />
-            <goto line="5202" indent="13" arguments="FOREST2" />
-            <fin line="5203" indent="9" />
+            <chance line="5199" indent="9" arguments="50" fin-line="5203" fin-indent="9">
+              <then>
+                <goto line="5200" indent="13" arguments="FOREST" />
+              </then>
+              <else line="5201" indent="9">
+                <goto line="5202" indent="13" arguments="FOREST2" />
+              </else>
+            </chance>
             <quit line="5204" indent="9" />
           </then>
         </any-of>
@@ -10310,13 +10313,15 @@
                 <move line="5443" indent="13" verb="NORTHWEST" destination="CORRID.3" />
                 <move line="5444" indent="13" verb="SOUTHEAST" destination="CORRID.1" />
                 <move line="5445" indent="13" verb="SECRET" destination="SECRETEW.TITE" />
-                <chance line="5446" indent="13" arguments="35">
+                <chance line="5446" indent="13" arguments="35" fin-line="5450" fin-indent="13">
                   <comment>Assumes "SW" typed here</comment>
+                  <then>
+                    <move line="5447" indent="18" verb="SW" destination="SECRETEW.TITE" />
+                  </then>
+                  <else line="5448" indent="13">
+                    <say line="5449" indent="18" arguments="YOUDIDNTMOVE" />
+                  </else>
                 </chance>
-                <move line="5447" indent="18" verb="SW" destination="SECRETEW.TITE" />
-                <else line="5448" indent="13" />
-                <say line="5449" indent="18" arguments="YOUDIDNTMOVE" />
-                <fin line="5450" indent="13" />
                 <quit line="5451" indent="13" />
               </then>
             </any-of>
@@ -10782,11 +10787,14 @@
     <actionAtPlace place="BEDQUILT" line="5734">
       <actions>
         <keyword line="5735" indent="9" arguments="NW" />
-        <chance line="5736" indent="9" arguments="50" />
-        <say line="5737" indent="12" arguments="YOUDIDNTMOVE" />
-        <else line="5738" indent="9" />
-        <goto line="5739" indent="12" arguments="ORIENTAL" />
-        <fin line="5740" indent="9" />
+        <chance line="5736" indent="9" arguments="50" fin-line="5740" fin-indent="9">
+          <then>
+            <say line="5737" indent="12" arguments="YOUDIDNTMOVE" />
+          </then>
+          <else line="5738" indent="9">
+            <goto line="5739" indent="12" arguments="ORIENTAL" />
+          </else>
+        </chance>
         <quit line="5741" indent="9" />
       </actions>
     </actionAtPlace>
@@ -10800,13 +10808,16 @@
         <move line="5748" indent="9" verb="SOFT" destination="SOFT" />
         <any-of line="5749" indent="9" arguments="NW,SOUTH">
           <then>
-            <chance line="5750" indent="12" arguments="65" />
-            <move line="5751" indent="15" verb="NW" destination="ORIENTAL" />
-            <say line="5752" indent="15" arguments="YOUDIDNTMOVE" />
-            <else line="5753" indent="12" />
-            <move line="5754" indent="15" verb="SOUTH" destination="TALLEWCNYN" />
-            <say line="5755" indent="15" arguments="YOUDIDNTMOVE" />
-            <fin line="5756" indent="12" />
+            <chance line="5750" indent="12" arguments="65" fin-line="5756" fin-indent="12">
+              <then>
+                <move line="5751" indent="15" verb="NW" destination="ORIENTAL" />
+                <say line="5752" indent="15" arguments="YOUDIDNTMOVE" />
+              </then>
+              <else line="5753" indent="12">
+                <move line="5754" indent="15" verb="SOUTH" destination="TALLEWCNYN" />
+                <say line="5755" indent="15" arguments="YOUDIDNTMOVE" />
+              </else>
+            </chance>
             <quit line="5757" indent="12" />
             <fin line="5758" indent="9" />
           </then>
@@ -11279,11 +11290,14 @@
       <actions>
         <any-of line="6043" indent="9" arguments="NORTH,SOUTH,EAST,UP,DOWN,NE,NW,SE,SW">
           <then>
-            <chance line="6044" indent="9" arguments="95" />
-            <goto line="6045" indent="13" arguments="WITTSEND" />
-            <else line="6046" indent="9" />
-            <goto line="6047" indent="13" arguments="ANTEROOM" />
-            <fin line="6048" indent="9" />
+            <chance line="6044" indent="9" arguments="95" fin-line="6048" fin-indent="9">
+              <then>
+                <goto line="6045" indent="13" arguments="WITTSEND" />
+              </then>
+              <else line="6046" indent="9">
+                <goto line="6047" indent="13" arguments="ANTEROOM" />
+              </else>
+            </chance>
             <quit line="6049" indent="9" />
           </then>
         </any-of>
